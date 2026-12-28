@@ -4,18 +4,18 @@ import VeriSatir from "@/components/VeriSatir.astro";
 import { EKIP } from "@/components/ortak";
 import Site from "@/layouts/Site.astro";
 import { roportajlar } from "@/lib/roportaj";
-import Slugger from "github-slugger";
+import { tekilSlug } from "@/lib/adres.mjs";
 import "@/styles/suzgec.css";
 
 const hepsi = await roportajlar();
 const n = hepsi.length;
 
-const sluglar = new Slugger();
+const slug = tekilSlug();
 const say = new Map<string, number>();
 hepsi.forEach((r) => r.proje.araclar.forEach((a) => say.set(a, (say.get(a) ?? 0) + 1)));
 const araclar = [...say.keys()]
   .sort((a, b) => say.get(b)! - say.get(a)! || a.localeCompare(b, "tr"))
-  .map((ad): [string, string] => [sluglar.slug(ad), ad]);
+  .map((ad): [string, string] => [slug(ad), ad]);
 const aracSlug = new Map(araclar.map(([k, ad]) => [ad, k]));
 
 const SUZGECLER: { ad: string; etiket: string; secenekler: [string, string][]; al: (r: (typeof hepsi)[number]) => string[] }[] = [

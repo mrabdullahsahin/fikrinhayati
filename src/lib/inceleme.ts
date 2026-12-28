@@ -3,7 +3,7 @@
  * Röportajlardan ayrı tutulur; Veriler tablosuna ve röportaj sayılarına girmez.
  */
 import { getCollection, type CollectionEntry } from "astro:content";
-import Slugger from "github-slugger";
+import { tekilSlug } from "@/lib/adres.mjs";
 import type { Okuma } from "@/lib/okuma";
 import { duzMetin, html } from "@/lib/roportaj";
 
@@ -62,13 +62,13 @@ async function cevir(md: string, d: Inceleme["veri"], id: string) {
 }
 
 async function hazirla(e: CollectionEntry<"incelemeler">): Promise<Inceleme> {
-  const d = e.data, parca = (e.body ?? "").split(/^##\s+(.+?)\s*$/m), slugger = new Slugger();
+  const d = e.data, parca = (e.body ?? "").split(/^##\s+(.+?)\s*$/m), slug = tekilSlug();
   const adet = (parca.length - 1) / 2;
   if (d.kisaAdlar.length !== adet) throw new Error(`${e.id}: ${adet} başlık var, ${d.kisaAdlar.length} kısa ad verilmiş`);
   const sorular = [];
   for (let i = 0; i < adet; i++) {
     const soru = parca[i * 2 + 1];
-    sorular.push({ id: slugger.slug(soru), soru, kisa: d.kisaAdlar[i], govde: await cevir(parca[i * 2 + 2].trim(), d, e.id), kapanis: "", ozet: "", ozetYeter: true });
+    sorular.push({ id: slug(soru), soru, kisa: d.kisaAdlar[i], govde: await cevir(parca[i * 2 + 2].trim(), d, e.id), kapanis: "", ozet: "", ozetYeter: true });
   }
   const kelime = say(duzMetin(e.body ?? "")), dakika = Math.max(1, Math.round(kelime / 200));
   return {

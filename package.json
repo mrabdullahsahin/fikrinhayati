@@ -21,14 +21,10 @@
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
-    "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/ubuntu-sans": "^5.3.1",
     "astro": "^7.5.3",
-    "github-slugger": "^2.0.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@fontsource/ubuntu-sans": "^5.3.1",
     "satori": "0.67.1"
   },
   "overrides": {

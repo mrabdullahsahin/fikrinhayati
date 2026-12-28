@@ -5,15 +5,15 @@ import { incelemeler, type Inceleme } from "@/lib/inceleme";
 import { duzMetin } from "@/lib/roportaj";
 import { sayfaSeo } from "@/lib/seo";
 import { katla } from "@/scripts/katla";
-import Slugger from "github-slugger";
+import { tekilSlug } from "@/lib/adres.mjs";
 import "@/styles/suzgec.css";
 
 const hepsi = await incelemeler();
 const n = hepsi.length;
 
 const araclar = (i: Inceleme) => i.veri.kunye.find((k) => k.ad === "Araçlar")?.deger.split(", ") ?? [];
-const sluglar = new Slugger();
-const aracSlug = new Map([...new Set(hepsi.flatMap(araclar))].sort((a, b) => a.localeCompare(b, "tr")).map((ad) => [ad, sluglar.slug(ad)]));
+const slug = tekilSlug();
+const aracSlug = new Map([...new Set(hepsi.flatMap(araclar))].sort((a, b) => a.localeCompare(b, "tr")).map((ad) => [ad, slug(ad)]));
 
 type Suzgec = { ad: string; etiket: string; secenekler: [string, string][]; al: (i: Inceleme) => string[] };
 const TANIM: Suzgec[] = [

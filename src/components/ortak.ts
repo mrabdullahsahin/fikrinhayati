@@ -1,5 +1,5 @@
 /** Sayfaların ortak kullandığı etiketler ve küçük hesaplar. */
-import { slug } from "github-slugger";
+import { slug } from "@/lib/adres.mjs";
 import sorular from "@/data/sorular.json";
 import type { Proje, Roportaj, Soru } from "@/lib/roportaj";
 

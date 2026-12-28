@@ -4,7 +4,7 @@
  */
 import { createSatteriMarkdownProcessor } from "@astrojs/markdown-satteri";
 import { getCollection, type CollectionEntry } from "astro:content";
-import Slugger from "github-slugger";
+import { tekilSlug } from "@/lib/adres.mjs";
 import projeler from "@/data/projeler.json";
 
 export type Suzgec = {
@@ -95,13 +95,13 @@ const tarihYaz = (d: Date, o: Intl.DateTimeFormatOptions) =>
 
 function ayir(govde: string) {
   const parca = govde.split(/^#{5}\s+(.+?)\s*#*$/m);
-  const slugger = new Slugger();
+  const slug = tekilSlug();
   const sorular: Soru[] = [];
   for (let i = 1; i < parca.length; i += 2) {
     const soru = parca[i].replace(/[*_`]/g, "").trim();
     sorular.push({
       sira: sorular.length,
-      id: slugger.slug(soru),
+      id: slug(soru),
       soru,
       md: temizle(parca[i + 1].trim()),
       kelime: say(duz(parca[i + 1])),

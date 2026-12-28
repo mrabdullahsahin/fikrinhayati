@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { slug } from "github-slugger";
+import { slug } from "../../src/lib/adres.mjs";
 import satori from "satori";
 import sharp from "sharp";
 
@@ -101,7 +101,7 @@ export function roportajlar() {
 
 const AGIRLIK = [500, 700, 800];
 const tipDosyasi = (alt, a) =>
-  readFileSync(yol(`node_modules/@fontsource/ubuntu-sans/files/ubuntu-sans-${alt}-${a}-normal.woff`));
+  readFileSync(yol(`scripts/gorsel/yazi-tipi/ubuntu-sans-${alt}-${a}-normal.woff`));
 // Latin ve latin-ext ayrı adla yüklenir; harf ilkinde yoksa ikincisinden alınır.
 const fonts = AGIRLIK.flatMap((weight) => [
   { name: "Ubuntu Sans", data: tipDosyasi("latin", weight), weight, style: "normal" },
@@ -207,7 +207,7 @@ export const dosyalar = (klasor) =>
 /** Betiklerin ve kütüphane sürümlerinin özeti; tasarım değişince görseller yeniden üretilir. */
 export const betikOzeti = (...ad) =>
   ozet(...["temel.mjs", ...ad].map((f) => readFileSync(yol("scripts/gorsel", f))),
-    ...["satori", "@fontsource/ubuntu-sans", "sharp"].map((p) => readFileSync(yol("node_modules", p, "package.json"))));
+    ...["satori", "sharp"].map((p) => readFileSync(yol("node_modules", p, "package.json"))));
 
 /** Kaynak özeti değişmeyen işi atlar. */
 export function onbellek(ad) {

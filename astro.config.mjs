@@ -1,23 +1,31 @@
-import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import config from "./src/config/config.json";
 
 const kok = (yol) => fileURLToPath(new URL(yol, import.meta.url));
 
 /** Sayfa noindex ya da yönlendirme değilse site haritasına girer; ayrıca liste tutmaya gerek kalmaz. */
-function indekslenir(adres) {
-  const dosya = kok(`./dist${decodeURIComponent(new URL(adres).pathname)}index.html`);
+function indekslenir(yol) {
+  const dosya = kok(`./dist/${decodeURIComponent(yol)}index.html`);
   return existsSync(dosya) && !/<meta (?:name="robots" content="noindex|http-equiv="refresh")/.test(readFileSync(dosya, "utf8"));
 }
 
 /** Röportaj ve incelemelerde lastmod, dosyadaki yayın tarihidir. Tarihi bilinmeyen sayfaya yazılmaz. */
-function tarihEkle(oge) {
-  const [, tur, id] = new URL(oge.url).pathname.match(/^\/(blog|incelemeler)\/([^/]+)\/$/) ?? [];
-  if (!id) return oge;
-  const tarih = readFileSync(kok(`./src/content/${tur === "blog" ? "posts" : tur}/${id}/index.md`), "utf8").match(/^(?:date|tarih):\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
-  return tarih ? { ...oge, lastmod: tarih } : oge;
+function yayinTarihi(yol) {
+  const [, tur, id] = yol.match(/^(blog|incelemeler)\/([^/]+)\/$/) ?? [];
+  return id && readFileSync(kok(`./src/content/${tur === "blog" ? "posts" : tur}/${id}/index.md`), "utf8").match(/^(?:date|tarih):\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+}
+
+function siteHaritasi(sayfalar) {
+  const bas = '<?xml version="1.0" encoding="UTF-8"?>', ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+  const oge = (ad, adres, tarih) => `<${ad}><loc>${adres.replaceAll("&", "&amp;")}</loc>${tarih ? `<lastmod>${tarih}T00:00:00.000Z</lastmod>` : ""}</${ad}>`;
+  const liste = sayfalar.filter(indekslenir).map((yol) => ({ adres: new URL(yol, `${config.site.base_url}/`).href, tarih: yayinTarihi(yol) })).sort((a, b) => a.adres.localeCompare(b.adres, "en", { numeric: true }));
+  const enYeni = liste.map((s) => s.tarih).filter(Boolean).sort().at(-1);
+  return {
+    "sitemap-0.xml": `${bas}<urlset ${ns}>${liste.map((s) => oge("url", s.adres, s.tarih)).join("")}</urlset>`,
+    "sitemap-index.xml": `${bas}<sitemapindex ${ns}>${oge("sitemap", `${config.site.base_url}/sitemap-0.xml`, enYeni)}</sitemapindex>`,
+  };
 }
 
 const sayfa1 = [
@@ -68,10 +76,12 @@ const eskiAdresler = {
 const sonIsler = {
   name: "son-isler",
   hooks: {
-    "astro:build:done": ({ dir }) => {
+    "astro:build:done": ({ dir, pages }) => {
       const yol = (ad) => fileURLToPath(new URL(ad, dir));
+      const harita = siteHaritasi(pages.map((p) => p.pathname));
       // Bazı araçlar yalnızca /sitemap.xml adresine bakar.
-      copyFileSync(yol("sitemap-index.xml"), yol("sitemap.xml"));
+      harita["sitemap.xml"] = harita["sitemap-index.xml"];
+      for (const [ad, icerik] of Object.entries(harita)) writeFileSync(yol(ad), icerik);
       // Astro yönlendirme sayfalarını İngilizce yazar; yavaş bağlantıda görünen metin Türkçe olsun.
       for (const [eski, ilkHedef] of Object.entries(eskiAdresler)) {
         // Hedef de yönlendirme ise doğrudan son sayfaya git; zincir kalmasın.
@@ -97,12 +107,5 @@ export default defineConfig({
   compressHTML: true,
   build: { format: "directory", inlineStylesheets: "auto" },
   redirects: eskiAdresler,
-  integrations: [
-    sitemap({
-      filter: indekslenir,
-      serialize: tarihEkle,
-      namespaces: { news: false, video: false, xhtml: false, image: false },
-    }),
-    sonIsler,
-  ],
+  integrations: [sonIsler],
 });
