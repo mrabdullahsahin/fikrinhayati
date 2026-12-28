@@ -6,9 +6,12 @@ import Kartlar from "@/components/Kartlar.astro";
 import SoruListe from "@/components/SoruListe.astro";
 import { EKIP, kapakAlt, soruSayfalari } from "@/components/ortak";
 import Site from "@/layouts/Site.astro";
+import InceKart from "@/components/inceleme/Kart.astro";
+import { incelemeler } from "@/lib/inceleme";
 import { roportajlar } from "@/lib/roportaj";
 
 const hepsi = await roportajlar();
+const inceleme = (await incelemeler()).slice(0, 2);
 /** Sayfanın başında her zaman en son yayımlanan röportaj durur. */
 const one = hepsi[0];
 const oneBilgi = one.proje.kunye.slice(0, 6).map(([ad, deger]) => ({ ad, deger }));
@@ -55,6 +58,17 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
       </a>
     </Kartlar>
   </section>
+
+  {inceleme.length > 0 && (
+    <section class="kap inceleme">
+      <div>
+        <h2>İncelemeler</h2>
+        <p>Kurucuların herkese açık yazılarından derliyoruz. Her rakamın yanında tarihi ve kaynağı var.</p>
+        <a class="dugme-cizgi" href="/incelemeler/">Bütün incelemeler</a>
+      </div>
+      <div class="ikili">{inceleme.map((i) => <InceKart i={i} />)}</div>
+    </section>
+  )}
 
   <section class="rakamlar">
     <div class="kap">
@@ -107,6 +121,10 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
   .sira b { font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; }
   .sira:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
+  .inceleme { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 56px; padding-block: 72px 88px; border-top: 1px solid var(--cizgi); }
+  .inceleme p { margin: 8px 0 24px; max-width: 40ch; }
+  .ikili { display: grid; gap: 40px; }
+
   .rakamlar { background: var(--yuzey); }
   .rakamlar .kap { padding-block: 80px; }
   .alt { align-items: end; gap: 16px 32px; margin-bottom: 44px; }
@@ -116,13 +134,14 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
   .sorular > p { margin: 8px 0 28px; max-width: 60ch; }
 
   @media (max-width: 960px) {
-    .one { grid-template-columns: minmax(0, 1fr); }
+    .one, .inceleme { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .giris { padding-block: 40px 44px; }
     .ozet { margin-bottom: 28px; font-size: 19px; }
     .yan { padding: 22px 20px 24px; }
     .liste { padding-bottom: 56px; }
+    .inceleme { padding-block: 44px 56px; }
     .rakamlar .kap { padding-block: 44px; }
     .sorular { padding-block: 44px 56px; }
   }
