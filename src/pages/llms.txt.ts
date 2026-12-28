@@ -35,6 +35,7 @@ ${satir("İncelemeler", "/incelemeler/", sayfaSeo("incelemeler").description)}
 ${satir("Veriler", "/veriler/", sayfaSeo("veriler").description)}
 ${satir("Projeni anlat", "/hikayeni-paylas/", sayfaSeo("projeni-anlat").description)}
 ${satir("Hakkımızda", "/hakkimizda/", sayfaSeo("hakkimizda").description)}
+${satir("Sponsor ol", "/sponsor-ol/", sayfaSeo("sponsor-ol").description)}
 
 ## Optional
 

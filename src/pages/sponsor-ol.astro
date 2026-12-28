@@ -1,0 +1,170 @@
+---
+import Alan from "@/components/Alan.astro";
+import Destek from "@/components/Destek.astro";
+import Sponsor from "@/components/Sponsor.astro";
+import config from "@/config/config.json";
+import Site from "@/layouts/Site.astro";
+import { incelemeler } from "@/lib/inceleme";
+import { roportajlar } from "@/lib/roportaj";
+import { sayfaSeo } from "@/lib/seo";
+import { YERLER } from "@/lib/sponsor";
+
+const eposta = config.site.email;
+const roportaj = (await roportajlar()).length, inceleme = (await incelemeler()).length;
+const ORNEK = { ad: "Senin markan", metin: "Ne yaptığını tek cümleyle burada anlatırsın." };
+const KURAL = [
+  ["Sponsor olduğu yazar", "Her alanda “Sponsor” yazısı görünür. Bağlantılar arama motorlarına da sponsor bağlantısı olarak bildirilir."],
+  ["İçeriğe karışamaz", "Sponsor, röportajların ve incelemelerin konusunu, metnini ya da rakamlarını değiştiremez."],
+  ["Okuru izlemez", "Alanlarda yalnızca logo, metin ve bağlantı bulunur. Markanın takip kodunu siteye koymayız."],
+];
+---
+
+<Site {...sayfaSeo("sponsor-ol")}>
+  <section class="kap bas">
+    <h1>Markanı proje yapan insanlara göster</h1>
+    <p class="ozet">Fikrin Hayatı’nı kendi projesini yapanlar ve yapmak isteyenler için yayımlıyoruz. Sitede {roportaj} röportaj ve {inceleme} inceleme var, 2017’den beri açık kaynak.</p>
+    <a class="dugme" href="#basvuru">Sponsor olmak istiyorum</a>
+  </section>
+
+  <section class="kap" aria-labelledby="alanlar">
+    <h2 id="alanlar">Nerede görünürsün?</h2>
+    <ul class="yerler">
+      {YERLER.map((y) => (
+        <li>
+          <div><h3>{y.ad}</h3><p>{y.aciklama}</p></div>
+          <div><p class="gizli">Örnek görünüm:</p><Sponsor yer={y.id} ornek={ORNEK} /></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="kap" aria-labelledby="kurallar">
+    <h2 id="kurallar">Kurallarımız</h2>
+    <dl>{KURAL.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+
+  <section class="basvuru" id="basvuru" aria-labelledby="basvuru-baslik">
+    <div class="kap">
+      <div>
+        <h2 id="basvuru-baslik">Başvur</h2>
+        <p>Kısaca kendini tanıt. Fiyatı ve güncel ziyaret sayılarını <span class="bir">e-postayla</span> göndeririz, süreyi birlikte belirleriz.</p>
+        <p>Form yerine doğrudan <a href={`mailto:${eposta}?subject=Sponsorluk`}>{eposta}</a> adresine de yazabilirsin.</p>
+      </div>
+      <form novalidate data-eposta={eposta}>
+        <div class="iki">
+          <Alan ad="marka" etiket="Markanın adı" ornek="" ac="organization" zorunlu />
+          <Alan ad="site" etiket="Sitesi" ornek="ornek.com" mod="url" ac="url" zorunlu />
+          <Alan ad="kisi" etiket="Adın soyadın" ornek="" ac="name" zorunlu />
+          <div class="secim">
+            <label for="p-yer">İstediğin alan</label>
+            <select id="p-yer" name="yer" autocomplete="off">
+              <option>Henüz karar vermedim</option>
+              {YERLER.map((y) => <option>{y.ad}</option>)}
+              <option>Hepsi</option>
+            </select>
+          </div>
+        </div>
+        <label for="p-mesaj">Eklemek istediklerin (isteğe bağlı)</label>
+        <textarea id="p-mesaj" name="mesaj" rows="4" maxlength="1000"></textarea>
+        <button type="submit" class="dugme">E-postayı hazırla</button>
+        <p class="ikincil">Düğme e-posta uygulamanı açar, yazdıkların hazır olur. Yalnızca göndermen kalır.</p>
+        <div class="sonuc" data-sonuc hidden>
+          <p role="status" data-durum></p>
+          <button type="button" class="metin-dugme" data-kopyala>Metni kopyala</button>
+        </div>
+      </form>
+      <noscript><style is:inline>.basvuru form { display: none; }</style></noscript>
+    </div>
+  </section>
+
+  <section class="kap yildiz" aria-labelledby="yildiz">
+    <h2 id="yildiz">Para vermeden de destek olabilirsin</h2>
+    <Destek yer="sponsor-ol" />
+  </section>
+</Site>
+
+<style>
+  section.kap { padding-block: 0 72px; }
+  section.bas { padding-block: 56px 72px; }
+  h1 { max-width: 22ch; }
+  .ozet { max-width: 60ch; margin: 18px 0 30px; font-size: 21px; line-height: 1.45; }
+  h2 { margin-bottom: 24px; }
+  .yerler { padding: 0; list-style: none; border-top: 1px solid var(--cizgi); }
+  .yerler li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; align-items: center; padding-block: 28px; border-bottom: 1px solid var(--cizgi); }
+  h3 { font-size: 22px; line-height: 1.25; }
+  h3 + p { margin-top: 6px; max-width: 46ch; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 48px; }
+  dt { font-size: 20px; font-weight: 700; }
+  dd { margin-top: 6px; }
+
+  .basvuru { scroll-margin-top: 0; background: var(--yuzey); }
+  .basvuru .kap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px 56px; padding-block: 72px; }
+  .basvuru h2 { margin-bottom: 12px; }
+  .basvuru p + p { margin-top: 14px; }
+  .basvuru p a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .bir { white-space: nowrap; }
+  .iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin-bottom: 14px; }
+  form label { display: block; margin-bottom: 6px; font-weight: 600; }
+  select, textarea { display: block; width: 100%; min-height: 54px; padding: 12px 14px; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-size: 18px; }
+  select {
+    padding-right: 38px; appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 19px center, right 13px center; background-size: 6px 6px; background-repeat: no-repeat;
+  }
+  option { background: var(--alan); color: var(--metin); }
+  textarea { resize: vertical; margin-bottom: 20px; }
+  form .ikincil { margin-top: 12px; font-size: 16px; }
+  .sonuc { margin-top: 20px; font-weight: 600; }
+  .yildiz { padding-block: 72px 88px !important; }
+  @media (max-width: 860px) {
+    .yerler li, .basvuru .kap, dl { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    section.kap { padding-bottom: 48px; }
+    section.bas { padding-block: 40px 48px; }
+    .ozet { font-size: 19px; }
+    .basvuru .kap { padding-block: 48px; }
+    .yildiz { padding-block: 48px 56px !important; }
+    .iki { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  import { olay } from "@/scripts/olay";
+
+  const form = document.querySelector<HTMLFormElement>(".basvuru form")!;
+  const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+  const deger = (ad: string) => (form.elements.namedItem(ad) as HTMLInputElement).value.trim();
+  const ZORUNLU: Record<string, string> = { marka: "Markanın adını yaz.", site: "Sitenin adresini yaz.", kisi: "Adını yaz." };
+
+  const metin = () =>
+    ["Merhaba,", "", "Fikrin Hayatı’na sponsor olmak istiyoruz.", "", `Marka: ${deger("marka")}`, `Site: ${deger("site")}`, `Alan: ${deger("yer")}`,
+      ...(deger("mesaj") ? ["", deger("mesaj")] : []), "", deger("kisi")].join("\n");
+  const kodla = (s: string) => encodeURIComponent(s.replace(/\r?\n/g, "\r\n"));
+
+  function notYaz(ad: string, yazi = "") {
+    $(`[data-not="${ad}"]`).textContent = yazi;
+    const a = form.elements.namedItem(ad) as HTMLInputElement;
+    if (yazi) a.setAttribute("aria-invalid", "true");
+    else a.removeAttribute("aria-invalid");
+  }
+
+  for (const ad of Object.keys(ZORUNLU)) (form.elements.namedItem(ad) as HTMLInputElement).addEventListener("input", () => notYaz(ad));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const eksik = Object.keys(ZORUNLU).filter((ad) => !deger(ad));
+    for (const ad of Object.keys(ZORUNLU)) notYaz(ad, eksik.includes(ad) ? ZORUNLU[ad] : "");
+    if (eksik.length) return (form.elements.namedItem(eksik[0]) as HTMLInputElement).focus();
+    $("[data-sonuc]").hidden = false;
+    $("[data-durum]").textContent = `E-postan hazır, göndermeyi unutma. Uygulama açılmadıysa metni kopyalayıp ${form.dataset.eposta} adresine gönder.`;
+    olay("sponsor-basvuru", { alan: deger("yer") });
+    location.href = `mailto:${form.dataset.eposta}?subject=${kodla(`Sponsorluk: ${deger("marka")}`)}&body=${kodla(metin())}`;
+  });
+
+  $("[data-kopyala]").addEventListener("click", async (e) => {
+    const d = e.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(metin()); d.textContent = "Kopyalandı"; } catch { d.textContent = "Kopyalanamadı"; }
+    setTimeout(() => (d.textContent = "Metni kopyala"), 2500);
+  });
+</script>

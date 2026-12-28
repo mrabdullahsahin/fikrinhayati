@@ -6,6 +6,9 @@ import Cubuk from "@/components/okuma/Cubuk.astro";
 import Kenar from "@/components/okuma/Kenar.astro";
 import Metin from "@/components/okuma/Metin.astro";
 import Son from "@/components/okuma/Son.astro";
+import Destek from "@/components/Destek.astro";
+import Sponsor from "@/components/Sponsor.astro";
+import { sponsorlar } from "@/lib/sponsor";
 import Site from "@/layouts/Site.astro";
 import { incelemeler } from "@/lib/inceleme";
 import { roportajlar } from "@/lib/roportaj";
@@ -39,6 +42,7 @@ const roportaj = (await roportajlar()).slice(0, 3);
       <div>
         <div class="okuma-metin inceleme-metin" data-metin><Metin okuma={i.okuma} gizliBaslik="İnceleme" /></div>
         <Son adres={new URL(i.yol, Astro.site).href} baslik="İncelemenin sonuna geldin" />
+        <div class="yazi-sonu"><Sponsor yer="yazi" /><Destek yer="yazi-sonu" sponsor={!sponsorlar("yazi").length} /></div>
       </div>
     </div>
   </article>
@@ -47,6 +51,7 @@ const roportaj = (await roportajlar()).slice(0, 3);
 </Site>
 
 <style>
+  .yazi-sonu { display: grid; gap: 24px; margin-top: 24px; }
   .govde { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px 72px; align-items: start; padding-block: 56px 72px; }
   @media (max-width: 960px) { .govde { grid-template-columns: minmax(0, 1fr); padding-top: 32px; } }
   :global(.menu-oynar .site-ust) { position: sticky; top: 0; z-index: 6; background: var(--zemin); box-shadow: 0 0 0 100vmax var(--zemin); clip-path: inset(0 -100vmax); transition: transform 200ms ease-out; }

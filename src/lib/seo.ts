@@ -287,6 +287,10 @@ const SAYFALAR = {
     yol: "/hakkimizda/", ad: "Hakkımızda", title: `Hakkımızda | ${SITE}`, tur: "AboutPage",
     description: "Fikrin Hayatı’nı kim, neden yapıyor? Sitenin amacı, neler yayımladığı ve Abdullah Şahin’e ulaşabileceğin adresler.",
   },
+  "sponsor-ol": {
+    yol: "/sponsor-ol/", ad: "Sponsor ol", title: `Sponsor ol | ${SITE}`, tur: "WebPage",
+    description: "Markan Fikrin Hayatı’nda röportaj sonlarında, ana sayfada ya da alt bölümde görünsün. Alanları gör, kuralları oku, e-postayla başvur.",
+  },
   gizlilik: {
     yol: "/gizlilik/", ad: "Gizlilik", title: `Gizlilik | ${SITE}`, tur: "WebPage",
     description: "Tarayıcında ne saklandığı, gönderdiklerinin ne için kullanıldığı ve nasıl sildirebileceğin bu sayfada yazıyor.",

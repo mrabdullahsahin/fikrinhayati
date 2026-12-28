@@ -1,5 +1,7 @@
 ---
+import Sponsor from "@/components/Sponsor.astro";
 import config from "@/config/config.json";
+import { sponsorlar } from "@/lib/sponsor";
 const { ad, site, projeler } = config.kurucu;
 ---
 
@@ -7,7 +9,8 @@ const { ad, site, projeler } = config.kurucu;
   <div class="kap">
     <div class="kim">
       <p>Fikrin Hayatı’nı <a href={site}>{ad}</a> yapıyor. Diğer projeleri: {projeler.map((p, i) => <>{i > 0 && (i === projeler.length - 1 ? " ve " : ", ")}<a href={p.adres}>{p.ad}</a></>)}</p>
-      <p class="ikincil">2017’den beri açık kaynak.</p>
+      <p class="ikincil">2017’den beri açık kaynak. <a href={config.social.github} rel="noopener" data-olay="github-yildiz" data-olay-yer="alt">GitHub’da yıldız ver</a></p>
+      {sponsorlar("alt").length > 0 && <div><Sponsor yer="alt" /></div>}
     </div>
     <nav aria-label="Alt menü">
       <a class="bag" href="/#roportajlar">Röportajlar</a>
@@ -16,6 +19,7 @@ const { ad, site, projeler } = config.kurucu;
       <a class="bag" href="/sorular/">Sorular</a>
       <a class="bag" href="/kategoriler/">Kategoriler</a>
       <a class="bag" href="/hakkimizda/">Hakkımızda</a>
+      <a class="bag" href="/sponsor-ol/">Sponsor ol</a>
       <a class="bag" href="/gizlilik/">Gizlilik</a>
       <a class="bag" href={config.social.github}>GitHub</a>
       <a class="bag" href={config.social.x}>X</a>
@@ -24,11 +28,26 @@ const { ad, site, projeler } = config.kurucu;
   </div>
 </footer>
 
+<script>
+  import { olay } from "@/scripts/olay";
+
+  // data-olay taşıyan bağlantılar istatistikte sayılır; data-olay-* bilgileri olayla gider.
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element).closest<HTMLElement>("[data-olay]");
+    if (!a) return;
+    const veri = Object.entries(a.dataset).filter(([k]) => k.startsWith("olay") && k !== "olay").map(([k, v]) => [k.slice(4).toLowerCase(), v!]);
+    olay(a.dataset.olay!, Object.fromEntries(veri));
+  });
+
+  // Site yeniden derlenmese de süresi biten sponsor görünmez.
+  for (const s of document.querySelectorAll<HTMLElement>("[data-bitis]")) s.hidden = Date.now() > Date.parse(`${s.dataset.bitis}T23:59:59+03:00`);
+</script>
+
 <style>
   footer { border-top: 1px solid var(--cizgi); }
   .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding-block: 28px 32px; font-size: 16px; }
-  .kim a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .kim a:hover { text-decoration-thickness: 2px; }
+  .kim p a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .kim p a:hover { text-decoration-thickness: 2px; }
   nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 600; }
   nav a { min-width: 44px; padding: 10px 0; }
 </style>

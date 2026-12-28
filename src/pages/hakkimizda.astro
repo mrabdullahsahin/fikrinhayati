@@ -2,6 +2,7 @@
 import { sayfaSeo } from "@/lib/seo";
 import Yazi from "@/components/Yazi.astro";
 import config from "@/config/config.json";
+import Destek from "@/components/Destek.astro";
 import Site from "@/layouts/Site.astro";
 import { html } from "@/lib/roportaj";
 import { getEntry } from "astro:content";
@@ -30,6 +31,7 @@ const eposta = config.site.email;
       <li><a href={config.social.x}>X</a></li>
       <li><a href={config.social.linkedin}>LinkedIn</a></li>
     </ul>
+    <div class="yildiz"><Destek yer="hakkimizda" sponsor /></div>
   </article>
   <section class="cagri">
     <div class="kap">
@@ -52,6 +54,7 @@ const eposta = config.site.email;
   .projeler a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
   .adresler { display: flex; flex-wrap: wrap; gap: 0 28px; max-width: 68ch; margin-top: 28px; padding: 0; list-style: none; font-weight: 600; }
   .adresler a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+  .yildiz { max-width: 68ch; margin-top: 28px; }
   .cagri { background: var(--yuzey); }
   .cagri .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-block: 56px; }
   .cagri p { margin-top: 8px; }

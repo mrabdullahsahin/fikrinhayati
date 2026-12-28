@@ -5,6 +5,8 @@ import Kapak from "@/components/Kapak.astro";
 import Kartlar from "@/components/Kartlar.astro";
 import SoruListe from "@/components/SoruListe.astro";
 import { EKIP, kapakAlt, soruSayfalari } from "@/components/ortak";
+import Destek from "@/components/Destek.astro";
+import Sponsor from "@/components/Sponsor.astro";
 import Site from "@/layouts/Site.astro";
 import InceKart from "@/components/inceleme/Kart.astro";
 import { incelemeler } from "@/lib/inceleme";
@@ -57,6 +59,7 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
         <span>Soruları cevapla, rakamlarını ekle, kapağını biz hazırlayalım.</span>
       </a>
     </Kartlar>
+    <div class="sponsorlar"><Sponsor yer="ana-sayfa" /></div>
   </section>
 
   {inceleme.length > 0 && (
@@ -91,6 +94,7 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
     <h2>Merak ettiğin sorudan başla</h2>
     <p>Aynı soruya farklı proje sahiplerinin verdiği cevapları tek sayfada oku.</p>
     <SoruListe liste={soruSayfalari(hepsi)} />
+    <div class="yildiz"><Destek yer="ana-sayfa" /></div>
   </section>
   <noscript><style is:inline>.suzgec { display: none !important; }</style></noscript>
 </Site>
@@ -131,6 +135,8 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
   .alt p { margin-top: 8px; max-width: 60ch; }
   .uclu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 44px 56px; }
   .sorular { padding-block: 80px 96px; }
+  .sponsorlar:has(a:not([hidden])) { margin-top: 32px; }
+  .yildiz { margin-top: 64px; }
   .sorular > p { margin: 8px 0 28px; max-width: 60ch; }
 
   @media (max-width: 960px) {

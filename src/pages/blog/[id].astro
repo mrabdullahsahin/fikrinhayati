@@ -6,6 +6,9 @@ import Cubuk from "@/components/okuma/Cubuk.astro";
 import Kenar from "@/components/okuma/Kenar.astro";
 import Metin from "@/components/okuma/Metin.astro";
 import Son from "@/components/okuma/Son.astro";
+import Destek from "@/components/Destek.astro";
+import Sponsor from "@/components/Sponsor.astro";
+import { sponsorlar } from "@/lib/sponsor";
 import Site from "@/layouts/Site.astro";
 import { benzerler, okuma as okumaHazirla } from "@/lib/okuma";
 import { roportajlar } from "@/lib/roportaj";
@@ -47,6 +50,7 @@ const uzunluklar = [
       <div>
         <div class:list={["okuma-metin", { kisali: okuma.bolumlu }]} data-metin><Metin okuma={okuma} /></div>
         <Son adres={adres} />
+        <div class="yazi-sonu"><Sponsor yer="yazi" /><Destek yer="yazi-sonu" sponsor={!sponsorlar("yazi").length} /></div>
       </div>
     </div>
   </article>
@@ -55,6 +59,7 @@ const uzunluklar = [
 </Site>
 
 <style>
+  .yazi-sonu { display: grid; gap: 24px; margin-top: 24px; }
   .govde { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px 72px; align-items: start; padding-block: 56px 72px; }
   @media (max-width: 960px) {
     .govde { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
