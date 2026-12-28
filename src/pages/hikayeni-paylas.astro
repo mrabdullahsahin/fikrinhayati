@@ -1,0 +1,304 @@
+---
+import { sayfaSeo } from "@/lib/seo";
+import Alan from "@/components/Alan.astro";
+import AnlatSoru from "@/components/AnlatSoru.astro";
+import Kapak from "@/components/Kapak.astro";
+import { kapakAlt } from "@/components/ortak";
+import config from "@/config/config.json";
+import anlat from "@/data/anlat.json";
+import Site from "@/layouts/Site.astro";
+import { duzMetin, roportajlar } from "@/lib/roportaj";
+
+type Soru = { id: string; soru: string; ipucu?: string; ornek?: string; kim?: string; tur?: string };
+const bolumler = anlat.bolumler as { id: string; baslik: string; alt: string; sorular: Soru[] }[];
+
+const hepsi = await roportajlar();
+// Örnek cevaplar röportajlardaki cümlelerin aynısı olmak zorunda.
+for (const { ornek, kim } of bolumler.flatMap((b) => b.sorular))
+  if (ornek && !hepsi.some((r) => kim!.endsWith(`, ${r.proje.ad}`) && duzMetin(r.post.body ?? "").includes(ornek)))
+    throw new Error(`anlat.json: bu cümle röportajda yok: ${ornek}`);
+
+const kapaklar = anlat.kapaklar.flatMap((id) => hepsi.find((r) => r.id === id) ?? []);
+const eposta = config.site.email;
+const davet = `Selam, Fikrin Hayatı kendi projesini yapanlarla röportaj yapıyor. Aklıma sen geldin. Üç soruyla başlıyor, istediğin zaman kaldığın yerden devam edebiliyorsun: ${config.site.base_url}/hikayeni-paylas/`;
+const ADIM = [
+  ["Yaz ve gönder", "Yazabildiğin kadarı yeter. Eksik kalanı sonradan birlikte tamamlarız."],
+  ["İmla ve kapak bizden", "İmlayı düzeltir, logonla kapak görselini hazırlarız."],
+  ["Yayında", "Projen kendi sayfasını alır, rakamların Veriler tablosuna eklenir."],
+];
+const soruSay = (b: { sorular: Soru[] }) => b.sorular.filter((s) => !s.tur).length;
+---
+
+<Site {...sayfaSeo("projeni-anlat")}>
+  <div data-ekran="form">
+    <section class="kap bas">
+      <div class="hero">
+        <div>
+          <h1>Projeni anlat, sıradaki röportaj seninki olsun</h1>
+          <p class="ozet">Üç soruyla başla, istersen devam et. Yazdıkların bu tarayıcıda kendiliğinden saklanır, yarın kaldığın yerden sürdürürsün.</p>
+          <div class="dugmeler">
+            <button type="button" class="dugme" data-basla>Yazmaya başla</button>
+            <button type="button" class="metin-dugme" data-tanidik>Projem yok ama birini tanıyorum</button>
+          </div>
+          <noscript>
+            <p class="uyari">Bu form JavaScript ile çalışıyor. Tarayıcında kapalıysa soruları aşağıdan oku, cevaplarını <a href={`mailto:${eposta}`}>{eposta}</a> adresine e-postayla gönder.</p>
+          </noscript>
+        </div>
+        <figure>
+          <div>{kapaklar.map((r, i) => <Kapak kapak={r.kapak} alt={kapakAlt(r)} sizes="(max-width: 980px) 45vw, 260px" oncelikli={i < 2} />)}</div>
+          <figcaption>Şimdiye kadar {hepsi.length} proje burada anlatıldı.</figcaption>
+        </figure>
+      </div>
+      <ol>{ADIM.map(([a, b]) => <li><p>{a}</p><p>{b}</p></li>)}</ol>
+    </section>
+
+    <section class="kap govde">
+      <form novalidate data-endpoint={config.form.endpoint} data-eposta={eposta}>
+        <div>
+          <div id="kunye" class="kunye">
+            <h2>Sen ve projen</h2>
+            <div class="iki">
+              <Alan ad="ad" etiket="Adın soyadın" ornek="Hasan Civelek" ac="name" zorunlu />
+              <Alan ad="eposta" etiket="E-posta adresin" ornek="ornek@eposta.com" tip="email" mod="email" ac="email" zorunlu />
+              <Alan ad="proje" etiket="Projenin adı" ornek="Kitapi" zorunlu />
+              <Alan ad="link" etiket="Projenin adresi (varsa)" ornek="kitapi.com" mod="url" ac="url" />
+            </div>
+            <fieldset>
+              <legend>Ne yaptın?</legend>
+              <div>{anlat.turler.map((t) => <button type="button" class="cip" data-tur-sec={t.id} aria-pressed="false">{t.ad}</button>)}</div>
+            </fieldset>
+            <div class="bal" aria-hidden="true"><label>Bu alanı boş bırak<input type="text" name="ek_not" tabindex="-1" autocomplete="off" /></label></div>
+          </div>
+
+          {bolumler.map((b, i) => (
+            <div id={`s-${b.id}`} class="bolum" data-bolum={b.id}>
+              {i === 0 && <div class="ilk"><h2>{b.baslik}</h2><p>{b.alt}</p></div>}
+              {i === 1 && <div class="devam"><h2>Devam etmek istersen</h2><p>Hiçbiri zorunlu değil. Ne kadar anlatırsan röportajın o kadar dolu olur.</p></div>}
+              {i > 0 && (
+                <h3>
+                  <button type="button" class="kat" aria-expanded="false" aria-controls={`b-${b.id}`}>
+                    <span><b>{b.baslik}</b><span class="ikincil">{b.alt}</span></span>
+                    <span class="sag"><span data-say>{soruSay(b)} soru</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 18 18"><path d="M3 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                  </button>
+                </h3>
+              )}
+              <div id={`b-${b.id}`} class={b.id === "rakam" ? "ikili" : "tekli"} hidden={i > 0}>
+                {b.sorular.map((s, j) => <AnlatSoru {...s} kisa={b.id === "rakam"} genis={b.id === "rakam" && j === 0} zorunlu={i === 0} />)}
+              </div>
+            </div>
+          ))}
+
+          <div class="gorsel">
+            <label for="p-gorsel">Logo ve fotoğraflar</label>
+            <p id="i-gorsel">Drive ya da Dropbox bağlantısı yapıştır. Çalışma masan, ekibin, ilk ekran görüntün, ilk çizimin çok işe yarar.</p>
+            <textarea id="p-gorsel" name="gorsel" class="buyur kisa" rows="3" aria-describedby="i-gorsel"></textarea>
+          </div>
+
+          <div id="gonder" class="gonder">
+            <label><input id="p-onay" name="onay" type="checkbox" aria-required="true" /><span>Cevaplarımın ve gönderdiğim görsellerin Fikrin Hayatı’nda yayımlanmasını kabul ediyorum. <span class="bir">E-posta</span> adresim yayımlanmaz.</span></label>
+            <p role="alert" data-hata></p>
+            <div class="dugmeler">
+              <button type="submit" class="dugme">Röportajımı gönder</button>
+              <button type="button" class="metin-dugme" data-kopyala>Yazdıklarımı kopyala</button>
+              <button type="button" class="metin-dugme" data-eposta-yolu hidden>E-postayla gönder</button>
+            </div>
+          </div>
+        </div>
+
+        <aside aria-label="Röportajının durumu">
+          <div class="kart">
+            <div class="kapak-alani"><p data-kart-ad>Projenin adı</p><p data-kart-kim>Sen anlatıyorsun</p></div>
+            <div class="kart-ic">
+              <p class="hal" data-hal>Üç soruyla başla</p>
+              <div class="olcek" role="progressbar" aria-label="Röportajın ne kadarı yazıldı" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0 kelime"><div></div></div>
+              <p class="kelime" data-kelime></p>
+              <ul>
+                <li><button type="button" data-git="kunye"><span>Sen ve projen</span><b>0 / 3</b></button></li>
+                {bolumler.map((b) => <li><button type="button" data-git={b.id}><span>{b.id === "temel" ? "Üç temel soru" : b.baslik}</span><b>0 / {soruSay(b)}</b></button></li>)}
+              </ul>
+              <p class="kayit" role="status" data-kayit></p>
+            </div>
+          </div>
+        </aside>
+      </form>
+    </section>
+
+    <div class="cubuk">
+      <div><p data-hal>Üç soruyla başla</p><p data-kisa>0 kelime</p><p data-kayit></p></div>
+      <button type="button" class="dugme" data-sonraki>Sıradaki</button>
+    </div>
+  </div>
+
+  <section class="kap son" data-ekran="bitti" tabindex="-1" aria-labelledby="bitti-baslik" hidden>
+    <h2 id="bitti-baslik" class="buyuk" data-tesekkur></h2>
+    <p class="ozet">Yazdıklarını okuyup <b data-donus></b> adresine yazacağız. Aklına bir şey gelirse geri dönüp ekleyebilirsin.</p>
+    <div class="dugmeler"><a class="dugme" href="/#roportajlar">Diğer röportajları oku</a><button type="button" class="metin-dugme" data-don>Cevaplarıma dön</button></div>
+  </section>
+
+  <section class="kap son" data-ekran="eposta" tabindex="-1" aria-labelledby="eposta-baslik" hidden>
+    <h2 id="eposta-baslik" class="buyuk">Son bir adım kaldı</h2>
+    <p class="ozet">Cevapların hazır ama henüz bize ulaşmadı. <span data-yol></span></p>
+    <p class="ozet">Adresimiz <a href={`mailto:${eposta}`}>{eposta}</a>.</p>
+    <div class="dugmeler">
+      <button type="button" class="dugme" data-mektup>Cevaplarını kopyala ve e-postayı aç</button>
+      <button type="button" class="metin-dugme" data-indir>Metin dosyası olarak indir</button>
+      <button type="button" class="metin-dugme" data-don>Cevaplarıma dön</button>
+    </div>
+    <p class="sonuc" role="status" data-sonuc></p>
+    <details><summary>Gönderilecek metni gör</summary><textarea class="buyur kisa" readonly aria-label="Gönderilecek metin" data-metin></textarea></details>
+  </section>
+
+  <section id="tanidik" class="tanidik">
+    <div class="kap">
+      <div>
+        <h2>Projesi olan birini tanıyor musun?</h2>
+        <p>Bu sayfayı ona gönder. Mesajı istediğin gibi değiştirebilirsin.</p>
+      </div>
+      <div>
+        <label for="p-davet">Göndereceğin mesaj</label>
+        <textarea id="p-davet" name="davet" class="buyur kisa" rows="4">{davet}</textarea>
+        <div class="dugmeler">
+          <a class="dugme" href={`https://wa.me/?text=${encodeURIComponent(davet)}`} target="_blank" rel="noopener" data-wa>WhatsApp’tan gönder</a>
+          <button type="button" class="metin-dugme" data-davet-kopyala>Mesajı kopyala</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <style is:inline>
+      [data-basla], [data-tanidik], .gonder, .gorsel, aside, .cubuk, .kunye, .kat svg, [data-ornek], [data-davet-kopyala] { display: none !important; }
+      .bolum > [hidden], .soru[hidden] { display: grid !important; }
+      .soru[hidden] { display: block !important; }
+      .soru textarea { display: none !important; }
+    </style>
+  </noscript>
+</Site>
+
+<style>
+  [data-ekran][hidden] { display: none; }
+  .bas { padding-block: 56px 72px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; }
+  h1 { max-width: 17ch; line-height: 1.06; }
+  .ozet { margin-top: 18px; max-width: 54ch; font-size: 20px; line-height: 1.45; }
+  .ozet b { overflow-wrap: anywhere; }
+  .ozet a, .uyari a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .uyari { margin-top: 20px; padding: 16px 18px; border-radius: 6px; background: var(--yuzey); }
+  .dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+  .dugme { min-height: 56px; }
+  .dugme[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+  .metin-dugme:hover { text-decoration-thickness: 2px; }
+  .metin-dugme[hidden] { display: none; }
+  figure > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  figure :global(.kapak) { border-radius: 6px; }
+  figcaption { margin-top: 12px; font-size: 17px; color: var(--metin-ikincil); }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-top: 56px; padding: 0; list-style: none; }
+  ol li { padding-top: 14px; border-top: 2px solid var(--cizgi-guclu); }
+  ol p { font-size: 21px; font-weight: 700; }
+  ol p + p { margin-top: 6px; font-size: inherit; font-weight: inherit; line-height: 1.45; }
+
+  .govde { padding-block: 8px 88px; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px 72px; align-items: start; }
+  .kunye { padding: 32px; background: var(--yuzey); border-radius: 8px; }
+  form h2 { font-size: clamp(29px, 1.5rem + 0.6vw, 32px); }
+  .kunye h2 { margin-bottom: 22px; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  fieldset { margin: 8px 0 0; padding: 0; border: 0; min-width: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+  fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .kunye, .bolum, .gonder, .tanidik { scroll-margin-top: 24px; }
+  .ilk { margin-top: 52px; }
+  .devam { margin: 44px 0 20px; }
+  .ilk p, .devam p { margin-top: 8px; font-size: 19px; }
+  h3 { font-size: inherit; line-height: inherit; }
+  .kat { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; padding: 20px 0; border: 0; border-top: 1px solid var(--alan-cizgi); background: none; font-weight: 450; text-align: left; }
+  .kat > span { min-width: 0; }
+  .kat b { display: block; font-size: 24px; line-height: 1.25; }
+  .kat .ikincil { display: block; margin-top: 2px; font-size: 17px; }
+  .kat:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .sag { flex: none; display: flex; align-items: center; gap: 14px; white-space: nowrap; font-size: 17px; font-weight: 600; }
+  .kat svg { flex: none; }
+  .kat[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .tekli { display: grid; gap: 26px; padding: 28px 0 20px; }
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; padding: 10px 0 24px; }
+  .tekli > :global(*), .ikili > :global(*) { min-width: 0; }
+  .tekli[hidden], .ikili[hidden] { display: none; }
+
+  :global(.buyur) {
+    display: block; width: 100%; min-height: calc(6lh + 30px); padding: 14px 16px; overflow: hidden; resize: vertical; field-sizing: content;
+    border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-size: 18px; line-height: 1.55;
+  }
+  :global(.buyur.kisa) { min-height: calc(3lh + 30px); }
+  :global(.buyur::placeholder) { color: var(--metin-ikincil); opacity: 1; }
+  :global(.buyur[aria-invalid="true"]) { border: 2px solid var(--hata); }
+
+  .gorsel { margin-top: 48px; }
+  .gorsel label { display: block; font-size: 24px; line-height: 1.25; font-weight: 700; }
+  .gorsel p { margin: 6px 0 12px; font-size: 17px; color: var(--metin-ikincil); }
+  .gonder { margin-top: 40px; padding-top: 28px; border-top: 2px solid var(--cizgi-guclu); }
+  .gonder label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; line-height: 1.45; cursor: pointer; }
+  .bir { white-space: nowrap; }
+  .gonder input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--dugme); }
+  .gonder [data-hata] { margin-top: 14px; min-height: 27px; font-weight: 700; color: var(--hata); }
+  .gonder .dugmeler { margin-top: 8px; }
+
+  aside { position: sticky; top: 24px; }
+  .kart { border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
+  .kapak-alani { display: flex; flex-direction: column; justify-content: flex-end; min-height: 148px; padding: 18px 20px; background: var(--sari); color: var(--sari-metin); }
+  .kapak-alani p { font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .kapak-alani p + p { margin-top: 6px; font-size: 17px; line-height: 1.4; font-weight: 450; letter-spacing: 0; }
+  .kart-ic { padding: 20px; }
+  .hal { font-size: 21px; line-height: 1.25; font-weight: 700; }
+  .olcek { height: 8px; margin: 14px 0 10px; overflow: hidden; border-radius: 4px; background: var(--dolgu-zemin); }
+  .olcek div { width: 0; height: 100%; background: var(--dolgu); transition: width 0.3s ease-out; }
+  .kelime { font-size: 17px; line-height: 1.4; }
+  .kart ul { margin-top: 18px; padding: 0; border-top: 1px solid var(--cizgi); list-style: none; }
+  .kart li { border-bottom: 1px solid var(--cizgi); }
+  .kart li button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font-size: 17px; text-align: left; }
+  .kart li button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .kart li b { white-space: nowrap; }
+  .kayit { margin-top: 14px; min-height: 24px; font-size: 16px; color: var(--metin-ikincil); }
+
+  .cubuk { display: none; }
+
+  .son { padding-block: 88px; outline: none; }
+  .son .buyuk { max-width: 18ch; font-size: clamp(35px, 1.6rem + 2.1vw, 56px); line-height: 1.07; letter-spacing: -0.025em; }
+  .son .ozet { max-width: 56ch; }
+  .sonuc { margin-top: 16px; min-height: 27px; font-weight: 700; }
+  details { max-width: 68ch; margin-top: 12px; }
+  summary { display: list-item; min-height: 44px; padding: 8px 0; font-weight: 600; cursor: pointer; }
+  details textarea { max-height: 420px; overflow: auto; }
+
+  .tanidik { background: var(--yuzey); }
+  .tanidik .kap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 72px; align-items: start; padding-block: 64px; }
+  .tanidik p { margin-top: 14px; max-width: 46ch; font-size: 19px; }
+  .tanidik label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .tanidik .dugmeler { margin-top: 16px; }
+
+  @media (max-width: 980px) {
+    :global(html) { scroll-padding-bottom: 96px; }
+    .hero, form, .tanidik .kap { grid-template-columns: minmax(0, 1fr); }
+    aside { display: none; }
+    .cubuk { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 2px solid var(--cizgi-guclu); background: var(--zemin); }
+    .cubuk div { min-width: 0; }
+    .cubuk p { font-size: 16px; line-height: 1.25; font-weight: 700; }
+    .cubuk p + p { margin-top: 2px; font-size: 15px; font-weight: 450; }
+    .cubuk .dugme { min-height: 48px; padding: 0 18px; white-space: nowrap; }
+  }
+  @media (max-width: 640px) {
+    .bas { padding-block: 40px 44px; }
+    .iki, ol, .ikili { grid-template-columns: minmax(0, 1fr); }
+    ol { margin-top: 36px; }
+    .kunye { padding: 20px 16px; }
+    .govde { padding-bottom: 48px; }
+    .dugme { padding: 0 20px; }
+    .son { padding-block: 48px; }
+    .tanidik .kap { padding-block: 44px; }
+  }
+</style>
+
+<script>
+  import "@/scripts/anlat";
+</script>

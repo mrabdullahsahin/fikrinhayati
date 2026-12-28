@@ -1,0 +1,62 @@
+{
+  "bolumler": [
+    {
+      "id": "temel",
+      "baslik": "Üç soruyla başla",
+      "alt": "Birer cümle bile yeter. Adını, e-postanı ve projenin adını da yazınca gönderebilirsin.",
+      "sorular": [
+        { "id": "fikir", "soru": "{X} nasıl ortaya çıktı?", "ipucu": "Hangi eksiği ya da ihtiyacı gördün? İlk ne yaptın?", "ornek": "O zamanlar proje fikri arıyordum. Bu kitabın bir uygulaması neden olmasın dedim ve işe koyuldum.", "kim": "Yusuf Demirci, 504 Words" },
+        { "id": "ilk", "soru": "İlk kullanıcın ya da müşterin nasıl geldi?", "ipucu": "Kimdi, seni nereden buldu, ne hissettin?", "ornek": "İlk kullanıcılarım, nöbet aralarında projeyi gösterdiğim yakın doktor arkadaşlarım ve çalışma grubum oldu.", "kim": "Burak Can, Memotris" },
+        { "id": "zor", "soru": "En çok nerede zorlandın, nasıl aştın?", "ipucu": "Teknik, para, zaman ya da moral. Hangisi seni yavaşlattıysa.", "ornek": "Tam zamanlı bir işte çalışıyorsanız akşam eve gelip uzanmak, Dota oynamak, film seyretmek çok tatlı geliyor. En çok zorlandığımız nokta bu fiziksel yorgunluğa rağmen motivasyon bulabilmek olmuştur herhalde.", "kim": "Göksel Köksal, Koin" }
+      ]
+    },
+    {
+      "id": "rakam",
+      "baslik": "Rakamlar",
+      "alt": "Kısa yaz, yaklaşık olsun. Paylaşmak istemediğini boş bırak.",
+      "sorular": [
+        { "id": "ekip", "soru": "Ekipte kaç kişi var, kim ne yapıyor?" },
+        { "id": "sure", "soru": "İlk sürüm ne kadar sürdü?" },
+        { "id": "gider", "soru": "Ayda ne kadar harcıyorsun, neye?", "ornek": "Şu Anda sadece sunucu masrafı var, o da aylık 15 dolar.", "kim": "Yusuf Demirci, 504 Words" },
+        { "id": "gelir", "soru": "Ayda ne kadar kazanıyorsun, nereden?", "ornek": "Subcap uygulama içi satın alma ile gelir elde ediyor.", "kim": "Zeynep Elif Özdemir, Subcap" },
+        { "id": "kullanici", "soru": "Kaç kullanıcın ya da müşterin var?", "ornek": "Aşağı yukarı 2 sene içerisinde 6300 indirilme aldık.", "kim": "Göksel Köksal, Koin" }
+      ]
+    },
+    {
+      "id": "urun",
+      "baslik": "Ürün ve büyüme",
+      "alt": "Nasıl yaptın, nasıl duyurdun?",
+      "sorular": [
+        { "id": "arac", "soru": "Hangi araçları kullandın, neden?", "ipucu": "Dil, kütüphane, tasarım aracı, makine, malzeme. Ne kullandıysan.", "ornek": "Çoğunlukla native component’ler kullandığım için tasarım konusunu oldukça basit tuttum.", "kim": "Yusuf Demirci, 504 Words" },
+        { "id": "buyume", "soru": "Büyütmek için ne denedin, hangisi işe yaradı?", "ipucu": "İşe yaramayanları da yaz, en çok onlar okunur.", "ornek": "Kulaktan kulağa, öğretmenden öğretmene duyularak Kitapi kitlesi büyüdü.", "kim": "Hasan Civelek, Kitapi" },
+        { "id": "ozel-mobil", "tur": "mobil", "soru": "Uygulaman başka ülkelerde de kullanılıyor mu?", "ipucu": "En çok hangi ülkeden geliyorlar, bir farkları var mı?", "ornek": "Evet tüm dünyada yayınlanıyor. Kullanıcılarımın çoğu İran'dan.", "kim": "Yusuf Demirci, 504 Words" },
+        { "id": "ozel-web", "tur": "web", "soru": "Yapay zekâ işine nerede yaradı?", "ipucu": "Kod yazarken ya da ürünün içinde. Yaramadıysa onu da yaz.", "ornek": "Yapay zeka benim gibi tek başına çalışan biri için gerçek bir süper güç.", "kim": "Burak Can, Memotris" },
+        { "id": "ozel-hizmet", "tur": "hizmet", "soru": "Seni benzerlerinden ayıran ne?", "ipucu": "Müşterin neden seni seçiyor?" },
+        { "id": "ozel-urun", "tur": "urun", "soru": "Bir ürün nasıl hazırlanıyor?", "ipucu": "Fikirden rafa kadar adımları anlat.", "ornek": "KiDoSe’de kitlerin hazırlanma süreci, bir fikirle değil bir ihtiyaçla başlar.", "kim": "Celalettin Özer, KiDoSe" }
+      ]
+    },
+    {
+      "id": "ders",
+      "baslik": "Sen ve öğrendiklerin",
+      "alt": "Seni tanıyalım, yeni başlayana ne söylerdin?",
+      "sorular": [
+        { "id": "kim", "soru": "Kimsin, bu işe nasıl başladın?", "ipucu": "Nereden geldiğini de anlat. Meslek, okul, ilk denemeler.", "ornek": "Önlüğümü çıkardığım an, bilgisayar başına geçip kod yazan tutkulu bir yazılım geliştiriciye dönüşüyorum.", "kim": "Burak Can, Memotris" },
+        { "id": "bastan", "soru": "Baştan başlasan neyi farklı yapardın?", "ornek": "Şimdiki aklımız olsa çok daha erken piyasaya çıkıp, mükemmeliyetçilik yapmazdık.", "kim": "Zeynep Elif Özdemir, Subcap" },
+        { "id": "oneri", "soru": "Yeni başlayana ne önerirsin?", "ornek": "Uygulama geliştirmek istiyor ama fikir bulamıyorlarsa var olan fikirler üzerinden gidip deneme yanılma yapsınlar.", "kim": "Mert Toptaş, JusTerm" },
+        { "id": "plan", "soru": "Bundan sonra ne var?", "ornek": "Ondan sonraki versiyonda ise haftalık ve aylık üyelik modeli getireceğim.", "kim": "Yusuf Demirci, 504 Words" }
+      ]
+    }
+  ],
+  "turler": [
+    { "id": "mobil", "ad": "Mobil uygulama" },
+    { "id": "web", "ad": "Web uygulaması" },
+    { "id": "hizmet", "ad": "Ajans ya da hizmet" },
+    { "id": "urun", "ad": "Fiziksel ürün" }
+  ],
+  "kapaklar": [
+    "kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek",
+    "memotris-fikrin-hayati-roportaji",
+    "kidose-fikrin-hayati-roportaji",
+    "subcap-fikrin-hayati-roportaji-zeynep-elif-ozdemir"
+  ]
+}
