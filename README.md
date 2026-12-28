@@ -26,10 +26,6 @@
 
 - <a href="https://astro.build/" target="_blank">Astro</a>
 
-# Kullanılan Tema
-
-- - <a href="https://github.com/themefisher/bookworm-light-astro" target="_blank">Bookworm Light Astro</a>
-
 <br>
 
 # 👍 Kurulum
@@ -43,6 +39,20 @@ Projeyi ayağa kaldır;
 
     npm install
     npm run dev
+
+Yeni röportaj ekle;
+
+1. Metni `src/content/posts/<adres>/index.md` dosyasına, kapağı `public/images/posts/` klasörüne koy.
+2. Künye ve tablo bilgilerini `src/data/projeler.json` dosyasına ekle.
+3. Bölümleri ve kısa okumayı istersen `src/data/okuma/<adres>.json` dosyasına yaz. Bu dosya olmadan da sayfa çalışır.
+4. Sosyal medya görsellerini hazırla:
+
+        npm run paylasim -- <adres>
+
+Yayımlamadan önce denetle;
+
+    npm run build
+    npm run kontrol
 
 <br>
 
