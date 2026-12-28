@@ -53,7 +53,8 @@ Yeni inceleme ekle;
 
 1. Metni `src/content/incelemeler/<adres>/index.md` dosyasına, kapağı `public/images/posts/` klasörüne koy.
 2. Künyedeki her bilgiye tarih ve kaynak yaz. Grafikler `grafikler` alanında tanımlanır, metinde `[grafik: ad]` satırıyla yerleşir.
-3. Son başlık her zaman "Kaynaklar" olsun.
+3. `suzgec` alanına ekip, gelir modeli ve büyüme yolunu yaz; liste sayfasındaki filtreler bunları kullanır.
+4. Son başlık her zaman "Kaynaklar" olsun.
 
 Ziyaretleri ölçmek istersen `src/config/config.json` içindeki `analytics` alanına Umami'nin betik adresini (`src`) ve site kimliğini (`id`) yaz. Boş kaldıkça hiçbir ölçüm kodu yüklenmez. Paylaşım bağlantılarının UTM adları `src/data/utm.json` dosyasında.
 

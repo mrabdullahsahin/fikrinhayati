@@ -38,6 +38,12 @@ const incelemeler = defineCollection({
     tarih: z.date(),
     kapak: z.string(),
     kunye: z.array(z.object({ ad: z.string(), deger: z.string(), tarih: z.string(), kaynak: z.string(), adres: z.string().url() })),
+    /** Liste sayfasındaki filtreler. Araçlar künyeden okunur. */
+    suzgec: z.object({
+      ekip: z.enum(["tek", "ekip"]),
+      model: z.array(z.enum(["abonelik", "tek-seferlik", "reklam", "komisyon"])).min(1),
+      buyume: z.array(z.enum(["tavsiye", "reklam", "icerik", "sosyal", "etkinlik"])),
+    }),
     /** Kenarda ve okuma çubuğunda görünen kısa adlar, başlık sırasıyla. */
     kisaAdlar: z.array(z.string()),
     grafikler: z.record(z.object({

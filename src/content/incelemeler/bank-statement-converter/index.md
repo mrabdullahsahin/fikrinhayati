@@ -14,6 +14,7 @@ kunye:
   - { ad: "Müşteri", deger: "Yaklaşık 1.000 kişi ödüyor", tarih: "Temmuz 2025", kaynak: "Starter Story", adres: "https://www.starterstory.com/angus" }
   - { ad: "Büyüme", deger: "Google araması", tarih: "Temmuz 2025", kaynak: "Starter Story", adres: "https://www.starterstory.com/angus" }
   - { ad: "Araçlar", deger: "Kotlin, Next.js, AWS, Netlify, Stripe", tarih: "Temmuz 2025", kaynak: "Starter Story", adres: "https://www.starterstory.com/angus" }
+suzgec: { ekip: "tek", model: ["abonelik"], buyume: ["icerik", "reklam"] }
 kisaAdlar: ["Fikir", "Reklam dönemi", "Büyüme", "Fiyatlandırma", "Teknik zorluk", "Tutmayan denemeler", "Düşüş", "İptal nedenleri", "Bundan sonrası", "Dersler", "Kaynaklar"]
 grafikler:
   reklam:

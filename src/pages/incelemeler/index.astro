@@ -1,28 +1,194 @@
 ---
-import InceKart from "@/components/inceleme/Kart.astro";
-import One from "@/components/inceleme/One.astro";
-import ListeSayfa from "@/components/ListeSayfa.astro";
+import Satir from "@/components/inceleme/Satir.astro";
 import Site from "@/layouts/Site.astro";
-import { incelemeler } from "@/lib/inceleme";
+import { incelemeler, type Inceleme } from "@/lib/inceleme";
+import { duzMetin } from "@/lib/roportaj";
 import { sayfaSeo } from "@/lib/seo";
+import { katla } from "@/scripts/katla";
+import Slugger from "github-slugger";
+import "@/styles/suzgec.css";
 
-const [son, ...onceki] = await incelemeler();
+const hepsi = await incelemeler();
+const n = hepsi.length;
+
+const araclar = (i: Inceleme) => i.veri.kunye.find((k) => k.ad === "Araçlar")?.deger.split(", ") ?? [];
+const sluglar = new Slugger();
+const aracSlug = new Map([...new Set(hepsi.flatMap(araclar))].sort((a, b) => a.localeCompare(b, "tr")).map((ad) => [ad, sluglar.slug(ad)]));
+
+type Suzgec = { ad: string; etiket: string; secenekler: [string, string][]; al: (i: Inceleme) => string[] };
+const TANIM: Suzgec[] = [
+  { ad: "ekip", etiket: "Ekip", secenekler: [["tek", "Tek kişi"], ["ekip", "Ekip"]], al: (i) => [i.veri.suzgec.ekip] },
+  { ad: "model", etiket: "Gelir modeli", secenekler: [["abonelik", "Abonelik"], ["tek-seferlik", "Tek seferlik satış"], ["reklam", "Reklam geliri"], ["komisyon", "Komisyon"]], al: (i) => i.veri.suzgec.model },
+  { ad: "buyume", etiket: "Büyüme", secenekler: [["tavsiye", "Tavsiye ve referans"], ["reklam", "Reklam"], ["icerik", "İçerik ve SEO"], ["sosyal", "Sosyal medya, topluluk"], ["etkinlik", "Etkinlik"]], al: (i) => i.veri.suzgec.buyume },
+  { ad: "arac", etiket: "Araç", secenekler: [...aracSlug].map(([ad, k]) => [k, ad]), al: (i) => araclar(i).map((a) => aracSlug.get(a)!) },
+];
+const adet = (s: Suzgec, k: string) => hepsi.filter((i) => s.al(i).includes(k)).length;
+/** Karşılığı olmayan seçenek yazılmaz. Bütün incelemelerde aynı olan filtre, ayırt etmeye başlayınca kendiliğinden görünür. */
+const SUZGECLER = TANIM.map((s) => ({ ...s, secenekler: s.secenekler.filter(([k]) => adet(s, k)) })).filter((s) => s.secenekler.some(([k]) => adet(s, k) < n));
+const SIRA = [["yeni", "En yeni"], ["eski", "En eski"], ["ad", "Ada göre, A’dan Z’ye"]];
+
+const aranan = (i: Inceleme) =>
+  katla([i.veri.ad, i.veri.kisi, i.veri.baslik, i.veri.aciklama, ...i.veri.kunye.flatMap((k) => [k.ad, k.deger]), ...i.okuma.bolumler[0].sorular.flatMap((s) => [s.soru, s.kisa])].map(duzMetin).join(" "));
 ---
 
 <Site {...sayfaSeo("incelemeler")}>
-  <ListeSayfa baslik="İncelemeler" aciklama="Bunlar röportaj değil. Kurucuların herkese açık yazılarından ve başka yayınlara verdiği röportajlardan derliyoruz. Her rakamın yanında tarihi ve kaynağı var.">
-    {son && <One i={son} />}
-    {onceki.length > 0 && (
-      <section class="onceki">
-        <h2>Önceki incelemeler</h2>
-        <div class="liste">{onceki.map((i) => <InceKart i={i} />)}</div>
-      </section>
-    )}
-  </ListeSayfa>
+  <section class="kap incelemeler suzgecli">
+    <h1>İncelemeler</h1>
+    <p class="ozet">Bunlar röportaj değil. Kurucuların herkese açık yazılarından ve başka yayınlara verdiği röportajlardan derliyoruz. Her rakamın yanında tarihi ve kaynağı var.</p>
+
+    <search class="kutu">
+      <label for="ara">Ara</label>
+      <input id="ara" type="search" placeholder="Proje, kişi, araç, konu" autocomplete="off" enterkeyhint="search" />
+      {SUZGECLER.length > 0 && (
+        <Fragment>
+          <button type="button" class="ac" aria-expanded="false" aria-controls="suzgecler">Filtreleri aç</button>
+          <div id="suzgecler">
+            <div class="secimler" style={`--kolon: ${SUZGECLER.length}`}>
+              {SUZGECLER.map((s) => (
+                <div>
+                  <label for={`f-${s.ad}`}>{s.etiket}</label>
+                  <select id={`f-${s.ad}`} data-suzgec={s.ad} autocomplete="off">
+                    <option value="">Hepsi</option>
+                    {s.secenekler.map(([k, ad]) => <option value={k} data-ad={ad}>{ad} ({adet(s, k)})</option>)}
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Fragment>
+      )}
+    </search>
+
+    <div class="durum">
+      <p role="status" data-durum>{n} inceleme</p>
+      <div class="sag">
+        <button type="button" class="metin-dugme" data-temizle hidden>Aramayı ve filtreleri temizle</button>
+        <div class="sirala">
+          <label for="sirala">Sırala</label>
+          <select id="sirala" autocomplete="off">{SIRA.map(([k, ad]) => <option value={k}>{ad}</option>)}</select>
+        </div>
+      </div>
+    </div>
+
+    <div data-liste>
+      {hepsi.map((i, s) => (
+        <Satir
+          i={i}
+          oncelikli={s === 0}
+          data-sira={s}
+          data-ad={i.veri.ad}
+          data-ara={aranan(i)}
+          {...Object.fromEntries(TANIM.map((t) => [`data-${t.ad}`, t.al(i).join(" ")]))}
+        />
+      ))}
+    </div>
+
+    <div class="bos" hidden>
+      <p class="buyuk">Buna uyan bir inceleme yok</p>
+      <p>Daha kısa bir kelime dene ya da filtrelerden birini kaldır.</p>
+      <button type="button" class="dugme" data-temizle>Hepsini göster</button>
+    </div>
+  </section>
+  <noscript><style is:inline>.kutu, .sag { display: none !important; }</style></noscript>
 </Site>
 
 <style>
-  .onceki { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--cizgi); }
-  .onceki h2 { margin-bottom: 28px; }
-  .liste { display: grid; gap: 48px; max-width: 960px; }
+  .incelemeler { padding-block: 56px 64px; }
+  .ozet { margin: 16px 0 32px; max-width: 64ch; font-size: 20px; line-height: 1.45; }
+  @media (max-width: 640px) {
+    .incelemeler { padding-block: 40px 32px; }
+    .ozet { margin-bottom: 24px; font-size: 19px; }
+  }
 </style>
+
+<script>
+  import { katla } from "@/scripts/katla";
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+
+  const ara = $<HTMLInputElement>("#ara");
+  const sirala = $<HTMLSelectElement>("#sirala");
+  const liste = $("[data-liste]");
+  const bos = $(".bos");
+  const durum = $("[data-durum]");
+  const temizle = $$("[data-temizle]");
+  const ac = document.querySelector<HTMLElement>(".ac");
+  const secimler = $$<HTMLSelectElement>("[data-suzgec]");
+  const yazilar = $$("[data-liste] > article");
+
+  const secili = () => Object.fromEntries(secimler.map((s) => [s.dataset.suzgec!, s.value]));
+  const uyar = (el: HTMLElement, f: Record<string, string>, k: string[]) =>
+    k.every((w) => el.dataset.ara!.includes(w)) && Object.entries(f).every(([ad, v]) => !v || el.dataset[ad]!.split(" ").includes(v));
+
+  function ciz() {
+    const k = katla(ara.value).split(/\s+/).filter(Boolean), f = secili();
+    const kac = Object.values(f).filter(Boolean).length;
+    let sayi = 0;
+    for (const el of yazilar) {
+      el.hidden = !uyar(el, f, k);
+      if (!el.hidden) sayi++;
+    }
+    // Her seçeneğin yanında, seçilirse kaç inceleme kalacağı yazar.
+    for (const s of secimler)
+      for (const o of [...s.options].slice(1)) {
+        const adet = yazilar.filter((el) => uyar(el, { ...f, [s.dataset.suzgec!]: o.value }, k)).length;
+        o.textContent = `${o.dataset.ad} (${adet})`;
+        o.disabled = !adet && s.value !== o.value;
+      }
+    const kirli = k.length > 0 || kac > 0;
+    durum.textContent = kirli ? `${sayi} inceleme bulundu` : `${yazilar.length} inceleme`;
+    temizle[0].hidden = !kirli;
+    bos.hidden = !!sayi;
+    if (ac) ac.textContent = (ac.getAttribute("aria-expanded") === "true" ? "Filtreleri kapat" : "Filtreleri aç") + (kac ? ` (${kac} seçili)` : "");
+  }
+
+  function dizi() {
+    const sira = (el: HTMLElement) => Number(el.dataset.sira);
+    yazilar.sort((a, b) =>
+      sirala.value === "ad" ? a.dataset.ad!.localeCompare(b.dataset.ad!, "tr") : (sira(a) - sira(b)) * (sirala.value === "eski" ? -1 : 1),
+    );
+    liste.append(...yazilar);
+  }
+
+  /** Seçimler adres çubuğunda durur; bağlantıyı alan aynı listeyi görür. */
+  function adreseYaz() {
+    const p = new URLSearchParams();
+    if (ara.value.trim()) p.set("ara", ara.value.trim());
+    Object.entries(secili()).forEach(([k, v]) => v && p.set(k, v));
+    if (sirala.value !== "yeni") p.set("sirala", sirala.value);
+    const s = p.toString();
+    history.replaceState(history.state, "", location.pathname + (s ? `?${s}` : "") + location.hash);
+  }
+
+  let bekle = 0;
+  ara.addEventListener("input", () => {
+    ciz();
+    clearTimeout(bekle);
+    bekle = window.setTimeout(adreseYaz, 300);
+  });
+  secimler.forEach((s) => s.addEventListener("change", () => { ciz(); adreseYaz(); }));
+  sirala.addEventListener("change", () => { dizi(); adreseYaz(); });
+  temizle.forEach((d) =>
+    d.addEventListener("click", () => {
+      clearTimeout(bekle);
+      ara.value = "";
+      secimler.forEach((s) => (s.value = ""));
+      ciz();
+      adreseYaz();
+      ara.focus();
+    }),
+  );
+  ac?.addEventListener("click", () => {
+    ac.setAttribute("aria-expanded", String(ac.getAttribute("aria-expanded") !== "true"));
+    ciz();
+  });
+
+  const p = new URLSearchParams(location.search);
+  const sec = (s: HTMLSelectElement, v: string | null, yoksa: string) => (s.value = [...s.options].some((o) => o.value === v) ? v! : yoksa);
+  ara.value = p.get("ara") ?? "";
+  secimler.forEach((s) => sec(s, p.get(s.dataset.suzgec!), ""));
+  sec(sirala, p.get("sirala"), "yeni");
+  if (sirala.value !== "yeni") dizi();
+  ciz();
+</script>

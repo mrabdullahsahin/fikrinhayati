@@ -14,6 +14,7 @@ kunye:
   - { ad: "Fiyat", deger: "649 dolar, tek seferlik", tarih: "Aralık 2026", kaynak: "SaaS Pegasus", adres: "https://www.saaspegasus.com/pricing/" }
   - { ad: "Büyüme", deger: "Google araması", tarih: "Mayıs 2021", kaynak: "Indie Hackers", adres: "https://www.indiehackers.com/product/saas-pegasus/100-000-from-side-projects--MZm0EITkMqc4AA4JDYO" }
   - { ad: "Araçlar", deger: "Django, Tailwind CSS, HTMX, React, Celery", tarih: "Aralık 2026", kaynak: "SaaS Pegasus", adres: "https://www.saaspegasus.com/" }
+suzgec: { ekip: "tek", model: ["tek-seferlik"], buyume: ["icerik"] }
 kisaAdlar: ["Fikir", "İlk satışlar", "Fiyatlandırma", "İndirim ve rehberler", "Rakamları gizlemesi", "Zirve", "Düşüş", "Ne denedi?", "Bundan sonrası", "Dersler", "Kaynaklar"]
 grafikler:
   aylik:
