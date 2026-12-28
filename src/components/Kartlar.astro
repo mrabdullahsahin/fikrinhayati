@@ -1,0 +1,19 @@
+---
+import Kart from "@/components/Kart.astro";
+import type { Roportaj } from "@/lib/roportaj";
+
+interface Props {
+  liste: Roportaj[];
+  baslik?: "h2" | "h3";
+}
+const { liste, baslik } = Astro.props;
+---
+
+<div class="kartlar">
+  {liste.map((r) => <Kart r={r} baslik={baslik} />)}
+  <slot />
+</div>
+
+<style>
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 44px 28px; }
+</style>

@@ -1,0 +1,11 @@
+---
+import ListeSayfa from "@/components/ListeSayfa.astro";
+import SoruListe from "@/components/SoruListe.astro";
+import { soruSayfalari } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
+---
+
+<Site title="Sorular ve cevapları | Fikrin Hayatı" description="Fikir nasıl çıktı, ilk müşteri nereden geldi, ne zorladı? Aynı soruya farklı proje sahiplerinin verdiği cevapları tek sayfada oku.">
+  <ListeSayfa baslik="Sorular" aciklama="Aynı soruya farklı proje sahiplerinin verdiği cevapları tek sayfada oku."><SoruListe liste={soruSayfalari(await roportajlar())} /></ListeSayfa>
+</Site>

@@ -1,19 +1,29 @@
 ---
-import Base from "@/layouts/Base.astro";
+import Kartlar from "@/components/Kartlar.astro";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
+
+const son = (await roportajlar()).slice(0, 3);
 ---
 
-<Base title="Page Not Found">
-  <section class="section">
-    <div class="container">
-      <div class="flex h-[40vh] items-center justify-center">
-        <div class="text-center">
-          <h1 class="h2 md:h1 mb-4">Error 404</h1>
-          <div class="content">
-            <p>Page Not Found</p>
-          </div>
-          <a href="/" class="btn btn-primary mt-8">Back to home</a>
-        </div>
-      </div>
+<Site title="Sayfa bulunamadı | Fikrin Hayatı" description="Aradığın sayfa bu adreste yok. Ana sayfaya, veriler tablosuna ya da son röportajlara buradan geçebilirsin." noindex>
+  <section class="kap">
+    <h1>Bu adreste bir sayfa yok</h1>
+    <p>Adres değişmiş ya da yanlış yazılmış olabilir.</p>
+    <div class="yollar">
+      <a class="dugme" href="/">Ana sayfaya git</a>
+      <a class="dugme-cizgi" href="/veriler/">Verileri aç</a>
     </div>
+    <h2>Son röportajlar</h2>
+    <Kartlar liste={son} />
   </section>
-</Base>
+</Site>
+
+<style>
+  section { padding-block: 56px 96px; }
+  p { margin: 16px 0 26px; font-size: 20px; }
+  .yollar { display: flex; flex-wrap: wrap; gap: 12px; }
+  .yollar a { min-height: 54px; }
+  h2 { margin: 64px 0 28px; }
+  @media (max-width: 640px) { section { padding-block: 40px 56px; } h2 { margin-top: 48px; } }
+</style>

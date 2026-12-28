@@ -1,0 +1,305 @@
+---
+import { sayfaSeo } from "@/lib/seo";
+import VeriSatir from "@/components/VeriSatir.astro";
+import { EKIP } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
+import Slugger from "github-slugger";
+
+const hepsi = await roportajlar();
+const n = hepsi.length;
+
+const sluglar = new Slugger();
+const say = new Map<string, number>();
+hepsi.forEach((r) => r.proje.araclar.forEach((a) => say.set(a, (say.get(a) ?? 0) + 1)));
+const araclar = [...say.keys()]
+  .sort((a, b) => say.get(b)! - say.get(a)! || a.localeCompare(b, "tr"))
+  .map((ad): [string, string] => [sluglar.slug(ad), ad]);
+const aracSlug = new Map(araclar.map(([k, ad]) => [ad, k]));
+
+const SUZGECLER: { ad: string; etiket: string; secenekler: [string, string][]; al: (r: (typeof hepsi)[number]) => string[] }[] = [
+  { ad: "tur", etiket: "Tür", secenekler: [["mobil", "Mobil uygulama"], ["web", "Web uygulaması"], ["diger", "Ajans, ürün, site"]], al: (r) => [r.proje.suzgec.tur] },
+  { ad: "ekip", etiket: "Ekip", secenekler: EKIP, al: (r) => (r.proje.ekipSayi ? [r.proje.suzgec.ekip] : []) },
+  { ad: "gelir", etiket: "Gelir", secenekler: [["var", "Gelir elde ediyor"], ["yok", "Henüz yok"], ["bilinmiyor", "Röportajda geçmiyor"]], al: (r) => [r.proje.suzgec.gelir] },
+  { ad: "buyume", etiket: "Büyüme", secenekler: [["tavsiye", "Tavsiye ve referans"], ["reklam", "Reklam"], ["icerik", "İçerik ve SEO"], ["sosyal", "Sosyal medya, topluluk"], ["etkinlik", "Etkinlik"]], al: (r) => r.proje.suzgec.buyume },
+  { ad: "arac", etiket: "Araç", secenekler: araclar, al: (r) => r.proje.araclar.map((a) => aracSlug.get(a)!) },
+];
+const HAZIR = [["Tek başına yapanlar", "ekip", "tek"], ["Gelir elde edenler", "gelir", "var"], ["Tavsiyeyle büyüyenler", "buyume", "tavsiye"], ["Flutter kullananlar", "arac", "flutter"]];
+const SIRA = [["yeni", "En yeni röportaj"], ["eski", "En eski röportaj"], ["ad", "Proje adı, A’dan Z’ye"], ["ad-ters", "Proje adı, Z’den A’ya"], ["kucuk-ekip", "En küçük ekip"], ["buyuk-ekip", "En büyük ekip"], ["hizli", "En hızlı çıkan"], ["uzun", "En uzun süren"]];
+const SUTUN = [["Proje", 20, "ad"], ["Ekip", 8, "ekip"], ["Çıkış süresi", 10, "sure"], ["Gider", 12], ["Gelir", 17], ["Büyüme", 13], ["Araçlar", 16], ["Ayrıntı", 4]] as [string, number, string?][];
+---
+
+<Site {...sayfaSeo("veriler", hepsi)}>
+  <section class="kap veriler">
+    <h1>{n} projenin verileri yan yana</h1>
+    <p class="ozet">Hepsi röportajlardan, sahiplerinin anlattığı gibi. Bilgiler röportajın yayımlandığı aya ait.<span class="genis"> Çizgi, o konunun röportajda geçmediğini gösterir.</span></p>
+
+    <search class="kutu">
+      <label for="ara">Ara</label>
+      <input id="ara" type="search" placeholder="Proje, kişi, araç, konu" autocomplete="off" enterkeyhint="search" />
+      <button type="button" class="ac" aria-expanded="false" aria-controls="suzgecler">Filtreleri aç</button>
+      <div id="suzgecler">
+        <div class="secimler">
+          {SUZGECLER.map((s) => (
+            <div>
+              <label for={`f-${s.ad}`}>{s.etiket}</label>
+              <select id={`f-${s.ad}`} data-suzgec={s.ad} autocomplete="off">
+                <option value="">Hepsi</option>
+                {s.secenekler.map(([k, ad]) => {
+                  const sayi = hepsi.filter((r) => s.al(r).includes(k)).length;
+                  return <option value={k} data-ad={ad} disabled={!sayi}>{ad} ({sayi})</option>;
+                })}
+              </select>
+            </div>
+          ))}
+        </div>
+        <div class="hazir" role="group" aria-label="Hazır filtreler">
+          {HAZIR.map(([ad, k, v]) => <button type="button" class="cip" data-hazir={k} data-deger={v} aria-pressed="false">{ad}</button>)}
+        </div>
+      </div>
+    </search>
+
+    <div class="durum">
+      <p role="status" data-durum>{n} proje</p>
+      <div class="sag">
+        <button type="button" class="metin-dugme" data-temizle hidden>Aramayı ve filtreleri temizle</button>
+        <div class="sirala">
+          <label for="sirala">Sırala</label>
+          <select id="sirala" autocomplete="off">{SIRA.map(([k, ad]) => <option value={k}>{ad}</option>)}</select>
+        </div>
+      </div>
+    </div>
+
+    <table role="table" aria-label="Projelerin verileri">
+      <thead role="rowgroup">
+        <tr role="row">
+          {SUTUN.map(([ad, w, k]) => (
+            <th role="columnheader" scope="col" style={`width: ${w}%`} aria-sort={k ? "none" : undefined} data-sutun={k}>
+              {k ? <button type="button">{ad} <span aria-hidden="true">↕</span></button> : ad === "Ayrıntı" ? <span class="gizli">{ad}</span> : ad}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      {hepsi.map((r, i) => <VeriSatir r={r} sira={i} arac={r.proje.araclar.map((a) => aracSlug.get(a)!)} />)}
+    </table>
+
+    <div class="bos" hidden>
+      <p class="buyuk">Buna uyan bir proje yok</p>
+      <p>Daha kısa bir kelime dene ya da filtrelerden birini kaldır. Böyle bir projen varsa <a href="/hikayeni-paylas/">sen anlat</a>, listeye girsin.</p>
+      <button type="button" class="dugme" data-temizle>Hepsini göster</button>
+    </div>
+  </section>
+  <noscript><style is:inline>.kutu, .sag, .son button { display: none !important; } .ayrinti[hidden] { display: table-row !important; } @media (max-width: 1080px) { .ayrinti[hidden] { display: block !important; } }</style></noscript>
+</Site>
+
+<style>
+  .veriler { padding-block: 56px 104px; }
+  h1 { font-size: clamp(35px, 1.6rem + 1.9vw, 52px); line-height: 1.08; }
+  .ozet { margin: 16px 0 32px; max-width: 64ch; font-size: 20px; line-height: 1.45; }
+  .kutu { display: block; padding: 24px; background: var(--yuzey); border-radius: 8px; }
+  label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 600; }
+  input { width: 100%; min-height: 56px; padding: 0 16px; border: 2px solid var(--cizgi-guclu); border-radius: 6px; background: var(--alan); font-size: 20px; }
+  input::placeholder { color: var(--metin-ikincil); opacity: 1; }
+  select {
+    width: 100%; min-height: 50px; padding: 0 38px 0 14px; appearance: none; border: 1px solid var(--alan-cizgi); border-radius: 6px;
+    background-color: var(--alan); font-size: 17px; cursor: pointer; text-overflow: ellipsis;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 19px center, right 13px center; background-size: 6px 6px; background-repeat: no-repeat;
+  }
+  option { background: var(--alan); color: var(--metin); }
+  option:disabled { color: var(--metin-ikincil); }
+  .ac { display: none; }
+  .secimler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .hazir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .durum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; min-height: 48px; margin: 22px 0 10px; }
+  .durum > p { font-size: 20px; font-weight: 700; }
+  .sag { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .sirala { display: flex; align-items: center; gap: 10px; }
+  .sirala label { margin: 0; font-weight: 450; }
+  .sirala select { width: auto; min-height: 46px; }
+
+  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  table[hidden] { display: none; }
+  thead th { padding: 8px 14px 8px 0; border-bottom: 2px solid var(--cizgi-guclu); text-align: left; font-size: 16px; font-weight: 700; }
+  thead button { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-block: -4px; padding: 0; border: 0; background: none; font-weight: 700; text-align: left; }
+  thead button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  thead button span { opacity: 0.6; }
+  th[aria-sort="ascending"] span, th[aria-sort="descending"] span { opacity: 1; }
+
+  .bos { padding: 56px 24px; border-top: 2px solid var(--cizgi-guclu); }
+  .bos[hidden] { display: none; }
+  .buyuk { font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .bos p + p { margin: 10px 0 20px; max-width: 52ch; }
+  .bos a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 1080px) {
+    .genis { display: none; }
+    .secimler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    table { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); visibility: hidden; }
+  }
+  @media (max-width: 640px) {
+    .veriler { padding-block: 40px 64px; }
+    .ozet { margin-bottom: 24px; font-size: 19px; }
+    .kutu { padding: 16px; }
+    .ac { display: block; width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-weight: 600; }
+    .ac[aria-expanded="false"] + div { display: none; }
+    .bos { padding: 40px 0; }
+  }
+  @media (max-width: 400px) {
+    .secimler { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  import { katla } from "@/scripts/katla";
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+
+  const ara = $<HTMLInputElement>("#ara");
+  const sirala = $<HTMLSelectElement>("#sirala");
+  const tablo = $<HTMLTableElement>(".veriler table");
+  const bos = $(".bos");
+  const durum = $("[data-durum]");
+  const temizle = $$("[data-temizle]");
+  const ac = $(".ac");
+  const secimler = $$<HTMLSelectElement>("[data-suzgec]");
+  const hazir = $$("[data-hazir]");
+  const satirlar = $$("tbody[data-proje]");
+
+  // Süzgecin adı ile satırdaki verinin adı
+  const ALAN: Record<string, string> = { tur: "tur", ekip: "ekipTuru", gelir: "gelir", buyume: "buyume", arac: "arac" };
+  const SIRA: Record<string, [string, number]> = {
+    yeni: ["sira", 1], eski: ["sira", -1], ad: ["ad", 1], "ad-ters": ["ad", -1],
+    "kucuk-ekip": ["ekip", 1], "buyuk-ekip": ["ekip", -1], hizli: ["sure", 1], uzun: ["sure", -1],
+  };
+
+  const kelimeler = () => katla(ara.value).split(/\s+/).filter(Boolean);
+  const secili = () => Object.fromEntries(secimler.map((s) => [s.dataset.suzgec!, s.value]));
+  const uyar = (el: HTMLElement, f: Record<string, string>, k: string[]) =>
+    k.every((w) => el.dataset.ara!.includes(w)) &&
+    Object.entries(f).every(([ad, v]) => !v || el.dataset[ALAN[ad]]!.split(" ").includes(v));
+
+  function ciz() {
+    const k = kelimeler(), f = secili();
+    const kac = Object.values(f).filter(Boolean).length;
+    let sayi = 0;
+    for (const el of satirlar) {
+      el.hidden = !uyar(el, f, k);
+      if (!el.hidden) sayi++;
+    }
+    // Her seçeneğin yanında, seçilirse kaç proje kalacağı yazar.
+    for (const s of secimler)
+      for (const o of [...s.options].slice(1)) {
+        const adet = satirlar.filter((el) => uyar(el, { ...f, [s.dataset.suzgec!]: o.value }, k)).length;
+        o.textContent = `${o.dataset.ad} (${adet})`;
+        o.disabled = !adet && s.value !== o.value;
+      }
+    hazir.forEach((d) => d.setAttribute("aria-pressed", String(f[d.dataset.hazir!] === d.dataset.deger)));
+    const kirli = k.length > 0 || kac > 0;
+    durum.textContent = kirli ? `${sayi} proje bulundu` : `${satirlar.length} proje`;
+    temizle[0].hidden = !kirli;
+    tablo.hidden = !sayi;
+    bos.hidden = !!sayi;
+    const acik = ac.getAttribute("aria-expanded") === "true";
+    ac.textContent = (acik ? "Filtreleri kapat" : "Filtreleri aç") + (kac ? ` (${kac} seçili)` : "");
+  }
+
+  function dizi() {
+    const [alan, yon] = SIRA[sirala.value] ?? SIRA.yeni;
+    const s = (el: HTMLElement) => Number(el.dataset[alan]);
+    satirlar.sort((a, b) => {
+      // Bilgisi olmayanlar iki yönde de sonda kalır.
+      if ((alan === "sure" || alan === "ekip") && !s(a) !== !s(b)) return s(a) ? -1 : 1;
+      const fark = alan === "ad" ? a.dataset.proje!.localeCompare(b.dataset.proje!, "tr") : s(a) - s(b);
+      return fark * yon || Number(a.dataset.sira) - Number(b.dataset.sira);
+    });
+    tablo.append(...satirlar);
+    $$("[data-sutun]").forEach((th) => {
+      const bu = th.dataset.sutun === alan;
+      th.setAttribute("aria-sort", !bu ? "none" : yon > 0 ? "ascending" : "descending");
+      th.querySelector("span")!.textContent = !bu ? "↕" : yon > 0 ? "↑" : "↓";
+    });
+  }
+
+  /** Seçimler adres çubuğunda durur; bağlantıyı alan aynı listeyi görür. */
+  function adreseYaz() {
+    const p = new URLSearchParams();
+    if (ara.value.trim()) p.set("ara", ara.value.trim());
+    Object.entries(secili()).forEach(([k, v]) => v && p.set(k, v));
+    if (sirala.value !== "yeni") p.set("sirala", sirala.value);
+    const s = p.toString();
+    history.replaceState(history.state, "", location.pathname + (s ? `?${s}` : "") + location.hash);
+  }
+
+  function adrestenOku() {
+    const p = new URLSearchParams(location.search);
+    const sec = (s: HTMLSelectElement, v: string | null, yoksa: string) => (s.value = [...s.options].some((o) => o.value === v) ? v! : yoksa);
+    ara.value = p.get("ara") ?? "";
+    secimler.forEach((s) => sec(s, p.get(s.dataset.suzgec!), ""));
+    sec(sirala, p.get("sirala"), "yeni");
+    dizi();
+    ciz();
+  }
+
+  let bekle = 0;
+  ara.addEventListener("input", () => {
+    ciz();
+    clearTimeout(bekle);
+    bekle = window.setTimeout(adreseYaz, 300);
+  });
+  secimler.forEach((s) => s.addEventListener("change", () => { ciz(); adreseYaz(); }));
+  sirala.addEventListener("change", () => { dizi(); adreseYaz(); });
+  hazir.forEach((d) =>
+    d.addEventListener("click", () => {
+      const s = $<HTMLSelectElement>(`#f-${d.dataset.hazir}`);
+      s.value = s.value === d.dataset.deger ? "" : d.dataset.deger!;
+      ciz();
+      adreseYaz();
+    }),
+  );
+  temizle.forEach((d) =>
+    d.addEventListener("click", () => {
+      clearTimeout(bekle);
+      ara.value = "";
+      secimler.forEach((s) => (s.value = ""));
+      ciz();
+      adreseYaz();
+      ara.focus();
+    }),
+  );
+  $$("[data-sutun]").forEach((th) =>
+    th.querySelector("button")!.addEventListener("click", () => {
+      const secenek = Object.entries(SIRA).filter(([, [alan]]) => alan === th.dataset.sutun).map(([k]) => k);
+      sirala.value = sirala.value === secenek[0] ? secenek[1] : secenek[0];
+      dizi();
+      adreseYaz();
+    }),
+  );
+  ac.addEventListener("click", () => {
+    ac.setAttribute("aria-expanded", String(ac.getAttribute("aria-expanded") !== "true"));
+    ciz();
+  });
+
+  const dugmesi = (el: HTMLElement) => el.querySelector<HTMLButtonElement>(".son button")!;
+  function ayrinti(el: HTMLElement, acik: boolean) {
+    const d = dugmesi(el);
+    d.setAttribute("aria-expanded", String(acik));
+    const yazi = acik ? "Ayrıntıyı kapat" : "Ayrıntıyı aç";
+    d.setAttribute("aria-label", `${yazi}, ${el.dataset.proje}`);
+    d.querySelector(".yazi")!.textContent = yazi;
+    el.querySelector<HTMLElement>(".ayrinti")!.hidden = !acik;
+  }
+  satirlar.forEach((el) =>
+    dugmesi(el).addEventListener("click", () => {
+      const acik = dugmesi(el).getAttribute("aria-expanded") !== "true";
+      const once = dugmesi(el).getBoundingClientRect().top;
+      satirlar.forEach((x) => ayrinti(x, x === el && acik));
+      // Üstteki ayrıntı kapanınca basılan düğme yerinden kaymasın.
+      scrollBy({ top: dugmesi(el).getBoundingClientRect().top - once, behavior: "instant" });
+    }),
+  );
+
+  adrestenOku();
+</script>

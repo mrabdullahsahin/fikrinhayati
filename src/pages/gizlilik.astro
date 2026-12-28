@@ -1,0 +1,22 @@
+---
+import { sayfaSeo } from "@/lib/seo";
+import Yazi from "@/components/Yazi.astro";
+import Site from "@/layouts/Site.astro";
+import { html } from "@/lib/roportaj";
+import { getEntry } from "astro:content";
+
+const sayfa = (await getEntry("pages", "gizlilik"))!;
+---
+
+<Site {...sayfaSeo("gizlilik")}>
+  <article class="kap sayfa">
+    <h1>{sayfa.data.title}</h1>
+    <Yazi><Fragment set:html={await html(sayfa.body ?? "")} /></Yazi>
+  </article>
+</Site>
+
+<style>
+  .sayfa { padding-block: 56px 96px; }
+  h1 { margin-bottom: 32px; }
+  @media (max-width: 640px) { .sayfa { padding-block: 40px 56px; } h1 { margin-bottom: 24px; } }
+</style>

@@ -1,0 +1,50 @@
+---
+import { sayfaSeo } from "@/lib/seo";
+import Yazi from "@/components/Yazi.astro";
+import config from "@/config/config.json";
+import Site from "@/layouts/Site.astro";
+import { html } from "@/lib/roportaj";
+import { getEntry } from "astro:content";
+
+const sayfa = (await getEntry("pages", "hakkimizda"))!;
+// Metindeki başlıklar beşinci düzeyde yazılmış; ekranda h1'den sonra h2 gelir.
+const metin = await html((sayfa.body ?? "").replace(/^#{5}\s+/gm, "## "));
+const eposta = config.site.email;
+---
+
+<Site {...sayfaSeo("hakkimizda")}>
+  <article class="kap sayfa">
+    <h1>{sayfa.data.title}</h1>
+    <Yazi><Fragment set:html={metin} /></Yazi>
+    <ul class="adresler" aria-label="Bize ulaş">
+      <li><a href={`mailto:${eposta}`}>{eposta}</a></li>
+      <li><a href={config.social.github}>GitHub</a></li>
+      <li><a href={config.social.x}>X</a></li>
+      <li><a href={config.social.linkedin}>LinkedIn</a></li>
+    </ul>
+  </article>
+  <section class="cagri">
+    <div class="kap">
+      <div>
+        <h2>Senin de bir projen mi var?</h2>
+        <p>Üç soruyla başla, kalanını istersen sonra tamamla.</p>
+      </div>
+      <a class="dugme" href="/hikayeni-paylas/">Projeni anlat</a>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .sayfa { padding-block: 56px 72px; }
+  h1 { margin-bottom: 36px; }
+  .adresler { display: flex; flex-wrap: wrap; gap: 0 28px; max-width: 68ch; margin-top: 28px; padding: 0; list-style: none; font-weight: 600; }
+  .adresler a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+  .cagri { background: var(--yuzey); }
+  .cagri .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-block: 56px; }
+  .cagri p { margin-top: 8px; }
+  @media (max-width: 640px) {
+    .sayfa { padding-block: 40px 48px; }
+    h1 { margin-bottom: 26px; }
+    .cagri .kap { padding-block: 40px; }
+  }
+</style>

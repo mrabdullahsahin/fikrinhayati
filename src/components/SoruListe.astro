@@ -1,0 +1,16 @@
+---
+import type { SoruSayfasi } from "@/components/ortak";
+
+const { liste } = Astro.props as { liste: SoruSayfasi[] };
+---
+
+<ul>
+  {liste.map((s) => <li><a href={s.yol}><span>{s.soru}</span><span class="say">{s.cevaplar.length} cevap</span></a></li>)}
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); column-gap: 56px; padding: 0; list-style: none; }
+  a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 17px 0; border-top: 1px solid var(--cizgi); font-size: 21px; line-height: 1.3; font-weight: 600; }
+  a:hover span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .say { flex: none; font-size: 16px; font-weight: 450; color: var(--metin-ikincil); }
+</style>
