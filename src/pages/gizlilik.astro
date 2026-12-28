@@ -12,7 +12,7 @@ const OLCUM = "sayfalara çerez ya da izleyici kod koymuyoruz.";
 const metin = sayfa.body ?? "";
 if (!metin.includes(OLCUM)) throw new Error("gizlilik.md: istatistik cümlesi bulunamadı");
 const govde = config.analytics.src && config.analytics.id
-  ? metin.replace(OLCUM, "çerez kullanmıyoruz. Hangi sayfaların okunduğunu, ziyaretlerin nereden geldiğini ve paylaşım ya da form gibi düğmelerin kullanımını Umami ile çerezsiz ve toplu olarak sayıyoruz.")
+  ? metin.replace(OLCUM, "çerez kullanmıyoruz. Hangi sayfaların okunduğunu, ziyaretlerin nereden geldiğini ve paylaşım, form ve bağlantı tıklamalarını Umami ile çerezsiz ve toplu olarak sayıyoruz.")
   : metin;
 ---
 

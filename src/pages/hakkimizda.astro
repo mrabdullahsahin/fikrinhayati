@@ -5,6 +5,7 @@ import config from "@/config/config.json";
 import Destek from "@/components/Destek.astro";
 import Site from "@/layouts/Site.astro";
 import { html } from "@/lib/roportaj";
+import { disari, kendiSitem } from "@/lib/utm";
 import { getEntry } from "astro:content";
 
 const sayfa = (await getEntry("pages", "hakkimizda"))!;
@@ -22,18 +23,18 @@ const eposta = config.site.email;
         <h2 id="projeler-baslik">{kurucu.ad}’in diğer projeleri</h2>
         <div>
           <dl>
-            {kurucu.projeler.map((p) => <div><dt><a href={p.adres}>{p.ad}</a></dt><dd>{p.aciklama}</dd></div>)}
+            {kurucu.projeler.map((p) => <div><dt><a {...kendiSitem(p.adres, p.ad, "hakkimizda")}>{p.ad}</a></dt><dd>{p.aciklama}</dd></div>)}
           </dl>
-          <p>Bugüne kadar yaptığı bütün projeler <a href={kurucu.site}>kişisel sitesinde</a>.</p>
+          <p>Bugüne kadar yaptığı bütün projeler <a {...kendiSitem(kurucu.site, kurucu.ad, "hakkimizda")}>kişisel sitesinde</a>.</p>
         </div>
       </section>
       <section aria-labelledby="ulas-baslik">
         <h2 id="ulas-baslik">Bize ulaş</h2>
         <ul class="adresler">
-          <li><a href={`mailto:${eposta}`}>{eposta}</a></li>
-          <li><a href={config.social.github}>GitHub</a></li>
-          <li><a href={config.social.x}>X</a></li>
-          <li><a href={config.social.linkedin}>LinkedIn</a></li>
+          <li><a href={`mailto:${eposta}`} {...disari("E-posta", "hakkimizda")}>{eposta}</a></li>
+          <li><a href={config.social.github} {...disari("GitHub", "hakkimizda")}>GitHub</a></li>
+          <li><a href={config.social.x} {...disari("X", "hakkimizda")}>X</a></li>
+          <li><a href={config.social.linkedin} {...disari("LinkedIn", "hakkimizda")}>LinkedIn</a></li>
         </ul>
       </section>
     </Bolumler>
@@ -45,7 +46,7 @@ const eposta = config.site.email;
         <h2>Senin de bir projen mi var?</h2>
         <p>Üç soruyla başla, kalanını istersen sonra tamamla.</p>
       </div>
-      <a class="dugme" href="/hikayeni-paylas/">Projeni anlat</a>
+      <a class="dugme" href="/hikayeni-paylas/" data-olay="projeni-anlat" data-olay-yer="hakkimizda">Projeni anlat</a>
     </div>
   </section>
 </Site>
