@@ -1,0 +1,55 @@
+[
+  {
+    "bolum": "Tanışma",
+    "kisa": "Kimsiniz?",
+    "ozet": "\"Veri bilimi\", \"indie maker\", \"bootstrapping\", \"side hustle\" ve \"kullanıcı deneyimi\" dediğimiz kavramlar üzerine okuyan, araştıran ve ürünler geliştiremeye çalışan birisiyim."
+  },
+  {
+    "bolum": "Tanışma",
+    "kisa": "Yazılıma nasıl başladınız?",
+    "ozet": "Meslek lisesinin bilişim teknolojileri bölümünü okudum. Öyle olunca lise yıllarımda yazılım ile tanıştım."
+  },
+  {
+    "bolum": "Tanışma",
+    "kisa": "Öğrenmek isteyenlere tavsiye",
+    "ozet": "Yani harekete geçmek ve harekette kalmak bu dünyanın önemli anahtarlarındandır."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Nasıl ortaya çıktı?",
+    "ozet": "Fikrin Hayatı, 2017 yılında üniversite arkadaşlarım ile Üniversite Otomasyonu adlı mobil uygulama geliştirirken, diğer geliştiricilerin kullandıkları hizmetleri ve nasıl bir süreç izlediklerini merak etmemden ortaya çıkmış bir projedir.",
+    "not": {
+      "rakam": "2017",
+      "ne": "fikrin ortaya çıktığı yıl"
+    }
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Araçlar ve süreç",
+    "ozet": "Şu an gohugo teknolojisini kullanmaktayım."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Neden Gohugo?",
+    "ozet": "Burada gohugo'nun en sevdiğim özelliği herhangi bir ek paket yüklemeden siteyi direk ayağa kaldırabiliyor olmam."
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Masraflar",
+    "ozet": "Projede sadece domain masrafım var.",
+    "not": {
+      "rakam": "90₺",
+      "ne": "alan adı için ödediği ücret"
+    }
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Gelir kaynakları",
+    "ozet": "Projenin şu an için herhangi bir gelir kaynağı bulunmamaktadır."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Son tavsiyeler",
+    "ozet": "Öğrendiklerinizi her daim paylaşın. Paylaşmak önemlidir."
+  }
+]

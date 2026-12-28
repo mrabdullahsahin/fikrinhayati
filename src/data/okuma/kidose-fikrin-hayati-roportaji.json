@@ -1,0 +1,17 @@
+[
+  {"bolum":"Tanışma","kisa":"Kimsiniz?","ozet":"KiDoSe markasının kurucusuyum; çocuklar için eğitici, öğretici ve aynı zamanda keyifli deneyimler sunan eğitim kitleri tasarlıyor ve üretiyoruz."},
+  {"bolum":"Fikir ve ekip","kisa":"Nasıl ortaya çıktı?","ozet":"Süreç, çocuklar için piyasada bulunan ürünleri incelediğimde; eğitici olduğu iddia edilen pek çok ürünün çocuğun yaratıcılığına ve duygusal gelişimine yeterince alan tanımadığını fark etmemle başladı."},
+  {"bolum":"Fikir ve ekip","kisa":"Kaç kişisiniz?","ozet":"Tasarım, ürün geliştirme, üretim ve operasyon süreçlerini kapsayan yaklaşık 5 kişilik bir ana ekibimiz var.","not":{"rakam":"5 kişi","ne":"yaklaşık ana ekip"}},
+  {"bolum":"İlk müşteri","kisa":"İlk müşteri nasıl geldi?","ozet":"Bu geri bildirimlerin ardından ürünü küçük ölçekli bir atölye çalışmasında sergiledik ve ilk satışımız da burada gerçekleşti."},
+  {"bolum":"Büyüme","kisa":"Araçlar ve süreç","ozet":"KiDoSe’de hiçbir ürün tek seferde “tamam” kabul edilmez; sahadan gelen geri bildirimler doğrultusunda sürekli gelişen canlı bir yapı olarak ele alınır."},
+  {"bolum":"Büyüme","kisa":"Zorluklar","ozet":"Eğitici olmak çoğu zaman ürünü sıkıcı hâle getirebiliyor; biz ise bu dengeyi doğru kurmak için defalarca deneme yapmak zorunda kaldık."},
+  {"bolum":"Büyüme","kisa":"Nasıl büyüttünüz?","ozet":"İlk aşamada ürünlerimizi doğrudan hedef kitleyle buluşturabileceğimiz atölyeler, etkinlikler ve birebir temas kurulan organizasyonlara odaklandık. Bu sayede ebeveynlerin ürünü sadece görmesini değil, çocuklarıyla birlikte deneyimlemesini sağladık."},
+  {"bolum":"Para","kisa":"Gelir kaynakları","ozet":"Temel gelir kaynağımız, doğrudan son kullanıcıya sunduğumuz eğitim kitlerinin perakende satışlarıdır. Bunun yanı sıra kırtasiyeler, oyuncakçılar ve eğitim kurumlarıyla yaptığımız toptan satışlar da önemli bir paya sahip."},
+  {"bolum":"Para","kisa":"Deneyim yeterli miydi?","ozet":"Ürünü hayal etmek ve tasarlamak konusunda güçlü bir motivasyonum vardı; ancak üretim, finans, pazarlama ve ölçekleme gibi alanlarda öğrenmem gereken çok şey olduğunu da biliyordum."},
+  {"bolum":"Para","kisa":"Kuruluş bütçesi","ozet":"İlk aşamada yüksek kira giderleri, büyük ekipler ya da yoğun reklam harcamalarından özellikle kaçındık. Üretimi küçük partiler hâlinde yaparak riskimizi minimize ettik."},
+  {"bolum":"Ürün","kisa":"Kitler nasıl hazırlanıyor?","ozet":"Her kit, prototip aşamasında çocuklarla test edilir; anlaşılmayan, zorlayıcı ya da ilgi çekmeyen noktalar revize edilir."},
+  {"bolum":"Ürün","kisa":"Rakiplerden farkı","ozet":"KiDoSe’yi rakiplerinden ayıran en güçlü yön, ürünlerimizin merkezinde çocuğun aktif rol almasıdır. KiDoSe kitleri, çocuğa “ne yapacağını söyleyen” değil; onu düşünmeye, denemeye ve kendi yolunu çizmeye teşvik eden bir yapıya sahiptir."},
+  {"bolum":"Ürün","kisa":"Ölçülebilir sonuçlar","ozet":"Bugüne kadar binlerce çocuğun KiDoSe kitleriyle temas ettiğini, ürünlerimizi kullanan ailelerin önemli bir kısmının tekrar satın alma eğilimi gösterdiğini söyleyebilirim.","not":{"rakam":"binlerce","ne":"çocuk KiDoSe kitleriyle temas etti"}},
+  {"bolum":"Dersler","kisa":"Öğrenme kaynakları","ozet":"Etkinliklere katılmak, atölyelerde yer almak, farklı sektörlerden insanlarla birebir temas kurmak ve mümkünse küçük ölçekli projelerle deneme yapmak, teorik bilgiden çok daha hızlı öğretici oluyor."},
+  {"bolum":"Dersler","kisa":"Gelecek hedefleri","ozet":"Kısa vadede, mevcut ürünlerimizi geliştirerek yaş gruplarına ve farklı gelişim alanlarına hitap eden yeni kitler eklemeyi planlıyoruz."}
+]

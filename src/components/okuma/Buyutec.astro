@@ -1,0 +1,12 @@
+<dialog class="buyutec" aria-label="Büyütülmüş görsel" data-buyutec>
+  <button type="button" data-buyutec-kapat>Kapat</button>
+</dialog>
+
+<style is:global>
+  .buyutec { max-width: min(94vw, 1100px); max-height: 92vh; padding: 0; border: 0; border-radius: 8px; overflow: auto; overscroll-behavior: contain; background: var(--zemin); color: var(--metin); }
+  .buyutec::backdrop { background: color-mix(in srgb, var(--sari-metin) 88%, transparent); }
+  .buyutec button { position: sticky; top: 0; display: block; width: 100%; min-height: 48px; border: 0; background: var(--zemin); font-weight: 700; }
+  .buyutec button:focus-visible { outline-offset: -5px; }
+  .buyutec img { display: block; max-width: 100%; margin-inline: auto; }
+  .buyutec img.sigdir { width: auto; max-height: calc(92vh - 48px); }
+</style>

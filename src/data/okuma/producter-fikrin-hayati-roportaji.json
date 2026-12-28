@@ -1,0 +1,69 @@
+[
+  {
+    "bolum": "Tanışma",
+    "kisa": "Kimsiniz?",
+    "ozet": "Samet Özkale: Merhabalar, Producter’dan önce birçok startupa product ve product design alanlarında hizmet vererek çalıştım."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Nasıl ortaya çıktı?",
+    "ozet": "Ve Producter'ı taslak haline getirdikten sonra bu sorunu birlikte yaşadığım şu anki ortağım o zamanki takım arkadaşım Merve'yi davet ettim. Producter'ın yaşadığımız soruna çözüm olacak olması onu daha da heyecanlandırdı."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Kaç kişisiniz?",
+    "ozet": "Biz şu anda full-time ve part-time karışık olmak üzere 12 kişilik bir takımız.",
+    "not": {
+      "rakam": "12 kişi",
+      "ne": "tam ve yarı zamanlı takım"
+    }
+  },
+  {
+    "bolum": "İlk müşteri",
+    "kisa": "İlk müşteri nasıl geldi?",
+    "ozet": "Sürekli yazılı, görsel veya farklı stratejiye sahip içerik üretiyoruz ve bu içerikleri product management dikeyindeki topluluklara dağıtıyoruz."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Araçlar ve süreç",
+    "ozet": "Biz ön yüzde React, Redux ve Webpack kullanıyoruz. Arka tarafta ise Java, Springboot ve GraphQL var."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Zorluklar",
+    "ozet": "Global sahnede başarı yakalamak tamamıyla takımın kimlerden oluştuğuna bağlı. Bu nedenle dengesiz bir ekonomide çok büyük olmayan bir kaynakla Producter’ın global olan vizyonuna ilk günden inanacak yoldaşlar arıyoruz."
+  },
+  {
+    "bolum": "Büyüme",
+    "kisa": "Nasıl büyüttünüz?",
+    "ozet": "Her ay için bir pazarlama takvimi oluşturuyoruz ve hem bu topluluklarda hem de sosyal medyada bir alan inşa ediyoruz."
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Gelir kaynakları",
+    "ozet": "Yazılım ürünü geliştiren şirketlerin süreçleri uçtan uca yönetebilecekleri ve hepsi bir arada olan bir ürün yönetimi platformu olduğundan normalde bir startupın 4-5 farklı araca ücret ödemesi gerekirken Producter bunu tek gider kalemine ve fiyat avantajı sağlayacak şekilde sağlıyor.",
+    "not": {
+      "rakam": "4-5",
+      "ne": "farklı araca ödenen ücreti tek gider kalemine indiriyor"
+    }
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Deneyim yeterli miydi?",
+    "ozet": "Birbirimizin güçlü veya eksik yanlarını biliyor olmak ve eksiklerimizi kapatmak adına paslaşmak çok keyifli."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Öğrenme kaynakları",
+    "ozet": "Medium’da bolca zaman geçirsinler. Bir numaralı sosyal mecraları orası olsun."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Gelecek hedefleri",
+    "ozet": "Buradaki dinamikleri iyi biliyoruz ve ürün yönetimi pazarında ilk akla gelen olmak için çalışıyoruz.",
+    "not": {
+      "rakam": "100",
+      "ne": "yıl sonunda hedefledikleri en az ödeyen müşteri"
+    }
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "bolum": "Tanışma",
+    "kisa": "Kimsiniz?",
+    "ozet": "Yirmi altı yaşındayım, 2020 yılında İstanbul Aydın Üniversitesi Hukuk Fakültesi bölümünden mezun oldum. Mezun olduktan sonra ise yazılım sektörüne geçiş yaptım ve bir yıldır aktif olarak çalışmaktayım."
+  },
+  {
+    "bolum": "Tanışma",
+    "kisa": "Avukatlıktan yazılıma",
+    "ozet": "Hukuk fakültesi ikinci sınıftayken bir hobi olarak yazılıma başladım. Daha sonrasında hobiyi ilerlettim ve profesyonel olarak yapma kararı aldım."
+  },
+  {
+    "bolum": "Tanışma",
+    "kisa": "Öğrenmek isteyenlere tavsiye",
+    "ozet": "Yazılım gerçekten sabırla yaklaşılması gereken uzun bir maraton. Ve maalesef bu maratonun bir sonu da yok."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Nasıl ortaya çıktı?",
+    "ozet": "O dersi dinlerken bu materyallere hem hukuk öğrencilerin hem de avukatların rahatça ulaşamadığını, İngilizce bir hukuki metin olsa yararlanacak kaynağın oldukça kısıtlı olduğunu fark etmiştim.",
+    "not": {
+      "rakam": "bir ay",
+      "ne": "yaklaşık geliştirme süresi"
+    }
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Kaç kişisiniz?",
+    "ozet": "Aslında JusTerm’i tek başıma geliştirip yayımladım. Her şeyiyle ben ilgilendim."
+  },
+  {
+    "bolum": "İlk müşteri",
+    "kisa": "İlk müşteri nasıl geldi?",
+    "ozet": "JusTerm’den gelir edecek şekilde bir yapı kurgulamadım. O sebeple hem açık kaynak hem de ücretsiz şekilde uygulamamı yayımladım."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Araçlar ve süreç",
+    "ozet": "İlk olarak Flutter ile geliştirdim. Dil olarak Dart’ı kullandım."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Zorluklar",
+    "ozet": "Sanırım en büyük zorluk tasarım geliştirmekti."
+  },
+  {
+    "bolum": "Büyüme",
+    "kisa": "Nasıl büyüttünüz?",
+    "ozet": "Pazarlama olarak Google Play Store’da Google Ads servisini kullandım.",
+    "not": {
+      "rakam": "ilk 10",
+      "ne": "hatırladığı kadarıyla hukuk kategorisindeki yeri"
+    }
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Gelir kaynakları",
+    "ozet": "Maalesef şu an için JusTerm için bir gelir kaynağı bulunmamakta."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Neler öğrendiniz?",
+    "ozet": "Uygulama geliştirmek gerçekten bir işin küçük kısmı, asıl olay iyi bir pazarlama ve iyi bir reklam stratejisinden geçtiğini fark ettim."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Baştan başlasanız",
+    "ozet": "Uygulamaya reklam eklemiştim, şu an yapacak olsam uygulama içine reklam koymazdım."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Deneyim yeterli miydi?",
+    "ozet": "Hayır yeterli değildi zaten öğrenciydim, tamamen deneme yanılma projesiydi."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Kişiliğin etkisi",
+    "ozet": "Hem gözlemci hem sabırsız bir yapım var. İyi gözlem yapıp bir an evvel yapmak isteyen birisiyim."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Öğrenme kaynakları",
+    "ozet": "Açıkcası kendimi çok girişimci olarak görmüyorum, hukuk üzerine bir açıklık görmüştüm ve bunun üzerine bir uygulama yapan bir geliştiriciyim aslında."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Son tavsiyeler",
+    "ozet": "Son olarak kesinlikle keyif aldığınız işi yapın."
+  }
+]

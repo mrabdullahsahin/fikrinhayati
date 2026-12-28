@@ -1,0 +1,53 @@
+---
+import type { Roportaj } from "@/lib/roportaj";
+import { olcekler } from "@/lib/gorsel";
+import { olcu } from "@/lib/okuma";
+interface Props { liste: Roportaj[] }
+const { liste } = Astro.props;
+const olculer = await Promise.all(liste.map((r) => olcu(r.kapak)));
+---
+
+{liste.length > 0 && (
+  <section class="benzer" aria-labelledby="benzer-baslik">
+    <div class="kap">
+      <h2 id="benzer-baslik">Benzer röportajlar</h2>
+      <div class="liste">
+        {liste.map((r, i) => (
+          <article>
+            <img src={olcekler(r.kapak).src} srcset={olcekler(r.kapak).srcset || undefined} sizes="(max-width: 720px) calc(100vw - 40px), 400px" alt={`${r.proje.ad} kapak görseli`} width={olculer[i].en} height={olculer[i].boy} loading="lazy" decoding="async" />
+            <h3><a href={r.yol}>{r.proje.baslik}</a></h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<section class="cagri" aria-labelledby="cagri-baslik">
+  <div class="kap">
+    <div>
+      <h2 id="cagri-baslik">Sıradaki proje seninki olsun</h2>
+      <p>Soruları cevapla, rakamlarını ekle, kapağını biz hazırlayalım.</p>
+    </div>
+    <a class="dugme" href="/hikayeni-paylas/">Projeni anlat</a>
+  </div>
+</section>
+
+<style>
+  .benzer { border-top: 1px solid var(--cizgi); }
+  .benzer .kap { padding-block: 72px 88px; }
+  .benzer h2 { margin-bottom: 28px; }
+  .liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px 28px; }
+  article { position: relative; display: grid; align-content: start; gap: 14px; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--yuzey); }
+  h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+  article:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .cagri { background: var(--yuzey); }
+  .cagri .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 32px; padding-block: 56px; }
+  .cagri p { margin-top: 8px; }
+  @media print { .benzer, .cagri { display: none; } }
+  @media (max-width: 640px) {
+    .benzer .kap { padding-block: 44px 56px; }
+    .cagri .kap { padding-block: 44px; }
+  }
+</style>

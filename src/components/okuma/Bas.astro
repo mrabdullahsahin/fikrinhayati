@@ -1,0 +1,67 @@
+---
+import { olcekler } from "@/lib/gorsel";
+import type { Roportaj } from "@/lib/roportaj";
+import { olcu } from "@/lib/okuma";
+import Secim from "./Secim.astro";
+
+interface Props { r: Roportaj; uzunluklar: { deger: string; ad: string }[] }
+const { r, uzunluklar } = Astro.props;
+const kisi = r.proje.kisi.replace(/, (?=[^,]*$)/, " ve ");
+const { en, boy } = await olcu(r.kapak);
+const kunye = r.proje.kunye;
+const o = olcekler(r.kapak);
+---
+
+<div class="kap bas">
+  <h1>{r.proje.baslik}</h1>
+  <p class="alt">
+    {kisi ? `${kisi} ile ${r.proje.ad} röportajı` : "Röportaj"}, <time datetime={r.post.data.date.toISOString().slice(0, 10)}>{r.tarih}</time>, {r.dakika}&nbsp;dakikada okunur
+  </p>
+  <div class:list={["ust", { yalniz: !kunye.length }]}>
+    <img src={o.src} srcset={o.srcset || undefined} sizes="(max-width: 900px) calc(100vw - 40px), 740px" alt={`${r.proje.ad} kapak görseli`} width={en} height={boy} fetchpriority="high" />
+    {kunye.length > 0 && (
+      <dl aria-label="Künye" class:list={{ yaygin: kunye.length > 6 }}>
+        {kunye.map(([ad, deger]) => <div><dt>{ad}</dt><dd>{deger}</dd></div>)}
+      </dl>
+    )}
+  </div>
+  <div class="nasil">
+    {uzunluklar.length > 1 && (
+      <>
+        <span class="soru">Nasıl okumak istersin?</span>
+        <Secim ayar="uzunluk" ad="Okuma uzunluğu" secenekler={uzunluklar} secili="tam" />
+      </>
+    )}
+    <button type="button" class="devam" data-devam hidden>Kaldığın yerden devam et: <span data-devam-yer></span></button>
+  </div>
+  {uzunluklar.length > 1 && <p class="aciklama">Kısasında her cevaptan bir iki cümle var. Cümleler olduğu gibi röportajdan alındı.</p>}
+</div>
+
+<style>
+  .bas { padding-block: 48px 56px; }
+  h1 { max-width: 32ch; }
+  .alt { margin: 18px 0 36px; color: var(--metin-ikincil); }
+  .ust { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .yalniz { grid-template-columns: minmax(0, 800px); }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; }
+  dl { display: grid; align-content: start; border-top: 2px solid var(--cizgi-guclu); }
+  .yaygin { align-self: stretch; align-content: space-between; }
+  dl div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--cizgi); line-height: 1.35; }
+  dt { color: var(--metin-ikincil); }
+  dd { font-weight: 650; }
+  .nasil { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 36px; }
+  .nasil:not(:has(.soru)):has(.devam[hidden]) { display: none; }
+  .soru { font-weight: 600; }
+  .devam { min-height: 46px; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--sari); color: var(--sari-metin); font-weight: 700; line-height: 1.3; text-align: left; }
+  .aciklama { display: none; margin-top: 12px; color: var(--metin-ikincil); font-size: 16px; }
+  :global([data-uzunluk="kisa"]) .aciklama { display: block; }
+  :global(html:not(.js)) .nasil { display: none; }
+  @media print { .nasil { display: none; } }
+  @media (max-width: 960px) {
+    .ust { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .bas { padding-block: 40px 44px; }
+    .alt { margin-bottom: 28px; }
+  }
+</style>

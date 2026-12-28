@@ -1,0 +1,20 @@
+[
+  {"bolum":"Tanışma","kisa":"Kimsiniz?","ozet":"20 yıldır profesyonel olarak yazılım sektöründe PHP üzerine çalışmaktayım."},
+  {"bolum":"Tanışma","kisa":"Yazılıma nasıl başladınız?","ozet":"Onun bana verdiği GW Basic kitabı ve Q-Basic CD'si ile yazılım dünyasına girmiş oldum."},
+  {"bolum":"Tanışma","kisa":"Öğrenmek isteyenlere tavsiye","ozet":"Yazılım öğrenmenin yaşı olmadığını öğrendim. Kırk yaşında yazılıma başlayıp altı yıl içerisinde güzel bir konuma gelenler var."},
+  {"bolum":"Tanışma","kisa":"İlk girişiminiz mi?","ozet":"Pixi diye bir yazılım hazırlamıştık. Bununla kendi web sitenizi kod yazmadan oluşturabiliyor, içerisindeki üç-dört temadan birini seçip sitenizi özelleştirebiliyordunuz.","not":{"rakam":"5 TL","ne":"okul alan adının o günkü ücreti"}},
+  {"bolum":"Fikir ve ekip","kisa":"Nasıl ortaya çıktı?","ozet":"Kitapi projesindeki ortağım ve kuzenim Sefa Avcılar -kendisi öğretmendir- okulundaki kütüphaneyi ayağa kaldırmak istiyordu. Bunun için bir yazılım yapabilir miyiz diye sormuştu.","not":{"rakam":"2015","ne":"Kitapi’nin başladığı yıl"}},
+  {"bolum":"Fikir ve ekip","kisa":"Kaç kişisiniz?","ozet":"Kitapi iki kişilik bir ekipten oluşuyor. Ben yazılım tarafına bakıyorum, Sefa Bey de destek ve iş geliştirme tarafına bakıyor diye özetleyebiliriz."},
+  {"bolum":"İlk müşteri","kisa":"İlk müşteri nasıl geldi?","ozet":"Kitapi'nin mağazasından alışveriş yapan ilk müşterimiz Hatay'dan Metin beydi. Kitapi sticker'i almıştı.","not":{"rakam":"10.000 TL","ne":"rakiplerin istediği yıllık fiyat"}},
+  {"bolum":"Ürün","kisa":"Araçlar ve süreç","ozet":"Tabi Laravel'i yeni öğrendiğimiz için Kitapi'de çok acemilik yaptığımız yerler oldu. O nedenle yeni sürümünü bir süredir yazmaya gayret ediyoruz."},
+  {"bolum":"Ürün","kisa":"Zorluklar","ozet":"Karşılaştığımız bir diğer zorluk da bazı öğretmenlerin her sene, eski verileri silmek istemesi. Bunlar bizim için önemli verilerdi."},
+  {"bolum":"Büyüme","kisa":"Nasıl büyüttünüz?","ozet":"Kulaktan kulağa, öğretmenden öğretmene duyularak Kitapi kitlesi büyüdü. Buna ek olarak kendi kişisel bloglarımızda reklamlarımızı yaptık.","not":{"rakam":"1’inci","ne":"Bilişim Yıldızları 2016, Girişimci / Sosyal Sorumluluk"}},
+  {"bolum":"Para","kisa":"Masraflar","ozet":"Hâlihazırda yayında olan Kitapi'nin sunucu masrafı dışında düzenli bir masrafı yok.","not":{"rakam":"4.300 $","ne":"kitapi.com için istenen fiyat"}},
+  {"bolum":"Para","kisa":"Gelir kaynakları","ozet":"Buradan üyeler kitaplara yapıştırmak üzere etiket kağıdı sipariş verebiliyor ya da Kitapi'deki reklamları bir aylığına, üç aylığına ya da bir yıllığına kaldırmak için ücret ödeyebiliyorlar."},
+  {"bolum":"Dersler","kisa":"Neler öğrendiniz?","ozet":"Hiçbir hizmeti tamamen ücretsiz vermemek lazım :) Bunu sadece kaybettiğimiz maddi imkân potansiyeli olarak söylemiyorum, bazı insanlar ücretsiz olan bir şeyin kıymetini bilemiyorlar maalesef."},
+  {"bolum":"Dersler","kisa":"Baştan başlasanız","ozet":"İlk güne dönebilseydik, tabi ki birinci olarak Kitapi'yi az da olsa bir ücretle sunardık."},
+  {"bolum":"Dersler","kisa":"Deneyim yeterli miydi?","ozet":"Yazılım anlamında evet, yeterliydi. Ancak ilk günden \"ticari bir girişim\" olabilecek projeyi biz yıllarca bu potansiyelden mahrum olarak ilerlettik."},
+  {"bolum":"Dersler","kisa":"Kişiliğin etkisi","ozet":"Bizim okullarımız profesyonel sayılabilecek bir hizmete sırf pahalı diye ulaşamıyordu. Biz bunu yapıp sunabilecek potansiyele sahiptik ve neden olmasın deyip yaptık."},
+  {"bolum":"Dersler","kisa":"Öğrenme kaynakları","ozet":"İkinci tavsiyemiz; eğer yazılım üzerine bir girişim yapıyorlarsa sadece ana fonksiyonlara odaklanıp bir an önce yayına almaya baksınlar."},
+  {"bolum":"Dersler","kisa":"Son tavsiyeler","ozet":"Hülasa gayret etmeliyiz, çok çalışmalıyız ama gerisi nasip işi. Olmayınca çok üzülmemeliyiz."}
+]

@@ -1,0 +1,67 @@
+---
+import type { Roportaj } from "@/lib/roportaj";
+import type { Okuma } from "@/lib/okuma";
+import Secim from "./Secim.astro";
+
+interface Props { r: Roportaj; okuma: Okuma; uzunluklar: { deger: string; ad: string }[] }
+const { r, okuma, uzunluklar } = Astro.props;
+const yerler = okuma.bolumlu
+  ? okuma.bolumler.map((b) => ({ id: b.id, ad: b.ad }))
+  : okuma.bolumler.flatMap((b) => b.sorular.map((s) => ({ id: s.id, ad: s.kisa })));
+---
+
+<div class="cubuk" data-cubuk>
+  <div class="kap satir">
+    <p class="yer"><b data-yer-bolum>{r.proje.ad}</b><span data-yer-soru>{r.proje.kisi}</span></p>
+    <div class="sag">
+      <span class="kalan" data-kalan>{r.dakika} dk</span>
+      <button type="button" class="aa" data-panel-dugme aria-expanded="false" aria-controls="okuma-ayar"><span aria-hidden="true">Aa</span><span class="gizli">Okuma ayarları</span></button>
+    </div>
+  </div>
+  <div class="ilerleme" role="progressbar" aria-label="Okuma ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ilerleme><div></div></div>
+  <div class="kap tasiyici">
+    <div id="okuma-ayar" class="panel" role="group" aria-label="Okuma ayarları" data-panel hidden>
+      <p>Yazı boyutu</p>
+      <Secim ayar="boyut" ad="Yazı boyutu" secili="1" secenekler={[{ deger: "0", ad: "Küçük" }, { deger: "1", ad: "Orta" }, { deger: "2", ad: "Büyük" }]} />
+      <p>Zemin</p>
+      <Secim ayar="tema" ad="Zemin rengi" secili="beyaz" secenekler={[{ deger: "beyaz", ad: "Beyaz" }, { deger: "krem", ad: "Krem" }, { deger: "koyu", ad: "Koyu" }]} />
+      {uzunluklar.length > 1 && (
+        <>
+          <p>Uzunluk</p>
+          <Secim ayar="uzunluk" ad="Okuma uzunluğu" secili="tam" secenekler={uzunluklar} />
+        </>
+      )}
+      <nav class="yerler" aria-label={okuma.bolumlu ? "Bölümler" : "Sorular"}>
+        <p>{okuma.bolumlu ? "Bölümler" : "Sorular"}</p>
+        {yerler.map((y) => <a href={`#${y.id}`} data-panel-yer={y.id}>{y.ad}</a>)}
+      </nav>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cubuk { position: sticky; top: 0; z-index: 5; background: var(--zemin); border-top: 1px solid var(--cizgi); }
+  :global(html:not(.js)) .cubuk { display: none; }
+  .satir { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; }
+  .yer { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .yer b { font-weight: 700; }
+  .yer span { margin-left: 14px; color: var(--metin-ikincil); }
+  .sag { flex: none; display: flex; align-items: center; gap: 16px; }
+  .kalan { color: var(--metin-ikincil); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .aa { min-width: 48px; min-height: 44px; padding: 0 14px; border: 1px solid var(--cizgi-guclu); border-radius: 6px; background: var(--zemin); font-weight: 700; }
+  .ilerleme { height: 5px; background: var(--cizgi); }
+  .ilerleme div { height: 5px; background: var(--dolgu); transform: scaleX(0); transform-origin: 0 50%; }
+  .tasiyici { position: relative; }
+  .panel { position: absolute; right: clamp(20px, 4vw, 48px); top: 10px; width: 320px; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 22px; background: var(--zemin); border: 1px solid var(--cizgi-guclu); border-radius: 8px; }
+  .panel p { margin: 12px 0 6px; font-size: 16px; font-weight: 600; }
+  .panel > p:first-child { margin-top: 0; }
+  .yerler { display: none; }
+  .yerler a { display: block; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--cizgi); line-height: 1.35; }
+  .yerler a[aria-current] { font-weight: 750; }
+  @media print { .cubuk { display: none; } }
+  @media (max-width: 960px) { .yerler { display: block; } }
+  @media (max-width: 640px) {
+    .yer span { display: none; }
+    .panel { left: 12px; right: 12px; width: auto; }
+  }
+</style>
