@@ -14,15 +14,15 @@ export type Yer = (typeof YERLER)[number]["id"];
 
 const gun = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const sema = z.array(
-  z.object({
+  z.strictObject({
     ad: z.string().min(1),
     metin: z.string().min(1).max(140),
-    adres: z.string().url().startsWith("https://"),
+    adres: z.url({ protocol: /^https$/ }),
     logo: z.string().startsWith("/images/").optional(),
     yerler: z.array(z.enum(["yazi", "ana-sayfa", "alt"])).min(1),
     baslangic: gun,
     bitis: gun,
-  }).strict().refine((s) => s.baslangic <= s.bitis, "bitis, baslangic tarihinden önce"),
+  }).refine((s) => s.baslangic <= s.bitis, "bitis, baslangic tarihinden önce"),
 );
 export type Sponsor = z.infer<typeof sema>[number];
 

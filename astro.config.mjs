@@ -93,6 +93,8 @@ export default defineConfig({
   // GitHub Pages klasör adreslerini sondaki eğik çizgiyle sunar. Adreslerin
   // yönlendirmeye uğramaması için bütün iç bağlantılar da böyle biter.
   trailingSlash: "always",
+  // Yan yana duran öğelerin arasındaki boşluk korunur; varsayılan ayar bunları birleştirir.
+  compressHTML: true,
   build: { format: "directory", inlineStylesheets: "auto" },
   redirects: eskiAdresler,
   integrations: [

@@ -2,7 +2,7 @@
  * Röportajları okur, asla yazmaz. Metinle ilgili her düzeltme (eski Hugo kısa
  * kodları, bozuk görsel adresi) burada, yalnızca ekrana basılırken yapılır.
  */
-import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import { createSatteriMarkdownProcessor } from "@astrojs/markdown-satteri";
 import { getCollection, type CollectionEntry } from "astro:content";
 import Slugger from "github-slugger";
 import projeler from "@/data/projeler.json";
@@ -142,10 +142,10 @@ async function topla() {
     .sort((a, b) => b.post.data.date.getTime() - a.post.data.date.getTime());
 }
 
-let islemci: ReturnType<typeof createMarkdownProcessor> | undefined;
+let islemci: ReturnType<typeof createSatteriMarkdownProcessor> | undefined;
 
 /** Bir cevabın markdown metnini HTML'ye çevirir. */
 export async function html(md: string) {
-  islemci ??= createMarkdownProcessor({ syntaxHighlight: false });
+  islemci ??= createSatteriMarkdownProcessor({ syntaxHighlight: false });
   return (await (await islemci).render(md)).code;
 }

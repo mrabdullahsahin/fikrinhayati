@@ -1,5 +1,6 @@
 import { glob } from "astro/loaders";
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 
 const posts = defineCollection({
   loader: glob({ pattern: ["**/*.md", "!**/-*.md"], base: "src/content/posts" }),
@@ -37,7 +38,7 @@ const incelemeler = defineCollection({
     aciklama: z.string(),
     tarih: z.date(),
     kapak: z.string(),
-    kunye: z.array(z.object({ ad: z.string(), deger: z.string(), tarih: z.string(), kaynak: z.string(), adres: z.string().url() })),
+    kunye: z.array(z.object({ ad: z.string(), deger: z.string(), tarih: z.string(), kaynak: z.string(), adres: z.url() })),
     /** Liste sayfasındaki filtreler. Araçlar künyeden okunur. */
     suzgec: z.object({
       ekip: z.enum(["tek", "ekip"]),
@@ -46,7 +47,7 @@ const incelemeler = defineCollection({
     }),
     /** Kenarda ve okuma çubuğunda görünen kısa adlar, başlık sırasıyla. */
     kisaAdlar: z.array(z.string()),
-    grafikler: z.record(z.object({
+    grafikler: z.record(z.string(), z.object({
       tur: z.enum(["sutun", "cift"]),
       baslik: z.string(),
       alt: z.string(),

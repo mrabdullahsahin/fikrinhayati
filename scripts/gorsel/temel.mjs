@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Resvg } from "@resvg/resvg-js";
 import { slug } from "github-slugger";
 import satori from "satori";
 import sharp from "sharp";
@@ -183,7 +182,7 @@ export async function ciz(oge, width, height, { pay = 24, zemin = RENK.beyaz, us
     },
   });
   if (tasan.length) throw new Error(`Taşma (${width}x${height}): ${tasan.join("; ")}`);
-  return new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
+  return sharp(Buffer.from(svg), { limitInputPixels: false }).png().toBuffer();
 }
 
 /* ---------- Dosya ve önbellek ---------- */
@@ -208,7 +207,7 @@ export const dosyalar = (klasor) =>
 /** Betiklerin ve kütüphane sürümlerinin özeti; tasarım değişince görseller yeniden üretilir. */
 export const betikOzeti = (...ad) =>
   ozet(...["temel.mjs", ...ad].map((f) => readFileSync(yol("scripts/gorsel", f))),
-    ...["satori", "@resvg/resvg-js", "@fontsource/ubuntu-sans", "sharp"].map((p) => readFileSync(yol("node_modules", p, "package.json"))));
+    ...["satori", "@fontsource/ubuntu-sans", "sharp"].map((p) => readFileSync(yol("node_modules", p, "package.json"))));
 
 /** Kaynak özeti değişmeyen işi atlar. */
 export function onbellek(ad) {

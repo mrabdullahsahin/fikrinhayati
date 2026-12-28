@@ -1,14 +1,17 @@
 {
   "name": "fikrinhayati",
   "version": "4.0.0",
+  "description": "Projelerin nasıl yapıldığını sahipleriyle konuşan röportaj sitesi",
+  "private": true,
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev --force",
     "build": "astro build",
     "preview": "astro preview",
-    "format": "prettier -w .",
-    "check": "astro check",
     "predev": "npm run olcek",
     "prebuild": "npm run olcek && npm run og",
     "olcek": "node scripts/gorsel/olcek.mjs",
@@ -17,21 +20,22 @@
     "kontrol": "node scripts/kontrol-roportaj.mjs && node scripts/kontrol-okuma.mjs && node scripts/kontrol-seo.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/markdown-remark": "6.3.8",
-    "@astrojs/sitemap": "^3.6.0",
-    "@fontsource-variable/ubuntu-sans": "^5.2.5",
-    "astro": "5.14.4",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/ubuntu-sans": "^5.3.1",
+    "astro": "^7.5.3",
     "github-slugger": "^2.0.0",
-    "sharp": "0.34.4"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@fontsource/ubuntu-sans": "5.2.10",
-    "@resvg/resvg-js": "2.6.2",
-    "prettier": "^3.6.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "satori": "0.67.1",
-    "typescript": "^5.9.3"
+    "@fontsource/ubuntu-sans": "^5.3.1",
+    "satori": "0.67.1"
   },
-  "description": "Projelerin nasıl yapıldığını sahipleriyle konuşan röportaj sitesi"
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    }
+  }
 }

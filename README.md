@@ -37,9 +37,9 @@ Projeyi klonla;
     git clone https://github.com/mrabdullahsahin/fikrinhayati.git
     cd fikrinhayati
 
-Projeyi ayağa kaldır;
+Projeyi ayağa kaldır (Node.js 22.23.4 ya da üstü gerekir);
 
-    npm install
+    npm ci
     npm run dev
 
 Yeni röportaj ekle;
