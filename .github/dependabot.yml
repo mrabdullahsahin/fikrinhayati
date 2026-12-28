@@ -1,0 +1,12 @@
+# Güvenlik güncellemeleri tek istekte toplanır. Sürüm yükseltmeleri için istek açılmaz.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      guvenlik:
+        applies-to: security-updates
+        patterns: ["*"]
