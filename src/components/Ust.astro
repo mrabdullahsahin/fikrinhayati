@@ -1,29 +1,39 @@
 ---
 import config from "@/config/config.json";
 const menu = [
-  { ad: "Röportajlar", yol: "/#roportajlar", dar: true },
-  { ad: "İncelemeler", yol: "/incelemeler/", dar: true },
+  { ad: "Röportajlar", yol: "/#roportajlar" },
+  { ad: "İncelemeler", yol: "/incelemeler/" },
   { ad: "Veriler", yol: "/veriler/" },
-  { ad: "Hakkımızda", yol: "/hakkimizda/", dar: true },
+  { ad: "Hakkımızda", yol: "/hakkimizda/" },
 ];
 const burada = Astro.url.pathname;
+const simdi = (yol: string) => (burada === yol ? "page" : yol !== "/" && burada.startsWith(yol) ? "true" : undefined);
 ---
 
 <header class="site-ust kap">
   <a class="logo" href="/" aria-label="Fikrin Hayatı ana sayfa"><img src={config.site.logo} alt="Fikrin Hayatı" width="158" height="28" /></a>
   <nav aria-label="Ana menü">
-    {menu.map((m) => <a class:list={["bag", { dar: m.dar }]} href={m.yol} aria-current={burada === m.yol ? "page" : m.yol !== "/" && burada.startsWith(m.yol) ? "true" : undefined}>{m.ad}</a>)}
+    {menu.map((m) => <a class="bag" href={m.yol} aria-current={simdi(m.yol)}>{m.ad}</a>)}
     <button type="button" class="tema" data-tema-dugme aria-label="Koyu temaya geç">
       <svg class="ay" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"></path></svg>
       <svg class="gunes" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg>
     </button>
     <noscript><style is:inline>[data-tema-dugme] { display: none !important; }</style></noscript>
     <a class="anlat" href="/hikayeni-paylas/">Projeni anlat</a>
+    <details class="mobil">
+      <summary aria-label="Menü">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="ac" d="M4 7h16M4 12h16M4 17h16"></path><path class="kapat" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </summary>
+      <div class="kap">
+        {menu.map((m) => <a href={m.yol} aria-current={simdi(m.yol)}>{m.ad}</a>)}
+        <a href="/hikayeni-paylas/" aria-current={simdi("/hikayeni-paylas/")}>Projeni anlat</a>
+      </div>
+    </details>
   </nav>
 </header>
 
 <style>
-  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
+  header { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; }
   .logo { display: flex; align-items: center; height: 44px; padding: 0 12px; background: var(--sari); border-radius: 6px; }
   .logo img { width: 158px; height: auto; display: block; }
   nav { display: flex; align-items: center; gap: 26px; font-weight: 600; white-space: nowrap; }
@@ -34,16 +44,30 @@ const burada = Astro.url.pathname;
   .gunes { display: none; }
   :global([data-tema="koyu"]) .gunes { display: block; }
   :global([data-tema="koyu"]) .ay { display: none; }
+  .mobil { display: none; }
   @media (max-width: 940px) {
     header { gap: 10px; }
     nav { gap: 10px; font-size: 16px; }
-    .dar { display: none; }
+    nav > .bag { display: none; }
+    .mobil { display: block; }
+    summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--alan-cizgi); border-radius: 6px; list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    .mobil:not([open]) .kapat, .mobil[open] .ac { display: none; }
+    .mobil > div { position: absolute; top: 100%; left: 0; right: 0; padding-block: 4px 20px; background: var(--zemin); border-block: 1px solid var(--cizgi); box-shadow: -100vw 0 var(--zemin), 100vw 0 var(--zemin), 0 18px 28px -14px rgb(0 0 0 / 0.35); }
+    .mobil > div a { display: flex; align-items: center; min-height: 54px; font-size: 20px; border-top: 1px solid var(--cizgi); }
+    .mobil > div a:first-child { border-top: 0; }
+    .mobil > div a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    /* Yazı sayfalarında menü kendi sınırına kırpılır; açıkken kırpma kalkar. */
+    :global(.site-ust:has(.mobil[open])) { clip-path: none !important; box-shadow: -100vw 0 var(--zemin), 100vw 0 var(--zemin) !important; }
     .logo { padding: 0 9px; }
     .logo img { width: 118px; }
     .anlat { padding: 0 11px; }
   }
+  @media (min-width: 380px) {
+    .mobil > div a:last-child { display: none; }
+  }
   @media (max-width: 379px) {
-    nav > .bag { display: none; }
+    .anlat { display: none; }
   }
 </style>
 
@@ -54,4 +78,18 @@ const burada = Astro.url.pathname;
   yaz();
   d.addEventListener("click", () => temaAyarla(tema() === "koyu" ? acikTema() : "koyu"));
   addEventListener("tema", yaz);
+
+  const mobil = document.querySelector<HTMLDetailsElement>(".mobil")!;
+  const kapat = () => { mobil.open = false; };
+  document.addEventListener("click", (e) => {
+    const t = e.target as Element;
+    if (!mobil.contains(t) || t.closest(".mobil a")) kapat();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !mobil.open) return;
+    kapat();
+    mobil.querySelector("summary")!.focus();
+  });
+  mobil.addEventListener("focusout", (e) => { if (e.relatedTarget && !mobil.contains(e.relatedTarget as Node)) kapat(); });
+  matchMedia("(min-width: 941px)").addEventListener("change", kapat);
 </script>

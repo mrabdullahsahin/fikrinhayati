@@ -28,6 +28,7 @@ function izle() {
   son = y;
   if (y <= ust.offsetHeight) return goster(true);
   if (performance.now() < kilit) return goster(false);
+  if (ust.querySelector("details[open]")) return;
   if (ust.contains(document.activeElement) && ust.matches(":focus-within:has(:focus-visible)")) return;
   birikim = Math.sign(fark) === Math.sign(birikim) ? birikim + fark : fark;
   if (Math.abs(birikim) > ESIK) goster(birikim < 0);
