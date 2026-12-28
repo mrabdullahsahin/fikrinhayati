@@ -1,16 +1,19 @@
 ---
+import { utm } from "@/lib/utm";
+
 interface Props { adres: string }
 const { adres } = Astro.props;
-const kod = encodeURIComponent(adres);
+const x = encodeURIComponent(utm(adres, "okur-x"));
+const linkedin = encodeURIComponent(utm(adres, "okur-linkedin"));
 ---
 
 <section class="son" aria-labelledby="son-baslik">
   <h2 id="son-baslik">Röportajın sonuna geldin</h2>
   <p>Bu projeyi merak edecek birini tanıyorsan ona gönder.</p>
   <div class="dugmeler">
-    <button type="button" data-kopyala={adres}>Bağlantıyı kopyala</button>
-    <a href={`https://x.com/intent/tweet?url=${kod}`} rel="noopener">X’te paylaş</a>
-    <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${kod}`} rel="noopener">LinkedIn’de paylaş</a>
+    <button type="button" data-kopyala={utm(adres, "okur-baglanti")}>Bağlantıyı kopyala</button>
+    <a href={`https://x.com/intent/tweet?url=${x}`} rel="noopener" data-paylas="x">X’te paylaş</a>
+    <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${linkedin}`} rel="noopener" data-paylas="linkedin">LinkedIn’de paylaş</a>
   </div>
   <p class="gizli" role="status" data-kopya-durum></p>
 </section>

@@ -4,7 +4,7 @@
  *   npm run paylasim -- hepsi    bütün röportajlar, hesap görselleri ve kontak tablosu
  *   npm run paylasim -- hesap    yalnızca profil ve kapak görselleri
  */
-import { existsSync, rmSync } from "node:fs";
+import { readFileSync, existsSync, rmSync } from "node:fs";
 import sharp from "sharp";
 import { ADRES, RENK, boyut, ciz, dosyalar, gorsel, logo, roportajlar, satir, sigdir, sutun, yaz, yazi, yol } from "./temel.mjs";
 
@@ -126,6 +126,11 @@ async function buyukRakam(metin) {
 
 /* ---------- Gönderi metni ---------- */
 
+const UTM = JSON.parse(readFileSync(yol("src/data/utm.json"), "utf8"));
+const utm = (adres, yer) => `${adres}?${new URLSearchParams(Object.entries(UTM[yer]).map(([k, v]) => [`utm_${k}`, v]))}`;
+/** X her bağlantıyı 23 karakter sayar. */
+const xBoyu = (s) => s.replace(/https:\/\/\S+/g, "x".repeat(23)).length;
+
 const noktala = (s) => (/[.!?…]$/.test(s) ? s : `${s}.`);
 const cumleler = (...c) => c.filter(Boolean).join("\n\n");
 
@@ -137,12 +142,12 @@ export function metin(r) {
 
   let x = "";
   for (let n = Math.min(3, kunye.length); n >= 0; n--) {
-    x = cumleler(noktala(r.baslik), giris, kunye.slice(0, n).join("\n"), r.adres);
-    if (x.length <= 280) break;
+    x = cumleler(noktala(r.baslik), giris, kunye.slice(0, n).join("\n"), utm(r.adres, "hesap-x"));
+    if (xBoyu(x) <= 280) break;
   }
-  if (x.length > 280) x = cumleler(giris, r.adres);
-  if (x.length > 280) throw new Error(`X metni 280 karakteri aşıyor (${x.length}).`);
-  const linkedin = cumleler(noktala(r.baslik), giris, kunye.join("\n"), a, `Röportajın tamamı: ${r.adres}`);
+  if (xBoyu(x) > 280) x = cumleler(giris, utm(r.adres, "hesap-x"));
+  if (xBoyu(x) > 280) throw new Error(`X metni 280 karakteri aşıyor (${xBoyu(x)}).`);
+  const linkedin = cumleler(noktala(r.baslik), giris, kunye.join("\n"), a, `Röportajın tamamı: ${utm(r.adres, "hesap-linkedin")}`);
   const instagram = cumleler(noktala(r.baslik), giris, a, `Röportajın tamamı ${ADRES}’da.`, etiket);
   return `X\n\n${x}\n\n\nLinkedIn\n\n${linkedin}\n\n\nInstagram\n\n${instagram}\n`;
 }

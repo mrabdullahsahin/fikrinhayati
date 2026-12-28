@@ -7,6 +7,7 @@ import { kapakAlt } from "@/components/ortak";
 import config from "@/config/config.json";
 import anlat from "@/data/anlat.json";
 import Site from "@/layouts/Site.astro";
+import { utm } from "@/lib/utm";
 import { duzMetin, roportajlar } from "@/lib/roportaj";
 
 type Soru = { id: string; soru: string; ipucu?: string; ornek?: string; kim?: string; tur?: string };
@@ -20,7 +21,7 @@ for (const { ornek, kim } of bolumler.flatMap((b) => b.sorular))
 
 const kapaklar = anlat.kapaklar.flatMap((id) => hepsi.find((r) => r.id === id) ?? []);
 const eposta = config.site.email;
-const davet = `Selam, Fikrin Hayatı kendi projesini yapanlarla röportaj yapıyor. Aklıma sen geldin. Üç soruyla başlıyor, istediğin zaman kaldığın yerden devam edebiliyorsun: ${config.site.base_url}/hikayeni-paylas/`;
+const davet = `Selam, Fikrin Hayatı kendi projesini yapanlarla röportaj yapıyor. Aklıma sen geldin. Üç soruyla başlıyor, istediğin zaman kaldığın yerden devam edebiliyorsun: ${utm(`${config.site.base_url}/hikayeni-paylas/`, "davet")}`;
 const ADIM = [
   ["Yaz ve gönder", "Yazabildiğin kadarı yeter. Eksik kalanı sonradan birlikte tamamlarız."],
   ["İmla ve kapak bizden", "İmlayı düzeltir, logonla kapak görselini hazırlarız."],
