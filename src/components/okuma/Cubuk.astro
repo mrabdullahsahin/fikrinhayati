@@ -40,7 +40,7 @@ const yerler = okuma.bolumlu
 </div>
 
 <style>
-  .cubuk { position: sticky; top: 0; z-index: 5; background: var(--zemin); border-top: 1px solid var(--cizgi); }
+  .cubuk { position: sticky; top: var(--menu, 0px); transition: top 200ms ease-out; z-index: 5; background: var(--zemin); border-top: 1px solid var(--cizgi); }
   :global(html:not(.js)) .cubuk { display: none; }
   .satir { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; }
   .yer { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -52,7 +52,7 @@ const yerler = okuma.bolumlu
   .ilerleme { height: 5px; background: var(--cizgi); }
   .ilerleme div { height: 5px; background: var(--dolgu); transform: scaleX(0); transform-origin: 0 50%; }
   .tasiyici { position: relative; }
-  .panel { position: absolute; right: clamp(20px, 4vw, 48px); top: 10px; width: 320px; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 22px; background: var(--zemin); border: 1px solid var(--cizgi-guclu); border-radius: 8px; }
+  .panel { position: absolute; right: clamp(20px, 4vw, 48px); top: 10px; width: 320px; max-height: calc(100vh - 90px - var(--menu, 0px)); max-height: calc(100dvh - 90px - var(--menu, 0px)); overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 22px; background: var(--zemin); border: 1px solid var(--cizgi-guclu); border-radius: 8px; }
   .panel p { margin: 12px 0 6px; font-size: 16px; font-weight: 600; }
   .panel > p:first-child { margin-top: 0; }
   .yerler { display: none; }

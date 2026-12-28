@@ -1,4 +1,5 @@
 /** Okuma sayfası: ilerleme, ayarlar, kaldığın yer, görsel büyütme, bağlantı kopyalama. */
+import { menuBoyu, menuKapat } from "@/scripts/menu";
 import { olay } from "@/scripts/olay";
 import { tema, temaAyarla, type Tema } from "@/scripts/tema";
 
@@ -54,8 +55,9 @@ function olc() {
     if (d) d.style.transform = `scaleY(${k.height ? sinirla((hiza - k.top) / k.height) : 0})`;
   });
 
+  const esik = ESIK + menuBoyu();
   let i = -1;
-  sorular.forEach((s, n) => { if (s.getBoundingClientRect().top <= ESIK) i = n; });
+  sorular.forEach((s, n) => { if (s.getBoundingClientRect().top <= esik) i = n; });
 
   if (yuzde !== sonYuzde || i !== suAn || kisaMi() !== sonKisa) {
     const toplam = Number(kisaMi() ? sayfa.dataset.kisa : sayfa.dataset.tam);
@@ -90,6 +92,7 @@ new ResizeObserver(planla).observe(metin);
 
 function git(s: HTMLElement | undefined, yumusak = false, odak = true) {
   if (!s) return;
+  menuKapat();
   const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
   s.scrollIntoView({ behavior: yumusak && !sakin ? "smooth" : "instant", block: "start" });
   if (odak) s.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });

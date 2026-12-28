@@ -59,6 +59,10 @@ const uzunluklar = [
   @media (max-width: 960px) {
     .govde { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
   }
+
+  /* Ana menü, okuma çubuğunun üstünde açılıp kapanır (src/scripts/menu.ts). */
+  :global(.menu-oynar .site-ust) { position: sticky; top: 0; z-index: 6; background: var(--zemin); box-shadow: 0 0 0 100vmax var(--zemin); clip-path: inset(0 -100vmax); transition: transform 200ms ease-out; }
+  :global(.menu-oynar.menu-gizli .site-ust) { transform: translateY(-100%); }
 </style>
 
 <script>
