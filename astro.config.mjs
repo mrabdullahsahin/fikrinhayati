@@ -46,6 +46,13 @@ const eskiAdresler = {
   "/posts/wordgraphy-uygulamasi-fikrin-hayati-roportaji-alper-iskender": "/blog/wordgraphy/",
   "/tags/mert-toptaş": "/blog/justerm-fikrin-hayati-mert-toptas/",
   ...Object.fromEntries(sayfa1.map((t) => [`/tags/${t}/page/1`, `/tags/${t}/`])),
+  // İngilizce adresler. Tek tek etiketleri src/pages/tags/[slug].astro yönlendirir.
+  "/tags": "/etiketler/",
+  "/categories": "/kategoriler/",
+  "/categories/ajans": "/kategoriler/ajans/",
+  "/categories/ios": "/kategoriler/ios/",
+  "/categories/saas": "/kategoriler/saas/",
+  "/categories/web": "/kategoriler/web/",
   // Bookworm teması dönemi.
   "/about": "/hakkimizda/",
   "/authors": "/hakkimizda/",

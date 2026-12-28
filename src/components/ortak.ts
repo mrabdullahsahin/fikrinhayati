@@ -59,6 +59,29 @@ export function grupla(hepsi: Roportaj[], alan: "categories" | "tags"): Grup[] {
   return [...m.values()].sort((a, b) => b.liste.length - a.liste.length || a.ad.localeCompare(b.ad, "tr"));
 }
 
+const SADE: Record<string, string> = { ı: "i", ş: "s", ğ: "g", ü: "u", ö: "o", ç: "c" };
+const sade = (s: string) => s.replace(/[ışğüöç]/g, (h) => SADE[h]);
+
+/**
+ * Birden çok röportajda geçen etiketler. "girişimcilik" ile "girisimcilik" gibi
+ * yalnızca yazımı ayrılanlar tek etikette birleşir, adreste Türkçe harf kalmaz.
+ */
+export function etiketGruplari(hepsi: Roportaj[]): (Grup & { yol: string })[] {
+  const m = new Map<string, Grup>();
+  for (const g of grupla(hepsi, "tags")) {
+    const s = sade(g.slug), once = m.get(s);
+    if (!once) m.set(s, { ...g, slug: s });
+    else m.set(s, { ad: once.ad === sade(once.ad) ? g.ad : once.ad, slug: s, liste: hepsi.filter((r) => once.liste.includes(r) || g.liste.includes(r)) });
+  }
+  return [...m.values()].filter((g) => g.liste.length > 1).map((g) => ({ ...g, yol: `/etiketler/${g.slug}/` })).sort((a, b) => b.liste.length - a.liste.length || a.ad.localeCompare(b.ad, "tr"));
+}
+
+/** Eski /tags/ adresi için yeni hedef: etiket sayfası, tek röportajlıysa röportajın kendisi. */
+export function eskiEtiketler(hepsi: Roportaj[]) {
+  const yeni = new Map(etiketGruplari(hepsi).map((g) => [g.slug, g.yol]));
+  return grupla(hepsi, "tags").map((g) => ({ slug: g.slug, hedef: yeni.get(sade(g.slug)) ?? g.liste[0].yol }));
+}
+
 const KATEGORI: Record<string, { ad: string; aciklama: string }> = {
   ios: { ad: "Mobil uygulamalar", aciklama: "Telefon uygulaması ve oyunu yapanlarla röportajlar. Fikri, süresi, zorluğu ve geliriyle nasıl çıkardıklarını anlatıyorlar." },
   saas: { ad: "SaaS ve girişimler", aciklama: "Kütüphane otomasyonu, ürün yönetimi aracı, TUS çalışma platformu ve eğitim kiti yapanlarla röportajlar." },

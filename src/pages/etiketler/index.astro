@@ -1,11 +1,11 @@
 ---
 import Dizin from "@/components/Dizin.astro";
 import ListeSayfa from "@/components/ListeSayfa.astro";
-import { grupla } from "@/components/ortak";
+import { etiketGruplari } from "@/components/ortak";
 import Site from "@/layouts/Site.astro";
 import { roportajlar } from "@/lib/roportaj";
 
-const liste = grupla(await roportajlar(), "tags").filter((g) => g.liste.length > 1).map((g) => ({ ad: g.ad, yol: `/tags/${g.slug}/`, sayi: g.liste.length }));
+const liste = etiketGruplari(await roportajlar()).map((g) => ({ ad: g.ad, yol: g.yol, sayi: g.liste.length }));
 ---
 
 <Site title="Etiketler | Fikrin Hayatı" description="Fikrin Hayatı röportajlarında birden çok projede geçen etiketler ve her etikette kaç röportaj olduğu." noindex>

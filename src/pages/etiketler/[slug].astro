@@ -1,0 +1,16 @@
+---
+import Kartlar from "@/components/Kartlar.astro";
+import ListeSayfa from "@/components/ListeSayfa.astro";
+import { etiketGruplari, type Grup } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
+
+export async function getStaticPaths() {
+  return etiketGruplari(await roportajlar()).map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Grup };
+---
+
+<Site title={`“${g.ad}” etiketi | Fikrin Hayatı`} description={`Fikrin Hayatı’nda “${g.ad}” etiketini taşıyan röportajlar. Şu anda bu etikette ${g.liste.length} röportaj var.`} noindex>
+  <ListeSayfa baslik={`“${g.ad}” etiketli röportajlar`}><Kartlar liste={g.liste} baslik="h2" /></ListeSayfa>
+</Site>

@@ -5,7 +5,7 @@ import { grupla, kategoriBilgi } from "@/components/ortak";
 import Site from "@/layouts/Site.astro";
 import { roportajlar } from "@/lib/roportaj";
 
-const liste = grupla(await roportajlar(), "categories").map((g) => ({ ad: kategoriBilgi(g).ad, yol: `/categories/${g.slug}/`, sayi: g.liste.length }));
+const liste = grupla(await roportajlar(), "categories").map((g) => ({ ad: kategoriBilgi(g).ad, yol: `/kategoriler/${g.slug}/`, sayi: g.liste.length }));
 ---
 
 <Site title="Kategoriler | Fikrin Hayatı" description="Röportajlar mobil uygulama, web ürünü, web sitesi ve ajans olarak ayrıldı. Projene en yakın olanlardan başla.">
