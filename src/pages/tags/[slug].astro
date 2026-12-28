@@ -1,0 +1,18 @@
+---
+import Yonlendir from "@/components/Yonlendir.astro";
+import Kartlar from "@/components/Kartlar.astro";
+import ListeSayfa from "@/components/ListeSayfa.astro";
+import { grupla, type Grup } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
+
+export async function getStaticPaths() {
+  return grupla(await roportajlar(), "tags").map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Grup };
+---
+
+{/* Tek röportajlı etiket, röportajın kopyası gibi kalıyordu; doğrudan röportaja gider. */}
+{g.liste.length === 1 ? <Yonlendir yol={g.liste[0].yol} /> : <Site title={`“${g.ad}” etiketi | Fikrin Hayatı`} description={`Fikrin Hayatı’nda “${g.ad}” etiketini taşıyan röportajlar. Şu anda bu etikette ${g.liste.length} röportaj var.`} noindex>
+  <ListeSayfa baslik={`“${g.ad}” etiketli röportajlar`}><Kartlar liste={g.liste} baslik="h2" /></ListeSayfa>
+</Site>}

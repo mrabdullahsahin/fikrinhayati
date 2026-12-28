@@ -1,32 +1,13 @@
 ---
-import Base from "@/layouts/Base.astro";
-import { getTaxonomy } from "@/lib/taxonomyParser.astro";
-import { humanize } from "@/lib/utils/textConverter";
+import Dizin from "@/components/Dizin.astro";
+import ListeSayfa from "@/components/ListeSayfa.astro";
+import { grupla } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
 
-import { FaHashtag } from "react-icons/fa";
-
-const tags = await getTaxonomy("posts", "tags");
+const liste = grupla(await roportajlar(), "tags").filter((g) => g.liste.length > 1).map((g) => ({ ad: g.ad, yol: `/tags/${g.slug}/`, sayi: g.liste.length }));
 ---
 
-<Base title={"Tags"}>
-  <section class="section">
-    <div class="container text-center">
-      <h1 class="h2 page-heading">Tags</h1>
-      <ul class="space-x-4">
-        {
-          tags.map((tag) => (
-            <li class="inline-block">
-              <a
-                href={`/tags/${tag}`}
-                class="rounded-lg bg-light px-4 py-2 text-dark transition hover:bg-primary hover:text-white flex items-center group"
-              >
-                <FaHashtag className="mr-1 text-primary group-hover:text-white transition" />
-                {humanize(tag || "")}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-</Base>
+<Site title="Etiketler | Fikrin Hayatı" description="Fikrin Hayatı röportajlarında birden çok projede geçen etiketler ve her etikette kaç röportaj olduğu." noindex>
+  <ListeSayfa baslik="Etiketler"><Dizin liste={liste} /></ListeSayfa>
+</Site>
