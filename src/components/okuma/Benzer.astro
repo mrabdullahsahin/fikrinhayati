@@ -2,15 +2,15 @@
 import type { Roportaj } from "@/lib/roportaj";
 import { olcekler } from "@/lib/gorsel";
 import { olcu } from "@/lib/okuma";
-interface Props { liste: Roportaj[] }
-const { liste } = Astro.props;
+interface Props { liste: Roportaj[]; baslik?: string }
+const { liste, baslik = "Benzer röportajlar" } = Astro.props;
 const olculer = await Promise.all(liste.map((r) => olcu(r.kapak)));
 ---
 
 {liste.length > 0 && (
   <section class="benzer" aria-labelledby="benzer-baslik">
     <div class="kap">
-      <h2 id="benzer-baslik">Benzer röportajlar</h2>
+      <h2 id="benzer-baslik">{baslik}</h2>
       <div class="liste">
         {liste.map((r, i) => (
           <article>

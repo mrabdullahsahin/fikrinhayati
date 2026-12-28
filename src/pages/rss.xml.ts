@@ -1,22 +1,27 @@
 import type { APIRoute } from "astro";
 import config from "@/config/config.json";
+import { incelemeler } from "@/lib/inceleme";
 import { roportajlar } from "@/lib/roportaj";
-import { KURUCU, roportajSeo, tamAdres } from "@/lib/seo";
+import { incelemeSeo, KURUCU, roportajSeo, tamAdres } from "@/lib/seo";
 
 const KACIS: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
 const x = (s: string) => s.replace(/[&<>"']/g, (h) => KACIS[h]);
 
 export const GET: APIRoute = async () => {
   const hepsi = await roportajlar();
-  const ogeler = hepsi.map((r) => {
-    const adres = tamAdres(r.yol);
+  const yazilar = [
+    ...hepsi.map((r) => ({ yol: r.yol, baslik: `${r.proje.ad}: ${r.proje.baslik}`, tarih: r.post.data.date, kategoriler: r.post.data.categories, aciklama: roportajSeo(r).description })),
+    ...(await incelemeler()).map((i) => ({ yol: i.yol, baslik: `${i.veri.ad}: ${i.veri.baslik}`, tarih: i.veri.tarih, kategoriler: ["İnceleme"], aciklama: incelemeSeo(i).description })),
+  ].sort((a, b) => b.tarih.getTime() - a.tarih.getTime());
+  const ogeler = yazilar.map((y) => {
+    const adres = tamAdres(y.yol);
     return `    <item>
-      <title>${x(`${r.proje.ad}: ${r.proje.baslik}`)}</title>
+      <title>${x(y.baslik)}</title>
       <link>${x(adres)}</link>
       <guid isPermaLink="true">${x(adres)}</guid>
-      <pubDate>${r.post.data.date.toUTCString()}</pubDate>
+      <pubDate>${y.tarih.toUTCString()}</pubDate>
       <dc:creator>${x(KURUCU)}</dc:creator>
-${r.post.data.categories.map((k) => `      <category>${x(k)}</category>\n`).join("")}      <description>${x(roportajSeo(r).description)}</description>
+${y.kategoriler.map((k) => `      <category>${x(k)}</category>\n`).join("")}      <description>${x(y.aciklama)}</description>
     </item>`;
   });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -27,7 +32,7 @@ ${r.post.data.categories.map((k) => `      <category>${x(k)}</category>\n`).join
     <atom:link href="${tamAdres("/rss.xml")}" rel="self" type="application/rss+xml" />
     <description>${x(config.metadata.meta_description)}</description>
     <language>tr</language>
-    <lastBuildDate>${hepsi[0].post.data.date.toUTCString()}</lastBuildDate>
+    <lastBuildDate>${yazilar[0].tarih.toUTCString()}</lastBuildDate>
 ${ogeler.join("\n")}
   </channel>
 </rss>

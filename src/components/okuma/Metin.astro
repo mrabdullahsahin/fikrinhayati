@@ -1,11 +1,11 @@
 ---
 import type { Okuma } from "@/lib/okuma";
-interface Props { okuma: Okuma }
-const { okuma } = Astro.props;
+interface Props { okuma: Okuma; gizliBaslik?: string }
+const { okuma, gizliBaslik = "Sorular ve cevaplar" } = Astro.props;
 ---
 
 {okuma.giris && <div class="cevap giris" set:html={okuma.giris} />}
-{!okuma.bolumlu && <h2 class="gizli">Sorular ve cevaplar</h2>}
+{!okuma.bolumlu && <h2 class="gizli">{gizliBaslik}</h2>}
 {okuma.bolumler.map((b) => (
   <section class="bolum" id={b.id} data-bolum={b.ad} aria-labelledby={okuma.bolumlu ? `${b.id}-ad` : undefined}>
     {okuma.bolumlu && (

@@ -1,5 +1,5 @@
 /** Bağlantı paylaşımlarında çıkan 1200x630 görseller: her röportaj ve ana sayfalar. */
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 import { ADRES, RENK, betikOzeti, ciz, gorsel, logo, onbellek, ozet, roportajlar, satir, sigdir, sutun, yaz, yazi, yol } from "./temel.mjs";
 
@@ -79,6 +79,12 @@ for (const r of R) {
   if (SAYFA[r.id]) throw new Error(`Röportaj adı sayfa görseliyle çakışıyor: ${r.id}`);
   const c = `${HEDEF}/${r.id}.jpg`;
   await depo.is(r.id, ozet(betik, readFileSync(r.kapak)), [c], async () => yaz(yol(c), await jpg(await kapakOg(r.kapak))));
+}
+const INCELEME = yol("src/content/incelemeler");
+for (const id of existsSync(INCELEME) ? readdirSync(INCELEME) : []) {
+  const kapak = yol("public", readFileSync(`${INCELEME}/${id}/index.md`, "utf8").match(/^kapak:\s*"([^"]+)"/m)[1]);
+  const c = `${HEDEF}/inceleme-${id}.jpg`;
+  await depo.is(`inceleme-${id}`, ozet(betik, readFileSync(kapak)), [c], async () => yaz(yol(c), await jpg(await kapakOg(kapak))));
 }
 const veri = ozet(betik, JSON.stringify(R), readFileSync(yol("public/images/logo.png")), ...R.map((r) => readFileSync(r.kapak)));
 for (const [ad, kur] of Object.entries(SAYFA)) {

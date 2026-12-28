@@ -1,0 +1,26 @@
+---
+import Kapak from "@/components/Kapak.astro";
+import type { Inceleme } from "@/lib/inceleme";
+
+interface Props { i: Inceleme }
+const { i } = Astro.props;
+---
+
+<article>
+  <Kapak kapak={i.veri.kapak} alt={`${i.veri.ad} incelemesinin kapağı`} sizes="(max-width: 720px) 92vw, 420px" />
+  <div>
+    <h3><a href={i.yol}>{i.veri.baslik}</a></h3>
+    <p>{i.veri.ad}, <time datetime={i.veri.tarih.toISOString().slice(0, 10)}>{i.tarih}</time>, {i.dakika}&nbsp;dakikada okunur</p>
+  </div>
+</article>
+
+<style>
+  article { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; align-items: center; }
+  h3 { font-size: 24px; line-height: 1.24; letter-spacing: -0.01em; text-wrap: pretty; }
+  a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+  article:hover a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: 3px solid var(--odak); outline-offset: 3px; }
+  p { margin-top: 12px; font-size: 16px; color: var(--metin-ikincil); }
+  @media (max-width: 720px) { article { grid-template-columns: minmax(0, 1fr); } h3 { font-size: 22px; } }
+</style>

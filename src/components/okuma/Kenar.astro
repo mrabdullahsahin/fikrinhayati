@@ -1,10 +1,10 @@
 ---
 import type { Okuma } from "@/lib/okuma";
-interface Props { okuma: Okuma }
-const { okuma } = Astro.props;
+interface Props { okuma: Okuma; ad?: string }
+const { okuma, ad = okuma.bolumlu ? "Röportajın bölümleri" : "Röportajın soruları" } = Astro.props;
 ---
 
-<nav class:list={["kenar", { duz: !okuma.bolumlu }]} aria-label={okuma.bolumlu ? "Röportajın bölümleri" : "Röportajın soruları"} data-kenar>
+<nav class:list={["kenar", { duz: !okuma.bolumlu }]} aria-label={ad} data-kenar>
   {okuma.bolumler.map((b) => (
     <div class="bolum" data-kenar-bolum={b.id}>
       <span class="cizgi" aria-hidden="true"><span></span></span>

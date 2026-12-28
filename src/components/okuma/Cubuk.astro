@@ -3,8 +3,8 @@ import type { Roportaj } from "@/lib/roportaj";
 import type { Okuma } from "@/lib/okuma";
 import Secim from "./Secim.astro";
 
-interface Props { r: Roportaj; okuma: Okuma; uzunluklar: { deger: string; ad: string }[] }
-const { r, okuma, uzunluklar } = Astro.props;
+interface Props { r: { proje: Pick<Roportaj["proje"], "ad" | "kisi">; dakika: number }; yerAdi?: string; okuma: Okuma; uzunluklar: { deger: string; ad: string }[] }
+const { r, okuma, uzunluklar, yerAdi = okuma.bolumlu ? "Bölümler" : "Sorular" } = Astro.props;
 const yerler = okuma.bolumlu
   ? okuma.bolumler.map((b) => ({ id: b.id, ad: b.ad }))
   : okuma.bolumler.flatMap((b) => b.sorular.map((s) => ({ id: s.id, ad: s.kisa })));
@@ -31,8 +31,8 @@ const yerler = okuma.bolumlu
           <Secim ayar="uzunluk" ad="Okuma uzunluğu" secili="tam" secenekler={uzunluklar} />
         </>
       )}
-      <nav class="yerler" aria-label={okuma.bolumlu ? "Bölümler" : "Sorular"}>
-        <p>{okuma.bolumlu ? "Bölümler" : "Sorular"}</p>
+      <nav class="yerler" aria-label={yerAdi}>
+        <p>{yerAdi}</p>
         {yerler.map((y) => <a href={`#${y.id}`} data-panel-yer={y.id}>{y.ad}</a>)}
       </nav>
     </div>

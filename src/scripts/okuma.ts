@@ -64,7 +64,7 @@ function olc() {
     cizgi.setAttribute("aria-valuenow", String(yuzde));
     kalan.textContent = yuzde >= 99 ? "Bitti" : yuzde < 1 ? `${toplam} dk` : `${Math.max(1, Math.ceil(toplam * (1 - oran)))} dk kaldı`;
     if (yuzde > 4) yaz(YER, { soru: sorular[Math.max(i, 0)].id, yuzde } satisfies Yer);
-    if (yuzde >= 99 && !bitti) { bitti = true; olay("roportaj-bitti", { roportaj: sayfa.dataset.okuma!, uzunluk: kisaMi() ? "kisa" : "tam" }); }
+    if (yuzde >= 99 && !bitti) { bitti = true; olay(sayfa.dataset.bittiOlay ?? "roportaj-bitti", { roportaj: sayfa.dataset.okuma!, uzunluk: kisaMi() ? "kisa" : "tam" }); }
     sonYuzde = yuzde;
     sonKisa = kisaMi();
   }

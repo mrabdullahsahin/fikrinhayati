@@ -1,0 +1,20 @@
+---
+import InceKart from "@/components/inceleme/Kart.astro";
+import ListeSayfa from "@/components/ListeSayfa.astro";
+import Site from "@/layouts/Site.astro";
+import { incelemeler } from "@/lib/inceleme";
+import { sayfaSeo } from "@/lib/seo";
+
+const liste = await incelemeler();
+---
+
+<Site {...sayfaSeo("incelemeler")}>
+  <ListeSayfa baslik="İncelemeler" aciklama="Bunlar röportaj değil. Kurucuların herkese açık yazılarından ve başka yayınlara verdiği röportajlardan derliyoruz. Her rakamın yanında tarihi ve kaynağı var.">
+    <h2 class="gizli">Bütün incelemeler</h2>
+    <div class="liste">{liste.map((i) => <InceKart i={i} />)}</div>
+  </ListeSayfa>
+</Site>
+
+<style>
+  .liste { display: grid; gap: 48px; max-width: 960px; }
+</style>

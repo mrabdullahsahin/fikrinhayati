@@ -1,14 +1,14 @@
 ---
 import { utm } from "@/lib/utm";
 
-interface Props { adres: string }
-const { adres } = Astro.props;
+interface Props { adres: string; baslik?: string }
+const { adres, baslik = "Röportajın sonuna geldin" } = Astro.props;
 const x = encodeURIComponent(utm(adres, "okur-x"));
 const linkedin = encodeURIComponent(utm(adres, "okur-linkedin"));
 ---
 
 <section class="son" aria-labelledby="son-baslik">
-  <h2 id="son-baslik">Röportajın sonuna geldin</h2>
+  <h2 id="son-baslik">{baslik}</h2>
   <p>Bu projeyi merak edecek birini tanıyorsan ona gönder.</p>
   <div class="dugmeler">
     <button type="button" data-kopyala={utm(adres, "okur-baglanti")}>Bağlantıyı kopyala</button>

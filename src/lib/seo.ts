@@ -3,6 +3,7 @@
  * röportajdan, ya projeler.json’dan ya da config.json’dan gelir.
  */
 import config from "@/config/config.json";
+import type { Inceleme } from "@/lib/inceleme";
 import type { Roportaj } from "@/lib/roportaj";
 
 export const KURUCU = "Abdullah Şahin";
@@ -29,6 +30,8 @@ const OG: Record<string, string> = {
 export function ogGorseli(yol: string) {
   const roportaj = yol.match(/^\/blog\/([^/]+)\/?$/);
   if (roportaj) return `/og/${roportaj[1]}.jpg`;
+  const inceleme = yol.match(/^\/incelemeler\/([^/]+)\/?$/);
+  if (inceleme) return `/og/inceleme-${inceleme[1]}.jpg`;
   if (yol.startsWith("/sorular/")) return "/og/sorular.jpg";
   return `/og/${OG[yol] ?? "genel"}.jpg`;
 }
@@ -225,6 +228,44 @@ export function roportajSeo(r: Roportaj) {
   };
 }
 
+/** İnceleme sayfasının prop’ları. Kaynaklar schema.org’da da belirtilir. */
+export function incelemeSeo(i: Inceleme) {
+  const d = i.veri, adres = tamAdres(i.yol), image = ogGorseli(i.yol);
+  return {
+    title: sigdir(d.ad, d.kisaBaslik, SITE),
+    ogTitle: `${d.ad}: ${d.baslik}`,
+    description: d.aciklama,
+    image,
+    imageAlt: `${d.ad} incelemesi`,
+    type: "article" as const,
+    published: d.tarih,
+    section: "İnceleme",
+    jsonLd: [
+      {
+        "@type": "Article",
+        "@id": `${adres}#inceleme`,
+        headline: d.baslik,
+        description: d.aciklama,
+        url: adres,
+        mainEntityOfPage: { "@type": "WebPage", "@id": adres },
+        image: [tamAdres(image), tamAdres(d.kapak)],
+        datePublished: d.tarih.toISOString(),
+        inLanguage: "tr",
+        isPartOf: SITE_ID,
+        author: { "@type": "Person", ...KURUCU_ID, name: KURUCU, url: tamAdres("/hakkimizda/") },
+        publisher: KURUM_ID,
+        articleSection: "İnceleme",
+        wordCount: i.kelime,
+        isAccessibleForFree: true,
+        about: { "@type": "Thing", name: d.ad },
+        mentions: { "@type": "Person", name: d.kisi },
+        citation: i.kaynaklar,
+      },
+      izSemasi([{ ad: "İncelemeler", yol: "/incelemeler/" }, { ad: d.ad, yol: i.yol }]),
+    ],
+  };
+}
+
 const SAYFALAR = {
   "ana-sayfa": {
     yol: "/", ad: SITE, title: `${SITE} | Proje ve girişim röportajları`, tur: "WebPage",
@@ -233,6 +274,10 @@ const SAYFALAR = {
   veriler: {
     yol: "/veriler/", ad: "Veriler", title: `Projelerin verileri yan yana | ${SITE}`, tur: "CollectionPage",
     description: "Projelerin ekibi, çıkış süresi, gideri, geliri, büyüme yöntemi ve araçları tek tabloda. Arayabilir, filtreleyebilir, sıralayabilirsin.",
+  },
+  incelemeler: {
+    yol: "/incelemeler/", ad: "İncelemeler", title: `İncelemeler | ${SITE}`, tur: "CollectionPage",
+    description: "Kurucuların herkese açık yazılarından ve röportajlarından derlenen proje incelemeleri. Her rakamın yanında tarihi ve kaynağı var.",
   },
   "projeni-anlat": {
     yol: "/hikayeni-paylas/", ad: "Projeni anlat", title: `Projeni anlat, hikâyeni paylaş | ${SITE}`, tur: "ContactPage",

@@ -1,0 +1,58 @@
+---
+import Bas from "@/components/inceleme/Bas.astro";
+import Benzer from "@/components/okuma/Benzer.astro";
+import Buyutec from "@/components/okuma/Buyutec.astro";
+import Cubuk from "@/components/okuma/Cubuk.astro";
+import Kenar from "@/components/okuma/Kenar.astro";
+import Metin from "@/components/okuma/Metin.astro";
+import Son from "@/components/okuma/Son.astro";
+import Site from "@/layouts/Site.astro";
+import { incelemeler } from "@/lib/inceleme";
+import { roportajlar } from "@/lib/roportaj";
+import { incelemeSeo } from "@/lib/seo";
+import "@/styles/inceleme.css";
+
+export async function getStaticPaths() {
+  return (await incelemeler()).map((i) => ({ params: { id: i.id }, props: { i } }));
+}
+
+const { i } = Astro.props;
+const { ad, kisi } = i.veri;
+const roportaj = (await roportajlar()).slice(0, 3);
+---
+
+<Site {...incelemeSeo(i)}>
+  <script is:inline>
+    (function (d) {
+      d.classList.add("js");
+      try {
+        var p = JSON.parse(localStorage.getItem("fikrinhayati-okuma")) || {};
+        if (p.boyut === "0" || p.boyut === "2") d.dataset.boyut = p.boyut;
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <article data-okuma={`inceleme-${i.id}`} data-bitti-olay="inceleme-bitti" data-tam={i.dakika} data-kisa={i.dakika} data-ad={ad} data-kisi={kisi}>
+    <Bas i={i} />
+    <Cubuk r={{ proje: { ad, kisi }, dakika: i.dakika }} okuma={i.okuma} uzunluklar={[]} yerAdi="Bölümler" />
+    <div class="kap govde">
+      <Kenar okuma={i.okuma} ad="İncelemenin bölümleri" />
+      <div>
+        <div class="okuma-metin inceleme-metin" data-metin><Metin okuma={i.okuma} gizliBaslik="İnceleme" /></div>
+        <Son adres={new URL(i.yol, Astro.site).href} baslik="İncelemenin sonuna geldin" />
+      </div>
+    </div>
+  </article>
+  <Benzer liste={roportaj} baslik="Son röportajlar" />
+  <Buyutec />
+</Site>
+
+<style>
+  .govde { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px 72px; align-items: start; padding-block: 56px 72px; }
+  @media (max-width: 960px) { .govde { grid-template-columns: minmax(0, 1fr); padding-top: 32px; } }
+  :global(.menu-oynar .site-ust) { position: sticky; top: 0; z-index: 6; background: var(--zemin); box-shadow: 0 0 0 100vmax var(--zemin); clip-path: inset(0 -100vmax); transition: transform 200ms ease-out; }
+  :global(.menu-oynar.menu-gizli .site-ust) { transform: translateY(-100%); }
+</style>
+
+<script>
+  import "@/scripts/okuma";
+</script>

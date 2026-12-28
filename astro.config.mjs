@@ -12,11 +12,11 @@ function indekslenir(adres) {
   return existsSync(dosya) && !/<meta (?:name="robots" content="noindex|http-equiv="refresh")/.test(readFileSync(dosya, "utf8"));
 }
 
-/** Röportajlarda lastmod, dosyadaki yayın tarihidir. Tarihi bilinmeyen sayfaya yazılmaz. */
+/** Röportaj ve incelemelerde lastmod, dosyadaki yayın tarihidir. Tarihi bilinmeyen sayfaya yazılmaz. */
 function tarihEkle(oge) {
-  const id = new URL(oge.url).pathname.match(/^\/blog\/([^/]+)\/$/)?.[1];
+  const [, tur, id] = new URL(oge.url).pathname.match(/^\/(blog|incelemeler)\/([^/]+)\/$/) ?? [];
   if (!id) return oge;
-  const tarih = readFileSync(kok(`./src/content/posts/${id}/index.md`), "utf8").match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  const tarih = readFileSync(kok(`./src/content/${tur === "blog" ? "posts" : tur}/${id}/index.md`), "utf8").match(/^(?:date|tarih):\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
   return tarih ? { ...oge, lastmod: tarih } : oge;
 }
 

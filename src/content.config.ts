@@ -26,4 +26,33 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+/** Kurucunun herkese açık yazılarından derlenen yazılar. Künyedeki her bilginin tarihi ve kaynağı zorunludur. */
+const incelemeler = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "src/content/incelemeler" }),
+  schema: z.object({
+    ad: z.string(),
+    kisi: z.string(),
+    baslik: z.string(),
+    kisaBaslik: z.string(),
+    aciklama: z.string(),
+    tarih: z.date(),
+    kapak: z.string(),
+    kunye: z.array(z.object({ ad: z.string(), deger: z.string(), tarih: z.string(), kaynak: z.string(), adres: z.string().url() })),
+    /** Kenarda ve okuma çubuğunda görünen kısa adlar, başlık sırasıyla. */
+    kisaAdlar: z.array(z.string()),
+    grafikler: z.record(z.object({
+      tur: z.enum(["sutun", "cift"]),
+      baslik: z.string(),
+      alt: z.string(),
+      birim: z.string().default(""),
+      diziler: z.array(z.string()).default([]),
+      goster: z.array(z.string()).default([]),
+      bolen: z.number().default(1),
+      kaynak: z.string(),
+      veri: z.array(z.array(z.union([z.string(), z.number()]))),
+    })).default({}),
+    taslak: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, pages, incelemeler };

@@ -49,6 +49,12 @@ Yeni röportaj ekle;
 
         npm run paylasim -- <adres>
 
+Yeni inceleme ekle;
+
+1. Metni `src/content/incelemeler/<adres>/index.md` dosyasına, kapağı `public/images/posts/` klasörüne koy.
+2. Künyedeki her bilgiye tarih ve kaynak yaz. Grafikler `grafikler` alanında tanımlanır, metinde `[grafik: ad]` satırıyla yerleşir.
+3. Son başlık her zaman "Kaynaklar" olsun.
+
 Ziyaretleri ölçmek istersen `src/config/config.json` içindeki `analytics` alanına Umami'nin betik adresini (`src`) ve site kimliğini (`id`) yaz. Boş kaldıkça hiçbir ölçüm kodu yüklenmez. Paylaşım bağlantılarının UTM adları `src/data/utm.json` dosyasında.
 
 Yayımlamadan önce denetle;
