@@ -4,25 +4,14 @@ import Cubuklar from "@/components/Cubuklar.astro";
 import Kapak from "@/components/Kapak.astro";
 import Kartlar from "@/components/Kartlar.astro";
 import SoruListe from "@/components/SoruListe.astro";
-import { bilgiler, EKIP, kapakAlt, soruSayfalari } from "@/components/ortak";
+import { EKIP, kapakAlt, soruSayfalari } from "@/components/ortak";
 import Site from "@/layouts/Site.astro";
 import { roportajlar } from "@/lib/roportaj";
 
-/** Ana sayfanın başındaki röportaj ve kartında gösterilen bilgiler. */
-const ONE_CIKAN = "kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek";
-const ONE_CIKAN_BILGI = [
-  { ad: "Başlangıç", deger: "2015" },
-  { ad: "Ekip", deger: "2 kişi" },
-  { ad: "Gider", deger: "Yalnızca sunucu" },
-  { ad: "Büyüme", deger: "Öğretmenden öğretmene" },
-  { ad: "Rakiplerin fiyatı", deger: "Yılda 10.000 TL" },
-  { ad: "Araçlar", deger: "Laravel, yeni sürümde Vue 3" },
-];
-
 const hepsi = await roportajlar();
-const one = hepsi.find((r) => r.id === ONE_CIKAN) ?? hepsi[0];
-const oneBilgi = one.id === ONE_CIKAN ? ONE_CIKAN_BILGI : bilgiler(one.proje);
-const kalan = hepsi.filter((r) => r !== one);
+/** Sayfanın başında her zaman en son yayımlanan röportaj durur. */
+const one = hepsi[0];
+const oneBilgi = one.proje.kunye.slice(0, 6).map(([ad, deger]) => ({ ad, deger }));
 const n = hepsi.length;
 
 const say = (liste: typeof hepsi, k: "ekip" | "gelir", v: string) => liste.filter((r) => r.proje.suzgec[k] === v).length;
@@ -59,7 +48,7 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
       </div>
     </div>
     <p class="gizli" role="status" data-durum></p>
-    <Kartlar liste={[one, ...kalan]}>
+    <Kartlar liste={hepsi}>
       <a class="sira" href="/hikayeni-paylas/" data-cagri>
         <b>Sıradaki proje seninki olsun</b>
         <span>Soruları cevapla, rakamlarını ekle, kapağını biz hazırlayalım.</span>
