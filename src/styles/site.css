@@ -1,0 +1,104 @@
+@font-face {
+  font-family: "Ubuntu Sans Variable";
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../yazi-tipi/ubuntu-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Ubuntu Sans Variable";
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../yazi-tipi/ubuntu-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Renkler: bileşenler yalnızca bu adları kullanır. */
+:root {
+  color-scheme: light;
+  --zemin: #ffffff;
+  --yuzey: #fffddb;
+  --yuzey-uzeri: #fffef0;
+  --metin: #17181b;
+  --metin-ikincil: #55564f;
+  --cizgi: #dcdcd8;
+  --cizgi-guclu: #17181b;
+  --alan: #ffffff;
+  --alan-cizgi: #8b8c86;
+  --dugme: #17181b;
+  --dugme-uzeri: #34363b;
+  --dugme-metin: #ffffff;
+  --sari: #ffd600;
+  --sari-metin: #17181b;
+  --dolgu: #17181b;
+  --dolgu-zemin: #e6e6e1;
+  --hata: #9c1f18;
+  --odak: #17181b;
+}
+:root[data-tema="krem"] {
+  --zemin: #fffdea;
+  --yuzey: #fff8bf;
+  --yuzey-uzeri: #fffbd6;
+  --metin: #1c1b14;
+  --metin-ikincil: #5c5a47;
+  --cizgi: #e2ddb8;
+}
+:root[data-tema="koyu"] {
+  color-scheme: dark;
+  --zemin: #17181b;
+  --yuzey: #212226;
+  --yuzey-uzeri: #1d1e21;
+  --metin: #e8e6de;
+  --metin-ikincil: #aeaca3;
+  --cizgi: #3a3b40;
+  --cizgi-guclu: #e8e6de;
+  --alan: #1d1e21;
+  --alan-cizgi: #7d7e84;
+  --dugme: #e8e6de;
+  --dugme-uzeri: #ffffff;
+  --dugme-metin: #17181b;
+  --dolgu: #ffd600;
+  --dolgu-zemin: #3a3b40;
+  --hata: #ff9d94;
+  --odak: #ffd600;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--zemin);
+  color: var(--metin);
+  font-family: "Ubuntu Sans Variable", Ubuntu, "Segoe UI", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote { margin: 0; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(35px, 1.6rem + 2.1vw, 56px); line-height: 1.07; letter-spacing: -0.025em; }
+h2 { font-size: clamp(29px, 1.6rem + 0.7vw, 36px); line-height: 1.15; letter-spacing: -0.015em; }
+:focus-visible { outline: 3px solid var(--odak); outline-offset: 3px; }
+::selection { background: var(--sari); color: var(--sari-metin); }
+
+.kap { width: 100%; max-width: 1328px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ikincil { color: var(--metin-ikincil); }
+.dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border: 0; border-radius: 6px; background: var(--dugme); color: var(--dugme-metin); font-weight: 700; }
+.dugme:hover { background: var(--dugme-uzeri); }
+.dugme-cizgi { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--cizgi-guclu); border-radius: 6px; background: none; font-weight: 700; }
+.metin-dugme { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.cip { min-height: 44px; padding: 0 16px; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-weight: 600; }
+.cip[aria-pressed="true"] { border-color: var(--dugme); background: var(--dugme); color: var(--dugme-metin); }
+.bag:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .site-ust, .site-alt { display: none; }
+}

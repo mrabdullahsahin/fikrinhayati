@@ -1,0 +1,22 @@
+---
+/** Bitişik seçenek düğmeleri. Aynı ayar sayfada iki yerde olabilir, betik ikisini birlikte günceller. */
+interface Props {
+  ayar: "uzunluk" | "boyut" | "tema";
+  ad: string;
+  secenekler: { deger: string; ad: string }[];
+  secili: string;
+}
+const { ayar, ad, secenekler, secili } = Astro.props;
+---
+
+<div class="secim" role="group" aria-label={ad}>
+  {secenekler.map((s) => <button type="button" data-ayar={ayar} data-deger={s.deger} aria-pressed={s.deger === secili ? "true" : "false"}>{s.ad}</button>)}
+</div>
+
+<style>
+  .secim { display: flex; border: 1px solid var(--cizgi-guclu); border-radius: 6px; }
+  button { flex: 1 1 0; min-height: 44px; padding: 0 14px; border: 0; background: none; font-size: 17px; font-weight: 600; white-space: nowrap; }
+  button:first-child { border-radius: 5px 0 0 5px; }
+  button:last-child { border-radius: 0 5px 5px 0; }
+  button[aria-pressed="true"] { background: var(--dugme); color: var(--dugme-metin); }
+</style>

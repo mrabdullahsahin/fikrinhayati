@@ -1,0 +1,50 @@
+[
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Nasıl ortaya çıktı?",
+    "ozet": "Kendi numaramdaki ayakkabıları farklı mağazalarda takip eden bir WhatsApp otomasyonu yaptım.",
+    "not": {
+      "rakam": "48,5",
+      "ne": "kurucunun ayakkabı numarası"
+    }
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Kendi ihtiyacından ürüne",
+    "ozet": "Ayakapp bir ayakkabı mağazası değil. Biz kullanıcının satın alma kararından önceki arama ve karşılaştırma sürecini kolaylaştırıyoruz."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Aynı ürünü tanımak",
+    "ozet": "İki ürünün başlıklarının benzer olması aynı ürün olduklarını garanti etmiyor."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Beden bilgisi",
+    "ozet": "Bir arama motorunun kullanıcıya gerçekten faydalı olabilmesi için fiyat, ürün ve beden bilgilerinin birlikte değerlendirilebilmesi gerekiyor.",
+    "not": {
+      "rakam": "888",
+      "ne": "48,5 numarada listelenen ürün sonucu, 25 Aralık 2026"
+    }
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Fotoğrafla arama",
+    "ozet": "Yapay zekâyı ürüne eklemek başlı başına bir amaç olmamalı. Kullanıcının hangi işlemini kolaylaştırdığını düşünmek gerekiyor."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Web ve mobil",
+    "ozet": "Ayakapp'ın web tarafında Vue ve Nuxt, mobil uygulamalarında ise React Native ve Expo kullanıyorum."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Neler öğrendi?",
+    "ozet": "Bir yazılımı ilk kez çalışır hale getirmek geliştirme sürecinin önemli bir aşaması. Ama kullanıcıya sürekli hizmet veren bir ürün geliştirmek söz konusu olduğunda iş burada bitmiyor."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Ne öneriyor?",
+    "ozet": "Öncelikle etrafınızda tekrar tekrar yaşadığınız problemlere bakın. Büyük bir fikir bulmak için her zaman çok uzaklara gitmek gerekmiyor."
+  }
+]

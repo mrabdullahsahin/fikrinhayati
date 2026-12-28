@@ -1,0 +1,98 @@
+---
+import Logo from "@/components/Logo.astro";
+import type { Roportaj } from "@/lib/roportaj";
+import { katla } from "@/scripts/katla";
+
+const { r, sira, arac } = Astro.props as { r: Roportaj; sira: number; arac: string[] };
+const p = r.proje;
+const araclar = p.araclar.join(", ");
+const ara = katla([p.ad, p.kisi, p.tur, r.ay, p.baslik, p.ekip, p.sure, p.gider, p.gelir, p.buyume, araclar, p.rakam, p.rakamNe, p.ilkMusteri, p.zorluk, p.ders, ...p.kunye.flat(), r.post.data.title, r.post.data.description ?? "", ...r.post.data.tags, ...r.post.data.categories].join(" "));
+const hucreler = [["Ekip", p.ekip, true], ["Çıkış süresi", p.sure, true], ["Gider", p.gider], ["Gelir", p.gelir], ["Büyüme", p.buyume], ["Araçlar", araclar]] as [string, string, boolean?][];
+const sozler = [["İlk müşteri", p.ilkMusteri], ["En büyük zorluk", p.zorluk], ["Çıkardığı ders", p.ders]].filter((s) => s[1]);
+const no = `ayrinti-${sira}`;
+---
+
+<tbody
+  role="rowgroup"
+  data-proje={p.ad}
+  data-sira={sira}
+  data-ekip={p.ekipSayi}
+  data-sure={p.sureGun}
+  data-tur={p.suzgec.tur}
+  data-ekip-turu={p.ekipSayi ? p.suzgec.ekip : ""}
+  data-gelir={p.suzgec.gelir}
+  data-buyume={p.suzgec.buyume.join(" ")}
+  data-arac={arac.join(" ")}
+  data-ara={ara}
+>
+  <tr role="row" class="satir">
+    <th role="rowheader" scope="row">
+      <a class="proje" href={r.yol}>
+        <Logo id={r.id} />
+        <span><b>{p.ad}</b><span class="alt">{p.tur}, {r.ay}</span></span>
+      </a>
+    </th>
+    {hucreler.map(([ad, deger, koyu]) => (
+      <td role="cell" data-ad={ad} class:list={{ koyu, yok: !deger }}>{deger || <><span aria-hidden="true">–</span><span class="gizli">Röportajda geçmiyor</span></>}</td>
+    ))}
+    <td role="cell" class="son">
+      <button type="button" aria-expanded="false" aria-controls={no} aria-label={`Ayrıntıyı aç, ${p.ad}`}>
+        <span class="yazi">Ayrıntıyı aç</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </td>
+  </tr>
+  <tr role="row" class="ayrinti" id={no} hidden>
+    <td role="cell" colspan="8">
+      <div class="ic">
+        <div>
+          {p.rakam && <><p class="rakam">{p.rakam}</p><p class="ne">{p.rakamNe}</p></>}
+          <a class="oku" href={r.yol}>Röportajı oku<span class="gizli">, {p.ad}</span></a>
+        </div>
+        {sozler.map(([ad, soz]) => <div><p class="kim">{ad}</p><p class="soz">“{soz}”</p></div>)}
+      </div>
+    </td>
+  </tr>
+</tbody>
+
+<style>
+  tbody[hidden], .ayrinti[hidden] { display: none; }
+  th, td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; font-size: 16px; line-height: 1.4; font-weight: 450; overflow-wrap: break-word; }
+  .koyu { font-weight: 650; }
+  .satir:hover th, .satir:hover td { background: var(--yuzey-uzeri); }
+  .proje { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .proje:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  b { display: block; font-size: 18px; line-height: 1.25; }
+  .alt { color: var(--metin-ikincil); }
+  .son { padding: 8px 0; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); }
+  button:hover { border-color: var(--cizgi-guclu); }
+  button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .yazi { display: none; }
+  .ayrinti td { padding: 0; background: var(--yuzey); }
+  .ic { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px 36px; padding: 24px; }
+  .rakam { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+  .ne { margin: 6px 0 14px; line-height: 1.4; }
+  .oku { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 6px; background: var(--dugme); color: var(--dugme-metin); font-weight: 700; }
+  .oku:hover { background: var(--dugme-uzeri); }
+  .kim { margin-bottom: 6px; color: var(--metin-ikincil); }
+  .soz { font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+
+  @media (max-width: 1080px) {
+    tbody { display: block; padding: 20px 0 16px; border-top: 1px solid var(--cizgi); }
+    .satir { display: block; }
+    .satir th, .satir td { display: block; padding: 0; border: 0; font-size: 17px; line-height: 1.35; }
+    .satir:hover th, .satir:hover td { background: none; }
+    .proje { align-items: center; }
+    b { font-size: 21px; line-height: 1.2; }
+    .alt { font-size: 16px; }
+    .satir th { margin-bottom: 14px; }
+    .satir td[data-ad] { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; margin-top: 7px; font-weight: 600; }
+    .satir td[data-ad]::before { content: attr(data-ad); color: var(--metin-ikincil); font-weight: 450; }
+    .satir td.yok { display: none; }
+    button { display: flex; align-items: center; gap: 8px; width: auto; height: auto; min-height: 48px; margin: 6px 0 0; border: 0; background: none; font-weight: 700; }
+    .yazi { display: inline; }
+    .ayrinti, .ayrinti td { display: block; border: 0; border-radius: 8px; }
+    .ic { padding: 24px 20px; }
+  }
+</style>

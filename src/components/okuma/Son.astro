@@ -1,0 +1,33 @@
+---
+import { utm } from "@/lib/utm";
+
+interface Props { adres: string; baslik?: string }
+const { adres, baslik = "Röportajın sonuna geldin" } = Astro.props;
+const x = encodeURIComponent(utm(adres, "okur-x"));
+const linkedin = encodeURIComponent(utm(adres, "okur-linkedin"));
+---
+
+<section class="son" aria-labelledby="son-baslik">
+  <h2 id="son-baslik">{baslik}</h2>
+  <p>Bu projeyi merak edecek birini tanıyorsan ona gönder.</p>
+  <div class="dugmeler">
+    <button type="button" data-kopyala={utm(adres, "okur-baglanti")}>Bağlantıyı kopyala</button>
+    <a href={`https://x.com/intent/tweet?url=${x}`} rel="noopener" data-paylas="x">X’te paylaş</a>
+    <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${linkedin}`} rel="noopener" data-paylas="linkedin">LinkedIn’de paylaş</a>
+  </div>
+  <p class="gizli" role="status" data-kopya-durum></p>
+</section>
+
+<style>
+  .son { padding: 32px; background: var(--sari); color: var(--sari-metin); border-radius: 8px; line-height: 1.5; }
+  h2 { font-size: 28px; line-height: 1.2; }
+  h2 + p { margin: 8px 0 20px; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; }
+  button, a { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border: 2px solid var(--sari-metin); border-radius: 6px; font-weight: 700; }
+  button { background: var(--sari-metin); color: var(--sari); }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  button:focus-visible, a:focus-visible { outline-color: var(--sari-metin); }
+  :global(html:not(.js)) button { display: none; }
+  @media print { .son { display: none; } }
+  @media (max-width: 640px) { .son { padding: 24px 20px; } }
+</style>

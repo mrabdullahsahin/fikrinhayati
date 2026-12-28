@@ -1,0 +1,12 @@
+---
+import Yonlendir from "@/components/Yonlendir.astro";
+import { eskiEtiketler } from "@/components/ortak";
+import { roportajlar } from "@/lib/roportaj";
+
+export async function getStaticPaths() {
+  return eskiEtiketler(await roportajlar()).map(({ slug, hedef }) => ({ params: { slug }, props: { hedef } }));
+}
+const { hedef } = Astro.props as { hedef: string };
+---
+
+<Yonlendir yol={hedef} />

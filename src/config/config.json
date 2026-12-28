@@ -2,38 +2,32 @@
   "site": {
     "title": "Fikrin Hayatı",
     "base_url": "https://fikrinhayati.com",
-    "base_path": "/",
-    "trailing_slash": false,
-    "favicon": "/images/favicon.ico",
     "logo": "/images/logo.png",
-    "logo_width": "200",
-    "logo_height": "34",
-    "logo_text": "Fikrin Hayatı Logo"
+    "email": "root@fikrinhayati.com"
   },
-
-  "settings": {
-    "pagination": 99
-  },
-
   "metadata": {
-    "meta_author": "Fikrin Hayatı",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Fikrin Hayatı, hayata geçirilmiş olan fikirlerin, projelerin ve uygulamaların geliştirilme süreçlerini girişimciler ile paylaşan projedir."
+    "meta_description": "Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor. Ekip, süre, gider, gelir ve ilk müşteri kendi cümleleriyle."
   },
-
-  "google_tag_manager": {
-    "enable": false,
-    "gtm_id": "GTM-XXXXXX"
+  "form": {
+    "endpoint": ""
   },
-
-  "params": {
-    "contact_form_action": "#",
-    "copyright": "Copyright © 2025 Fikrin Hayatı"
+  "analytics": {
+    "src": "https://analytics.abdullahsahin.org/script.js",
+    "id": "ffad57ca-4dad-4971-8ff8-4a75d0dc799d"
   },
-
-  "contactinfo": {
-    "address": "355 S Grand Ave <br/> Los Angeles, CA 90071",
-    "email": "info@bookworm.org",
-    "phone": "+800 567 1234"
+  "kurucu": {
+    "ad": "Abdullah Şahin",
+    "site": "https://abdullahsahin.org/",
+    "github": "https://github.com/mrabdullahsahin",
+    "projeler": [
+      { "ad": "ToolsQube", "adres": "https://toolsqube.com/tr", "aciklama": "Metin, görsel, PDF ve kod işleri için ücretsiz çevrim içi araçlar." },
+      { "ad": "listede?", "adres": "https://taklitvetagsis.abdullahsahin.org/", "aciklama": "Tarım ve Orman Bakanlığının taklit ve tağşiş listesindeki gıda ürünlerinde arama yapmanı sağlıyor. Resmî bir site değil." }
+    ]
+  },
+  "social": {
+    "github": "https://github.com/mrabdullahsahin/fikrinhayati",
+    "x": "https://x.com/fikrinhayati",
+    "linkedin": "https://linkedin.com/company/fikrin-hayati"
   }
 }

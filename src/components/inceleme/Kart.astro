@@ -1,0 +1,31 @@
+---
+/** Ana sayfadaki inceleme kartı: röportaj kartıyla aynı düzen, rakamların altında tarihi yazar. */
+import Kapak from "@/components/Kapak.astro";
+import type { Inceleme } from "@/lib/inceleme";
+
+interface Props { i: Inceleme }
+const { i } = Astro.props;
+const rakam = i.veri.kunye.filter((k) => /gelir|gider|fiyat|müşteri|ayı$/i.test(k.ad)).slice(0, 3);
+---
+
+<article>
+  <Kapak kapak={i.veri.kapak} alt={`${i.veri.ad} incelemesinin kapağı`} sizes="(max-width: 760px) 92vw, 602px" />
+  <h3><a href={i.yol}>{i.veri.baslik}</a></h3>
+  <dl>{rakam.map((k) => <div><dt>{k.ad}</dt><dd>{k.deger}<span>{k.tarih}</span></dd></div>)}</dl>
+</article>
+
+<style>
+  /* Yan yana kartlarda başlık ve rakamlar aynı hizada başlar. */
+  article { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 14px; }
+  h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty; }
+  a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+  article:hover a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: 3px solid var(--odak); outline-offset: 3px; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 12px; border-top: 1px solid var(--cizgi); }
+  dt { font-size: 15px; line-height: 1.3; color: var(--metin-ikincil); }
+  dd { margin-top: 2px; font-size: 16px; line-height: 1.3; font-weight: 650; }
+  span { display: block; margin-top: 2px; font-size: 15px; font-weight: 450; color: var(--metin-ikincil); }
+  @media (max-width: 760px) { article + article { margin-top: 40px; } }
+  @media (max-width: 640px) { h3 { font-size: 22px; } }
+</style>

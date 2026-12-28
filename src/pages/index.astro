@@ -1,22 +1,197 @@
 ---
-import Posts from "@/components/Posts.astro";
-import config from "@/config/config.json";
-import Base from "@/layouts/Base.astro";
-import Pagination from "@/layouts/components/Pagination.astro";
-import { getSinglePage } from "@/lib/contentParser.astro";
-import { sortByDate } from "@/lib/utils/sortFunctions";
+import { sayfaSeo } from "@/lib/seo";
+import Cubuklar from "@/components/Cubuklar.astro";
+import Kapak from "@/components/Kapak.astro";
+import Kartlar from "@/components/Kartlar.astro";
+import SoruListe from "@/components/SoruListe.astro";
+import { EKIP, kapakAlt, soruSayfalari } from "@/components/ortak";
+import Destek from "@/components/Destek.astro";
+import Sponsor from "@/components/Sponsor.astro";
+import Site from "@/layouts/Site.astro";
+import InceKart from "@/components/inceleme/Kart.astro";
+import { incelemeler } from "@/lib/inceleme";
+import { roportajlar } from "@/lib/roportaj";
 
-const posts = await getSinglePage("posts");
-const sortedPosts = sortByDate(posts);
-const totalPages = Math.ceil(posts.length / config.settings.pagination);
-const currentPosts = sortedPosts.slice(0, config.settings.pagination);
+const hepsi = await roportajlar();
+const incele = await incelemeler();
+const inceleme = incele.slice(0, 3);
+/** Sayfanın başında her zaman en son yayımlanan röportaj durur. */
+const one = hepsi[0];
+const oneBilgi = one.proje.kunye.slice(0, 6).map(([ad, deger]) => ({ ad, deger }));
+const n = hepsi.length;
+
+const say = (liste: typeof hepsi, k: "ekip" | "gelir", v: string) => liste.filter((r) => r.proje.suzgec[k] === v).length;
+const buyuyen = hepsi.filter((r) => r.proje.suzgec.buyume.length);
+const ekipli = hepsi.filter((r) => r.proje.ekipSayi > 0);
+const buyume = [["tavsiye", "Tavsiye ve referans"], ["reklam", "Reklam"], ["icerik", "İçerik ve SEO"], ["sosyal", "Sosyal medya"], ["etkinlik", "Etkinlik"]]
+  .map(([k, ad]) => ({ ad, sayi: buyuyen.filter((r) => r.proje.suzgec.buyume.includes(k)).length }))
+  .sort((a, b) => b.sayi - a.sayi);
+const ekip = EKIP.map(([k, ad]) => ({ ad, sayi: say(ekipli, "ekip", k) }));
+const gelir = [["var", "Evet"], ["yok", "Hayır"], ["bilinmiyor", "Röportajda geçmiyor"]].map(([k, ad]) => ({ ad, sayi: say(hepsi, "gelir", k) }));
+
+const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil", "mobil"], ["Web", "web"], ["Gelir elde eden", "gelir"]];
 ---
 
-<Base>
-  <section class="section">
-    <div class="container">
-      <Posts posts={currentPosts} className="mb-16" />
-      <Pagination currentPage={1} totalPages={totalPages} />
+<Site {...sayfaSeo("ana-sayfa", hepsi)}>
+  <section class="kap giris">
+    <h1>Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor</h1>
+    <p class="ozet">Kaç kişiydiler, ne kadar sürdü, neye mal oldu, ilk müşteri nereden geldi? {n} röportaj{incele.length > 0 && ` ve ${incele.length} inceleme`}.</p>
+    <article class="one">
+      <Kapak kapak={one.kapak} alt={kapakAlt(one)} sizes="(max-width: 960px) 92vw, 710px" oncelikli />
+      <div class="yan">
+        <h2><a href={one.yol}>{one.proje.baslik}</a></h2>
+        <dl>{oneBilgi.map((b) => <div><dt>{b.ad}</dt><dd>{b.deger}</dd></div>)}</dl>
+        <p class="ikincil">{one.proje.kisi}, {one.dakika} dakikada okunur</p>
+      </div>
+    </article>
+    {inceleme[0] && <p class="yeni"><span>Son inceleme</span> <a href={inceleme[0].yol}>{inceleme[0].veri.ad}: {inceleme[0].veri.kisaBaslik}</a></p>}
+  </section>
+
+  <section id="roportajlar" class="kap liste">
+    <div class="satir">
+      <h2>Röportajlar</h2>
+      <div class="suzgec" role="group" aria-label="Röportajları filtrele">
+        {SUZGEC.map(([ad, k]) => <button type="button" class="cip" data-suz={k} aria-pressed={k ? "false" : "true"}>{ad}</button>)}
+      </div>
+    </div>
+    <p class="gizli" role="status" data-durum></p>
+    <Kartlar liste={hepsi}>
+      <a class="sira" href="/hikayeni-paylas/" data-cagri>
+        <b>Sıradaki proje seninki olsun</b>
+        <span>Soruları cevapla, rakamlarını ekle, kapağını biz hazırlayalım.</span>
+      </a>
+    </Kartlar>
+    <button type="button" class="dugme-cizgi hepsi" data-hepsi>Bütün röportajları göster</button>
+    <div class="sponsorlar"><Sponsor yer="ana-sayfa" /></div>
+  </section>
+
+  {inceleme.length > 0 && (
+    <section class="kap inceleme">
+      <div class="satir alt">
+        <div>
+          <h2>İncelemeler</h2>
+          <p>Bunlar röportaj değil. Kurucuların herkese açık yazılarından, kaynağını göstererek derliyoruz.</p>
+        </div>
+        <a class="dugme-cizgi" href="/incelemeler/">Bütün incelemeler</a>
+      </div>
+      <div class="kartlari" style={`--adet: ${inceleme.length}`}>{inceleme.map((i) => <InceKart i={i} />)}</div>
+    </section>
+  )}
+
+  <section class="rakamlar">
+    <div class="kap">
+      <div class="satir alt">
+        <div>
+          <h2>Röportajlardan çıkan rakamlar</h2>
+          <p>Projelerin röportaj tarihindeki durumu. Kaynak, sahiplerinin kendi anlattıkları.</p>
+        </div>
+        <a class="dugme-cizgi" href="/veriler/">Bütün tabloyu aç</a>
+      </div>
+      <div class="uclu">
+        <Cubuklar baslik="Nasıl büyüdüler?" not={`Yöntemini anlatan ${buyuyen.length} proje`} toplam={buyuyen.length} satirlar={buyume} />
+        <Cubuklar baslik="Kaç kişiydiler?" not={`${ekipli.length} proje`} toplam={ekipli.length} satirlar={ekip} />
+        <Cubuklar baslik="Gelir elde ediyorlar mı?" not={`${n} proje`} toplam={n} satirlar={gelir} />
+      </div>
     </div>
   </section>
-</Base>
+
+  <section class="kap sorular">
+    <h2>Merak ettiğin sorudan başla</h2>
+    <p>Aynı soruya farklı proje sahiplerinin verdiği cevapları tek sayfada oku.</p>
+    <SoruListe liste={soruSayfalari(hepsi)} />
+    <div class="yildiz"><Destek yer="ana-sayfa" /></div>
+  </section>
+  <noscript><style is:inline>.suzgec, .hepsi { display: none !important; } #roportajlar [data-etiket]:nth-child(n + 2) { display: flex !important; }</style></noscript>
+</Site>
+
+<style>
+  .giris { padding-block: 56px 72px; }
+  h1 { max-width: 34ch; }
+  .ozet { margin: 18px 0 40px; max-width: 58ch; font-size: 21px; line-height: 1.45; }
+  .one { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
+  .one :global(.kapak) { height: 100%; border-radius: 0; }
+  .yan { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 32px; }
+  .yan h2 { font-size: clamp(29px, 1.5rem + 0.6vw, 32px); line-height: 1.16; text-wrap: pretty; }
+  .yan h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+  .one:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .yan h2 a:focus-visible { outline: none; }
+  .yan h2 a:focus-visible::after { outline: 3px solid var(--odak); outline-offset: -4px; }
+  .yan dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .yan dt { font-size: 15px; line-height: 1.3; color: var(--metin-ikincil); }
+  .yan dd { margin-top: 2px; font-size: 16px; line-height: 1.3; font-weight: 650; }
+  .yan p { font-size: 16px; }
+
+  .liste { padding-bottom: 88px; }
+  .satir { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; margin-bottom: 32px; }
+  .suzgec { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sira { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 250px; padding: 28px; background: var(--sari); color: var(--sari-metin); border-radius: 8px; }
+  .sira[hidden] { display: none; }
+  .liste:not([data-filtreli]) :global([data-etiket]:first-child) { display: none; }
+  .sira b { font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; }
+  .sira:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+  /* Başta beş kart ve çağrı görünür; telefonda üç. Filtre seçilince ya da düğmeye basılınca hepsi açılır. */
+  .liste:not([data-filtreli], [data-acik]) :global([data-etiket]:nth-child(n + 7)) { display: none; }
+  .liste[data-acik] .sira { grid-column: 1 / -1; min-height: 0; }
+  .hepsi { margin-top: 40px; }
+  .liste:is([data-filtreli], [data-acik]) .hepsi { display: none; }
+
+  .yeni { margin-top: 20px; }
+  .yeni span { margin-right: 6px; color: var(--metin-ikincil); }
+  .yeni a { font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+
+  .inceleme { padding-block: 80px 88px; border-top: 1px solid var(--cizgi); }
+  .kartlari { display: grid; grid-template-columns: repeat(var(--adet), minmax(0, 1fr)); gap: 0 28px; }
+
+  .rakamlar { background: var(--yuzey); }
+  .rakamlar .kap { padding-block: 80px; }
+  .alt { align-items: end; gap: 16px 32px; margin-bottom: 44px; }
+  .alt p { margin-top: 8px; max-width: 60ch; }
+  .uclu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 44px 56px; }
+  .sorular { padding-block: 80px 96px; }
+  .sponsorlar:has(a:not([hidden])) { margin-top: 32px; }
+  .yildiz { margin-top: 64px; }
+  .sorular > p { margin: 8px 0 28px; max-width: 60ch; }
+
+  @media (max-width: 960px) {
+    .one { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .kartlari { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .liste:not([data-filtreli], [data-acik]) :global([data-etiket]:nth-child(n + 5)) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .giris { padding-block: 40px 44px; }
+    .ozet { margin-bottom: 28px; font-size: 19px; }
+    .yan { padding: 22px 20px 24px; }
+    .liste { padding-bottom: 56px; }
+    .inceleme { padding-block: 44px 56px; }
+    .rakamlar .kap { padding-block: 44px; }
+    .sorular { padding-block: 44px 56px; }
+  }
+</style>
+
+<script>
+  const dugmeler = [...document.querySelectorAll<HTMLButtonElement>("[data-suz]")];
+  const kartlar = [...document.querySelectorAll<HTMLElement>("#roportajlar [data-etiket]")];
+  const liste = document.querySelector<HTMLElement>("#roportajlar")!;
+  const cagri = document.querySelector<HTMLElement>("[data-cagri]")!;
+  const hepsi = document.querySelector<HTMLButtonElement>("[data-hepsi]")!;
+  hepsi.addEventListener("click", () => {
+    liste.setAttribute("data-acik", "");
+    // Odak, yeni açılan ilk karta geçer.
+    kartlar[matchMedia("(max-width: 760px)").matches ? 4 : 6]?.querySelector("a")?.focus({ preventScroll: true });
+  });
+  const durum = document.querySelector<HTMLElement>("[data-durum]")!;
+  dugmeler.forEach((d) =>
+    d.addEventListener("click", () => {
+      const k = d.dataset.suz!;
+      dugmeler.forEach((x) => x.setAttribute("aria-pressed", String(x === d)));
+      kartlar.forEach((x) => (x.hidden = !!k && !x.dataset.etiket!.split(" ").includes(k)));
+      cagri.hidden = !!k;
+      // Öne çıkan röportaj yukarıda zaten var; kartı yalnızca filtre seçilince görünür.
+      liste.toggleAttribute("data-filtreli", !!k);
+      durum.textContent = `${kartlar.filter((x) => !x.hidden).length} röportaj gösteriliyor`;
+    }),
+  );
+</script>

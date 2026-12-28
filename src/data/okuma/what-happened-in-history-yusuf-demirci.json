@@ -1,0 +1,12 @@
+[
+  {"bolum":"Tanışma","kisa":"Kimsiniz?","ozet":"Beykent Üniversitesi yazılım mühendisliği 4. sınıf öğrencisiyim."},
+  {"bolum":"Fikir ve ekip","kisa":"What ne yapıyor?","ozet":"Belirli bir günde tarihte olan olayları gösteren bir uygulama."},
+  {"bolum":"Fikir ve ekip","kisa":"Kaç kişisiniz?","ozet":"Fikrimi tek başıma tasarlayıp geliştirdim. Kardeşim içerik girme işini üstlendi."},
+  {"bolum":"Ürün","kisa":"Plan ve tarihler","ozet":"İlk önceliğim uygulamanın çalışabilir en küçük versiyonuyla mağazaya çıkmaktı. Bu yüzden ilk versiyon için olabildiğince sade ve çalışabilir bir ürün düşündüm.","not":{"rakam":"1 Temmuz","ne":"App Store’da yayınlandığı gün, ilk tasarım 30 Mayıs’ta"}},
+  {"bolum":"Ürün","kisa":"Görev takibi","ozet":"Tek kişi çalıştığım için görev takibi kolay oldu. Bunun için not uygulamasını kullandım."},
+  {"bolum":"Ürün","kisa":"Tasarım araçları","ozet":"Tasarım sürecinde Sketch'i kullandım."},
+  {"bolum":"Ürün","kisa":"Geliştirme araçları","ozet":"iOS tarafında geliştirme için Xcode'u kullandım."},
+  {"bolum":"Ürün","kisa":"En büyük zorluk","ozet":"Tasarımının daha güzel gözükebilmesi için baya uğraştım. Sanırım bir tasarımcıya ihtiyacım var :)"},
+  {"bolum":"Dersler","kisa":"Neler öğrendiniz?","ozet":"Bundan sonraki fikirlerimin uygulamaya geçirilebilirliği çok basit olmalı. Yani basit fikirler 1-2 haftalık geliştirme ile mağazaya çıkılabilecek fikirler önceliğim olacak.","not":{"rakam":"1-2 hafta","ne":"sonraki fikirleri için hedeflediği geliştirme süresi"}},
+  {"bolum":"Dersler","kisa":"Yeni başlayanlara tavsiye","ozet":"İnsanlar kendilerini geliştirmek istiyorlarsa yapamam dedikleri işten başlamaları gerekiyor."}
+]

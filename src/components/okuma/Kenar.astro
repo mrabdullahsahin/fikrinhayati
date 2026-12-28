@@ -1,0 +1,35 @@
+---
+import type { Okuma } from "@/lib/okuma";
+interface Props { okuma: Okuma; ad?: string }
+const { okuma, ad = okuma.bolumlu ? "Röportajın bölümleri" : "Röportajın soruları" } = Astro.props;
+---
+
+<nav class:list={["kenar", { duz: !okuma.bolumlu }]} aria-label={ad} data-kenar>
+  {okuma.bolumler.map((b) => (
+    <div class="bolum" data-kenar-bolum={b.id}>
+      <span class="cizgi" aria-hidden="true"><span></span></span>
+      {okuma.bolumlu && <a class="bag" href={`#${b.id}`}>{b.ad}</a>}
+      {(b.sorular.length > 1 || !okuma.bolumlu) && (
+        <div class="sorular">
+          {b.sorular.map((s) => <a class="bag" href={`#${s.id}`} data-kenar-soru={s.id}>{s.kisa}</a>)}
+        </div>
+      )}
+    </div>
+  ))}
+</nav>
+
+<style>
+  .kenar { position: sticky; top: calc(98px + var(--menu, 0px)); max-height: calc(100vh - 122px - var(--menu, 0px)); transition: top 200ms ease-out; overflow-y: auto; scrollbar-width: thin; }
+  .bolum { position: relative; padding-left: 20px; }
+  .cizgi { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--cizgi); }
+  .cizgi span { display: block; height: 100%; background: var(--dolgu); transform: scaleY(0); transform-origin: 50% 0; }
+  .bolum > a { display: block; padding: 9px 0; line-height: 1.3; font-weight: 500; }
+  .bolum > a[aria-current] { font-weight: 750; }
+  .sorular { display: grid; padding-bottom: 10px; }
+  .sorular a { padding: 5px 0; font-size: 16px; line-height: 1.35; color: var(--metin-ikincil); }
+  .sorular a[aria-current] { color: var(--metin); font-weight: 650; }
+  a:focus-visible { outline-offset: -3px; }
+  :global(html.js) .kenar:not(.duz) .bolum:not(.acik) .sorular { display: none; }
+  @media print { .kenar { display: none; } }
+  @media (max-width: 960px) { .kenar { display: none; } }
+</style>

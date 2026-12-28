@@ -1,0 +1,27 @@
+---
+/** Künyedeki tek satırlık alan. */
+interface Props {
+  ad: string;
+  etiket: string;
+  ornek: string;
+  tip?: "text" | "email";
+  ac?: string;
+  mod?: "url" | "email";
+  zorunlu?: boolean;
+}
+const { ad, etiket, ornek, tip = "text", ac = "off", mod, zorunlu } = Astro.props;
+---
+
+<div>
+  <label for={`p-${ad}`}>{etiket}</label>
+  <input id={`p-${ad}`} name={ad} type={tip} inputmode={mod} autocomplete={ac} placeholder={ornek} aria-describedby={`n-${ad}`} aria-required={zorunlu ? "true" : undefined} />
+  <p id={`n-${ad}`} data-not={ad}></p>
+</div>
+
+<style>
+  label { display: block; margin-bottom: 6px; font-weight: 600; }
+  input { display: block; width: 100%; min-height: 54px; padding: 0 14px; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-size: 18px; }
+  input::placeholder { color: var(--metin-ikincil); opacity: 1; }
+  input[aria-invalid="true"] { border: 2px solid var(--hata); }
+  p { margin-top: 4px; min-height: 22px; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--hata); }
+</style>

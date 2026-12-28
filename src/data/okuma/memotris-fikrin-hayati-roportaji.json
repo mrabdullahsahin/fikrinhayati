@@ -1,0 +1,70 @@
+[
+  {
+    "bolum": "Tanışma",
+    "kisa": "Kimsiniz?",
+    "ozet": "Şu anda Göğüs Cerrahisi asistanı olarak görev yapıyorum."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Nasıl ortaya çıktı?",
+    "ozet": "TUS'a hazırlanırken fark ettim ki asıl sorun öğrenmek değil. Asıl sorun, o öğrendiğin devasa bilgi yığınını aylarca hafızanda taze tutabilmek."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Kaç kişisiniz?",
+    "ozet": "Açıkçası Memotris şu an \"tek kişilik bir ordu\" tarafından yürütülüyor."
+  },
+  {
+    "bolum": "İlk müşteri",
+    "kisa": "İlk kullanıcı nasıl geldi?",
+    "ozet": "İlk kullanıcılarım, nöbet aralarında projeyi gösterdiğim yakın doktor arkadaşlarım ve çalışma grubum oldu.",
+    "not": {
+      "rakam": "100'den fazla",
+      "ne": "aktif kullanıcı, reklam harcaması olmadan"
+    }
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Araçlar ve özellikler",
+    "ozet": "Next.js 15 ve React 19 kullanıyorum."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Zorluklar",
+    "ozet": "Projeyi çok küçük parçalara bölüyorum ve her boşlukta sadece tek bir ufak göreve odaklanıyorum.",
+    "not": {
+      "rakam": "15-20 dakika",
+      "ne": "koda dönmek için bulduğu boşluk"
+    }
+  },
+  {
+    "bolum": "Büyüme",
+    "kisa": "Nasıl büyüttünüz?",
+    "ozet": "Bir asistanın diğerine \"Bu uygulama ile çalışmak çok rahat\" demesi, binlerce liralık reklamdan daha değerli."
+  },
+  {
+    "bolum": "Büyüme",
+    "kisa": "Yapay zekânın katkısı",
+    "ozet": "Karmaşık bir algoritma yazarken, bir bug'ı çözerken veya yeni bir özellik eklerken sanki yanımda kıdemli bir yazılımcı oturuyor gibi hissediyorum."
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Gelir kaynakları",
+    "ozet": "Şu an için Memotris'in temel özellikleri tamamen ücretsiz. Odak noktamız para kazanmak değil; ürünün gerçekten işe yaradığını kanıtlamak ve kullanıcı tabanını büyütmek."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Deneyim yeterli miydi?",
+    "ozet": "Kesinlikle hayır."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Öğrenme kaynakları",
+    "ozet": "En küçük çalışan versiyonu (MVP) yapın, kullanıcılara gösterin, geri bildirim alın."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Gelecek hedefleri",
+    "ozet": "Öncelikli hedefimiz, TUS'a hazırlanan hekimler arasında \"Bu olmadan çalışamıyorum\" dedirten bir araç olmak."
+  }
+]

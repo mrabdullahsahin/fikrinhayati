@@ -1,0 +1,75 @@
+---
+import { listeSeo } from "@/lib/seo";
+import Logo from "@/components/Logo.astro";
+import SoruListe from "@/components/SoruListe.astro";
+import { alinti } from "@/components/alinti";
+import { soruSayfalari, type SoruSayfasi } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { duzMetin, roportajlar } from "@/lib/roportaj";
+
+export async function getStaticPaths() {
+  const hepsi = soruSayfalari(await roportajlar());
+  return hepsi.map((s) => ({ params: { slug: s.slug }, props: { s, digerleri: hepsi.filter((x) => x !== s) } }));
+}
+const { s, digerleri } = Astro.props as { s: SoruSayfasi; digerleri: SoruSayfasi[] };
+
+const cevaplar = s.cevaplar.map(({ r, soru }) => {
+  const a = alinti(soru.md);
+  const tam = duzMetin(soru.md);
+  for (const p of a.parcalar) if (!tam.includes(p.metin)) throw new Error(`${r.id}: alıntı röportajla aynı değil: ${p.metin}`);
+  return { r, soru, ...a };
+});
+---
+
+<Site {...listeSeo({ yol: Astro.url.pathname, baslik: s.soru, aciklama: s.aciklama, roportajlar: cevaplar.map((c) => c.r) })}>
+  <section class="kap ust">
+    <h1>{s.soru}</h1>
+    <p>{s.aciklama}</p>
+  </section>
+  <div class="kap">
+    {cevaplar.map(({ r, soru, parcalar, tamami }) => (
+      <article aria-labelledby={`c-${r.id}`}>
+        <div class="kim">
+          <Logo id={r.id} />
+          <div>
+            <h2 id={`c-${r.id}`}>{r.proje.ad}</h2>
+            <p>{r.proje.kisi}</p>
+            <p>{r.ay}</p>
+          </div>
+        </div>
+        <div>
+          <blockquote cite={`${r.yol}#${soru.id}`}>
+            {parcalar.map((p) => (p.tur === "baslik" ? <p class="ara">{p.metin}</p> : <p class:list={{ madde: p.tur === "li" }}>{p.metin}</p>))}
+          </blockquote>
+          <a class="tam" href={`${r.yol}#${soru.id}`}>{tamami ? "Röportajda oku" : "Cevabın tamamını oku"}<span class="gizli">, {r.proje.ad}</span></a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <section class="kap diger">
+    <h2>Diğer sorular</h2>
+    <SoruListe liste={digerleri} />
+  </section>
+</Site>
+
+<style>
+  .ust { padding-block: 56px 40px; }
+  h1 { max-width: 22ch; }
+  .ust p { margin-top: 16px; max-width: 60ch; font-size: 20px; line-height: 1.45; }
+  article { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 68ch); gap: 18px 56px; padding: 36px 0; border-top: 1px solid var(--cizgi); }
+  .kim { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-content: start; }
+  .kim h2 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  .kim p { font-size: 16px; line-height: 1.4; color: var(--metin-ikincil); }
+  blockquote { display: grid; gap: 14px; font-size: 19px; line-height: 1.6; overflow-wrap: break-word; }
+  .ara { font-weight: 700; }
+  .ara + p { margin-top: -10px; }
+  .madde { padding-left: 18px; position: relative; }
+  .madde::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 2px; background: currentColor; }
+  .madde + .madde { margin-top: -6px; }
+  .tam { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .tam:hover { text-decoration-thickness: 2px; }
+  .diger { padding-block: 56px 96px; }
+  .diger h2 { margin-bottom: 24px; }
+  @media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); padding: 28px 0; } }
+  @media (max-width: 640px) { .ust { padding-block: 40px 28px; } .diger { padding-block: 36px 56px; } }
+</style>

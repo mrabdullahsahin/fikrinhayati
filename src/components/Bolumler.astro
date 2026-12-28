@@ -1,0 +1,28 @@
+---
+/** Düz metin sayfaları: her bölümün başlığı solda, metni sağda durur. */
+const { html } = Astro.props as { html: string };
+const parca = html.trim().split(/(?=<h2[\s>])/);
+const giris = parca[0].startsWith("<h2") ? "" : parca.shift()!;
+const bolumler = parca.map((p) => { const i = p.indexOf("</h2>") + 5; return [p.slice(0, i), p.slice(i)]; });
+---
+
+<div class="bolumler">
+  {giris && <div class="giris" set:html={giris} />}
+  {bolumler.map(([baslik, metin]) => <section><Fragment set:html={baslik} /><div set:html={metin} /></section>)}
+  <slot />
+</div>
+
+<style is:global>
+  .bolumler { font-size: 20px; line-height: 1.6; }
+  .bolumler .giris { margin-bottom: 40px; font-size: clamp(20px, 1rem + 0.6vw, 24px); line-height: 1.5; }
+  .bolumler > section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 56px; padding-block: 32px; border-top: 1px solid var(--cizgi); }
+  .bolumler h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.01em; }
+  .bolumler section > div > * + *, .bolumler .giris > * + * { margin-top: 16px; }
+  .bolumler section ul { padding-left: 22px; }
+  .bolumler li + li { margin-top: 6px; }
+  .bolumler a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 860px) {
+    .bolumler { font-size: 19px; }
+    .bolumler > section { grid-template-columns: minmax(0, 1fr); padding-block: 26px; }
+  }
+</style>

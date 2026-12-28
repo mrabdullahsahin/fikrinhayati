@@ -1,0 +1,17 @@
+---
+/** Başlık, kısa açıklama ve altında içerik: kategori, etiket ve soru dizinleri. */
+const { baslik, aciklama } = Astro.props as { baslik: string; aciklama?: string };
+---
+
+<section class="kap">
+  <h1>{baslik}</h1>
+  {aciklama && <p>{aciklama}</p>}
+  <div class="ic"><slot /></div>
+</section>
+
+<style>
+  section { padding-block: 56px 96px; }
+  p { margin-top: 16px; max-width: 60ch; font-size: 20px; line-height: 1.45; }
+  .ic { margin-top: 40px; }
+  @media (max-width: 640px) { section { padding-block: 40px 56px; } .ic { margin-top: 30px; } }
+</style>

@@ -1,0 +1,43 @@
+---
+/** Projeni anlat sayfasındaki bir soru: yazı alanı, kelime sayısı ve örnek cevap. */
+interface Props {
+  id: string;
+  soru: string;
+  ipucu?: string;
+  ornek?: string;
+  kim?: string;
+  tur?: string;
+  kisa: boolean;
+  genis: boolean;
+  zorunlu: boolean;
+}
+const { id, soru, ipucu, ornek, kim, tur, kisa, genis, zorunlu } = Astro.props;
+const aciklama = [ipucu && `i-${id}`, `n-${id}`].filter(Boolean).join(" ");
+---
+
+<div class:list={["soru", { kisa, genis }]} data-soru={id} data-tur={tur} hidden={!!tur}>
+  <label for={`p-${id}`} data-kalip={soru.includes("{X}") ? soru : undefined}>{soru.replace("{X}", "Projen")}</label>
+  {ipucu && <p class="ipucu" id={`i-${id}`}>{ipucu}</p>}
+  <textarea id={`p-${id}`} name={id} class:list={["buyur", { kisa }]} rows={kisa ? 3 : 6} placeholder={kisa ? undefined : "Konuşur gibi yaz, düzeltmesi bizden."} aria-describedby={aciklama} aria-required={zorunlu ? "true" : undefined}></textarea>
+  <div class="alt">
+    {ornek && <button type="button" class="metin-dugme" data-ornek aria-expanded="false" aria-controls={`o-${id}`}>Örnek cevap göster</button>}
+    <p id={`n-${id}`} data-not={id}></p>
+  </div>
+  {ornek && <blockquote id={`o-${id}`} hidden><p>“{ornek}”</p><footer>{kim}</footer></blockquote>}
+</div>
+
+<style>
+  label { display: block; font-size: 21px; line-height: 1.3; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+  .soru.kisa label { font-size: 19px; }
+  .soru[hidden] { display: none; }
+  .genis { grid-column: 1 / -1; }
+  .ipucu { margin-top: 5px; font-size: 17px; line-height: 1.4; color: var(--metin-ikincil); }
+  textarea { margin-top: 12px; }
+  .alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; min-height: 44px; }
+  .alt p { margin-left: auto; font-size: 16px; font-weight: 600; }
+  textarea[aria-invalid="true"] ~ .alt p { color: var(--hata); }
+  blockquote { padding: 16px 18px; background: var(--yuzey); border-radius: 6px; }
+  blockquote[hidden] { display: none; }
+  blockquote p { line-height: 1.45; }
+  footer { margin-top: 6px; font-size: 16px; color: var(--metin-ikincil); }
+</style>

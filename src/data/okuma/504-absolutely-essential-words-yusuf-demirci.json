@@ -1,0 +1,80 @@
+[
+  {
+    "bolum": "Tanışma",
+    "kisa": "Kimsiniz?",
+    "ozet": "Yusuf Demirci, 27 yaşındayım, freelance iOS developer olarak çalışıyorum. Yaklaşık 4.5 senedir iOS geliştirme yapıyorum."
+  },
+  {
+    "bolum": "Tanışma",
+    "kisa": "Yazılıma nasıl başladınız?",
+    "ozet": "Lise sonda ise bir C# kitabindakı kodları çalıştırarak terminalde basit bir hesap makinesi yaptım. İlk yazılımım bu oldu."
+  },
+  {
+    "bolum": "Tanışma",
+    "kisa": "Öğrenmek isteyenlere tavsiye",
+    "ozet": "Bu bir süreç ve sabır işi. Normal hayattaki düşünme tarzımızın dışına çıkıp farklı düşünmek gerekiyor."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Nasıl ortaya çıktı?",
+    "ozet": "O zamanlar proje fikri arıyordum. Bu kitabın bir uygulaması neden olmasın dedim ve işe koyuldum.",
+    "not": {
+      "rakam": "504",
+      "ne": "günlük hayatta en çok kullanılan İngilizce kelime"
+    }
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Kaç kişisiniz?",
+    "ozet": "Tek başıma geliştirdim. Zaten şu anda sadece iOS versiyonu var."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Araçlar ve süreç",
+    "ozet": "Önce ekranlar arası akışı çıkardım. Sonra bunları çok basit bir tasarıma döktüm."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Zorluklar",
+    "ozet": "Günlük olarak bildirim gönderilmesi gerekiyordu. Bunun için bir backend job’u yazmam gerekiyordu ama backend bilgim yoktu."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Neler öğrendiniz?",
+    "ozet": "Basit fikirlerin bile güzel sunumlarla ne kadar çok kişiye ulaşabileceğini gördüm."
+  },
+  {
+    "bolum": "Büyüme",
+    "kisa": "Diğer ülkelerde durum",
+    "ozet": "Evet tüm dünyada yayınlanıyor. Kullanıcılarımın çoğu İran'dan."
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Masraflar",
+    "ozet": "Şu Anda sadece sunucu masrafı var, o da aylık 15 dolar.",
+    "not": {
+      "rakam": "15 dolar",
+      "ne": "aylık sunucu masrafı"
+    }
+  },
+  {
+    "bolum": "Para",
+    "kisa": "Gelir kaynakları",
+    "ozet": "Şu versiyonda bir gelir kaynağı yok. Daha önce bağış alıyordum ve reklamlar gosteriliyordu."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Mobil pazara girecekler",
+    "ozet": "Pazar ise çok büyük, bu yüzden yapacakları basit bir uygulama bile güzel bir sunum ile çok iyi kitlelere erişebilir."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Son tavsiyeler",
+    "ozet": "Emin olduğunu bildikleri şeyden vaz geçmesinler, güzel şeyler zaman alır sabretmesini bilsinler, kalite odaklı olsunlar, çevresindeki kişileri eğitsinler ki çevrelerinin kalitesi artsın, çok çalışsınlar."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Ekran görüntüleri",
+    "ozet": ""
+  }
+]

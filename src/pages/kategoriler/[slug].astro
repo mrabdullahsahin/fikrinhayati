@@ -1,0 +1,18 @@
+---
+import { listeSeo } from "@/lib/seo";
+import Kartlar from "@/components/Kartlar.astro";
+import ListeSayfa from "@/components/ListeSayfa.astro";
+import { grupla, kategoriBilgi, type Grup } from "@/components/ortak";
+import Site from "@/layouts/Site.astro";
+import { roportajlar } from "@/lib/roportaj";
+
+export async function getStaticPaths() {
+  return grupla(await roportajlar(), "categories").map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Grup };
+const { ad, aciklama } = kategoriBilgi(g);
+---
+
+<Site {...listeSeo({ yol: Astro.url.pathname, baslik: ad, aciklama, roportajlar: g.liste })}>
+  <ListeSayfa baslik={ad} aciklama={aciklama}><Kartlar liste={g.liste} baslik="h2" /></ListeSayfa>
+</Site>

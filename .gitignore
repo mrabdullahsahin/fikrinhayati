@@ -21,3 +21,9 @@ yarn.lock
 
 # ignore .astro directory
 .astro
+
+# npm run olcek, npm run og ve npm run paylasim çıktıları
+public/images/olcek/
+public/og/
+src/data/olcekler.json
+paylasim/

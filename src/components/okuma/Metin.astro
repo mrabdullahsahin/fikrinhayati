@@ -1,0 +1,91 @@
+---
+import type { Okuma } from "@/lib/okuma";
+interface Props { okuma: Okuma; gizliBaslik?: string }
+const { okuma, gizliBaslik = "Sorular ve cevaplar" } = Astro.props;
+---
+
+{okuma.giris && <div class="cevap giris" set:html={okuma.giris} />}
+{!okuma.bolumlu && <h2 class="gizli">{gizliBaslik}</h2>}
+{okuma.bolumler.map((b) => (
+  <section class="bolum" id={b.id} data-bolum={b.ad} aria-labelledby={okuma.bolumlu ? `${b.id}-ad` : undefined}>
+    {okuma.bolumlu && (
+      <div class="bolum-bas"><h2 id={`${b.id}-ad`}>{b.ad}</h2><span class="tam">{b.dakika} dk</span></div>
+    )}
+    {b.sorular.map((s) => (
+      <section class="soru" id={s.id} data-soru={s.kisa}>
+        <div>
+          <h3 tabindex="-1">{s.soru}</h3>
+          {okuma.bolumlu && (
+            <div class="ozet">
+              {s.ozet && <p>{s.ozet}</p>}
+              {!s.ozetYeter && <button type="button" class="metin-dugme" data-tamami aria-label={`Cevabın tamamı: ${s.kisa}`}>Cevabın tamamı</button>}
+            </div>
+          )}
+          <div class="tam cevap" set:html={s.govde} />
+          {s.kapanis && <div class="tam kapanis" set:html={s.kapanis} />}
+        </div>
+        {s.not && <div class="not" role="note"><b>{s.not.rakam}</b><span>{s.not.ne}</span></div>}
+      </section>
+    ))}
+  </section>
+))}
+
+<style is:global>
+  /* site.css hareketi azaltırken her öğeye süre verir; yazı boyutu değişince ölçüm gecikmesin. */
+  .okuma-metin, .okuma-metin * { transition-property: none; }
+  .okuma-metin { font-size: 20.5px; line-height: 1.7; overflow-wrap: break-word; }
+  [data-boyut="0"] .okuma-metin { font-size: 18px; }
+  [data-boyut="2"] .okuma-metin { font-size: 24px; }
+  .okuma-metin p, .okuma-metin li { hyphens: auto; hanging-punctuation: first; }
+  .okuma-metin p { margin: 0 0 1.15em; text-wrap: pretty; }
+  .okuma-metin ol, .okuma-metin ul { margin: 0 0 1.15em; padding-left: 1.4em; }
+  .okuma-metin li { margin-bottom: 0.8em; padding-left: 0.3em; }
+  .okuma-metin li > p { margin-bottom: 0.4em; }
+  .okuma-metin .cevap a, .okuma-metin .kapanis a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .okuma-metin .cevap a:hover, .okuma-metin .kapanis a:hover { text-decoration-thickness: 3px; }
+  .okuma-metin code { font-family: inherit; font-size: inherit; }
+
+  .okuma-metin section { scroll-margin-top: 64px; }
+  .okuma-metin .bolum-bas { margin: 0 0 36px; padding-bottom: 10px; border-bottom: 2px solid var(--cizgi-guclu); display: flex; justify-content: space-between; gap: 16px; font-size: 18px; line-height: 1.4; }
+  .okuma-metin .bolum-bas h2 { font-size: inherit; line-height: inherit; letter-spacing: 0; }
+  .okuma-metin .bolum-bas span { color: var(--metin-ikincil); }
+  .okuma-metin .soru { display: grid; grid-template-columns: minmax(0, 34em) 190px; gap: 0 56px; padding-bottom: 44px; }
+  .okuma-metin h3 { margin: 0 0 0.65em; font-size: 1.36em; line-height: 1.24; letter-spacing: -0.012em; }
+  .okuma-metin h3:focus { outline: none; }
+  .okuma-metin h4 { margin: 1.5em 0 0.5em; font-size: 1.08em; line-height: 1.35; font-weight: 700; text-wrap: balance; }
+  .okuma-metin .kapanis { margin-top: 1.6em; padding-top: 1.1em; border-top: 1px solid var(--cizgi); font-size: max(16px, 0.86em); color: var(--metin-ikincil); }
+
+  .okuma-metin .giris { max-width: 34em; margin-bottom: 44px; }
+  .okuma-metin .ipucu { display: block; }
+
+  .okuma-metin figure { margin: 36px 0 40px; }
+  .okuma-metin .buyut { display: block; cursor: zoom-in; }
+  .okuma-metin .buyut img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .okuma-metin figure.dar { max-width: 440px; }
+  .okuma-metin figure.uzun img { aspect-ratio: 16 / 11; object-fit: cover; object-position: top; }
+  .okuma-metin figcaption { margin-top: 10px; font-size: 16px; line-height: 1.4; color: var(--metin-ikincil); }
+  .okuma-metin .ekranlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0 40px; }
+  .okuma-metin .ekranlar figure { margin: 0; }
+  .okuma-metin .ekranlar img { border: 1px solid var(--cizgi); }
+  .okuma-metin figure.telefon:only-child { max-width: 280px; }
+
+  .okuma-metin .not { align-self: start; margin-top: 6px; padding-top: 12px; border-top: 4px solid var(--sari); font-size: 17px; line-height: 1.4; }
+  .okuma-metin .not b { display: block; font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+  .okuma-metin .not span { display: block; margin-top: 4px; color: var(--metin-ikincil); }
+
+  .okuma-metin .ozet { display: none; }
+  .okuma-metin .ozet p { margin-bottom: 0.3em; }
+  .okuma-metin .ozet button { font-size: 18px; font-weight: 700; }
+  [data-uzunluk="kisa"] .okuma-metin.kisali .ozet { display: block; }
+  [data-uzunluk="kisa"] .okuma-metin.kisali .tam { display: none; }
+  [data-uzunluk="kisa"] .okuma-metin.kisali .soru { padding-bottom: 28px; }
+
+  @media (max-width: 1180px) {
+    .okuma-metin .soru { grid-template-columns: minmax(0, 34em); }
+    .okuma-metin .not { grid-row: 1; margin: 0 0 20px; display: flex; align-items: baseline; gap: 12px; }
+    .okuma-metin .not b { font-size: 30px; flex: none; }
+  }
+  @media (max-width: 560px) {
+    .okuma-metin .ekranlar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+</style>

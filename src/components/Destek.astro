@@ -1,0 +1,27 @@
+---
+/** GitHub yıldızı çağrısı. Yazı sonunda sponsor yoksa sponsorluk sayfasına da bağlantı verir. */
+import config from "@/config/config.json";
+interface Props { yer: string; sponsor?: boolean }
+const { yer, sponsor = false } = Astro.props;
+---
+
+<div class="destek">
+  <div>
+    <p>Fikrin Hayatı açık kaynak. İşine yaradıysa GitHub’da yıldız ver, başkaları da bulsun.</p>
+    {sponsor && <p class="ikincil">Markan bu sayfalarda görünsün istersen <a href="/sponsor-ol/" data-olay="sponsor-ol" data-olay-yer={yer}>sponsor ol</a>.</p>}
+  </div>
+  <a class="dugme-cizgi" href={config.social.github} rel="noopener" target="_blank" data-olay="github-yildiz" data-olay-yer={yer}>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+    Yıldız ver<span class="gizli">, GitHub yeni sekmede açılır</span>
+  </a>
+</div>
+
+<style>
+  .destek { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; padding-block: 24px; border-block: 1px solid var(--cizgi); }
+  .destek > div { flex: 1 1 320px; max-width: 60ch; }
+  .ikincil { margin-top: 4px; font-size: 16px; }
+  .ikincil a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .dugme-cizgi { gap: 10px; }
+  .dugme-cizgi:hover { background: var(--yuzey); }
+  @media print { .destek { display: none; } }
+</style>

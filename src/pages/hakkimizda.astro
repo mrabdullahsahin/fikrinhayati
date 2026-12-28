@@ -1,0 +1,69 @@
+---
+import { sayfaSeo } from "@/lib/seo";
+import Bolumler from "@/components/Bolumler.astro";
+import config from "@/config/config.json";
+import Destek from "@/components/Destek.astro";
+import Site from "@/layouts/Site.astro";
+import { html } from "@/lib/roportaj";
+import { disari, kendiSitem } from "@/lib/utm";
+import { getEntry } from "astro:content";
+
+const sayfa = (await getEntry("pages", "hakkimizda"))!;
+// Metindeki başlıklar beşinci düzeyde yazılmış; ekranda h1'den sonra h2 gelir.
+const metin = await html((sayfa.body ?? "").replace(/^#{5}\s+/gm, "## "));
+const { kurucu } = config;
+const eposta = config.site.email;
+---
+
+<Site {...sayfaSeo("hakkimizda")}>
+  <article class="kap sayfa">
+    <h1>{sayfa.data.title}</h1>
+    <Bolumler html={metin}>
+      <section aria-labelledby="projeler-baslik">
+        <h2 id="projeler-baslik">{kurucu.ad}’in diğer projeleri</h2>
+        <div>
+          <dl>
+            {kurucu.projeler.map((p) => <div><dt><a {...kendiSitem(p.adres, p.ad, "hakkimizda")}>{p.ad}</a></dt><dd>{p.aciklama}</dd></div>)}
+          </dl>
+          <p>Bugüne kadar yaptığı bütün projeler <a {...kendiSitem(kurucu.site, kurucu.ad, "hakkimizda")}>kişisel sitesinde</a>.</p>
+        </div>
+      </section>
+      <section aria-labelledby="ulas-baslik">
+        <h2 id="ulas-baslik">Bize ulaş</h2>
+        <ul class="adresler">
+          <li><a href={`mailto:${eposta}`} {...disari("E-posta", "hakkimizda")}>{eposta}</a></li>
+          <li><a href={config.social.github} {...disari("GitHub", "hakkimizda")}>GitHub</a></li>
+          <li><a href={config.social.x} {...disari("X", "hakkimizda")}>X</a></li>
+          <li><a href={config.social.linkedin} {...disari("LinkedIn", "hakkimizda")}>LinkedIn</a></li>
+        </ul>
+      </section>
+    </Bolumler>
+    <Destek yer="hakkimizda" sponsor />
+  </article>
+  <section class="cagri">
+    <div class="kap">
+      <div>
+        <h2>Senin de bir projen mi var?</h2>
+        <p>Üç soruyla başla, kalanını istersen sonra tamamla.</p>
+      </div>
+      <a class="dugme" href="/hikayeni-paylas/" data-olay="projeni-anlat" data-olay-yer="hakkimizda">Projeni anlat</a>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .sayfa { padding-block: 56px 72px; }
+  h1 { margin-bottom: 36px; }
+  dl > div + div { margin-top: 16px; }
+  .adresler { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 0 !important; list-style: none; }
+  .adresler li { margin: 0 !important; }
+  .adresler a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cagri { background: var(--yuzey); }
+  .cagri .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-block: 56px; }
+  .cagri p { margin-top: 8px; }
+  @media (max-width: 640px) {
+    .sayfa { padding-block: 40px 48px; }
+    h1 { margin-bottom: 26px; }
+    .cagri .kap { padding-block: 40px; }
+  }
+</style>

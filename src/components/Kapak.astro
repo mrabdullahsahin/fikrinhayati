@@ -1,0 +1,30 @@
+---
+import { olcekler } from "@/lib/gorsel";
+
+interface Props {
+  kapak: string;
+  alt: string;
+  /** Görselin ekranda kapladığı genişlik; tarayıcı uygun boyu buna göre seçer. */
+  sizes: string;
+  oncelikli?: boolean;
+}
+const { kapak, alt, sizes, oncelikli } = Astro.props;
+const o = await olcekler(kapak);
+---
+
+<img
+  class="kapak"
+  src={o.src}
+  srcset={o.srcset || undefined}
+  sizes={o.srcset ? sizes : undefined}
+  width={o.width}
+  height={o.height}
+  alt={alt}
+  loading={oncelikli ? "eager" : "lazy"}
+  fetchpriority={oncelikli ? "high" : undefined}
+  decoding="async"
+/>
+
+<style>
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--yuzey); }
+</style>

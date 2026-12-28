@@ -1,0 +1,18 @@
+[
+  {"bolum":"Tanışma","kisa":"Kimsiniz?","ozet":"Yedi yıldır eşim İbrahim’le kendi yazılım şirketimizi yönetiyoruz."},
+  {"bolum":"Tanışma","kisa":"Yazılıma nasıl başladınız?","ozet":"Üniversitede yazılım derslerim vardı ama yazılıma asıl tam anlamıyla daldığım yer Ratel’dir. Teoride öğrendiğim yazılımı pratiğe dökmem burada oldu."},
+  {"bolum":"Tanışma","kisa":"Öğrenmek isteyenlere tavsiye","ozet":"İlk önce İngilizce’yi araştırma yapabilecek seviyede öğrenmelerini tavsiye edebilirim. İngilizce, yazılımda kendinizi iyi bir seviyeye getirmeniz için bence olmazsa olmaz."},
+  {"bolum":"Tanışma","kisa":"İlk girişiminiz mi?","ozet":"Fakat yayına çıktıktan yaklaşık 18 ay sonra Facebook’tan uygulamamızı kapatmamız gerektiğine dair mail aldık. Her ne kadar ciddi bir başarıya imza atmış olsak da bu maceramızı sonlandırmak durumunda kaldık.","not":{"rakam":"iki milyon","ne":"yaklaşık kullanıcı sayısı, kapatılan Liker Analyzer"}},
+  {"bolum":"Fikir ve ekip","kisa":"Nasıl ortaya çıktı?","ozet":"Videolara altyazı eklemenin hem duyma engelliler için hem de birçoğumuz gibi videoları sessiz izleyen/izlemek durumunda kalanlar için çok iyi olacağını konuştuk."},
+  {"bolum":"Fikir ve ekip","kisa":"Kaç kişisiniz?","ozet":"Subcap şu anda üç kişi. Ben, ürünün tasarımından, rakip incelemelerinden ve App Store ve Google Play’deki uygulama yönetiminden (ASO) sorumluyum."},
+  {"bolum":"Ürün","kisa":"Araçlar ve süreç","ozet":"Her ne kadar ben Android, İbrahim de Android ve iOS native kodlayabilsek de Flutter bize çok esnek geliyor ve iş gücümüzü düşürüyor."},
+  {"bolum":"Ürün","kisa":"Zorluklar","ozet":"Bu sebeple yapmak istediklerimizi küçük parçalara ayırıp planlama yaptık. Sıraya koyup verimli çalışma modelini benimsedik."},
+  {"bolum":"Büyüme","kisa":"Nasıl büyüttünüz?","ozet":"Şu anda Apple Search Ads reklamı veriyoruz ve reklam verimliliklerini çeşitli araçlarla inceliyoruz. Öz sermaye ile girdiğimiz bu işte, parayı verimli kullanmak bizim için çok kıymetli."},
+  {"bolum":"Para","kisa":"Masraflar","ozet":"Hemen her yazılım şirketinde olduğu gibi en büyük masrafımız insan gücü. Onun dışında ek bir masrafımız yok."},
+  {"bolum":"Para","kisa":"Gelir kaynakları","ozet":"Yani uygulamayı marketten indirmek ücretsiz ama uygulama içindeki bazı fonksiyonları kullanabilmek için aylık, 3 aylık ya da 6 aylık abonelik almak gerekiyor."},
+  {"bolum":"Dersler","kisa":"Baştan başlasanız","ozet":"Şimdiki aklımız olsa çok daha erken piyasaya çıkıp, mükemmeliyetçilik yapmazdık."},
+  {"bolum":"Dersler","kisa":"Deneyim yeterli miydi?","ozet":"O yüzden kendimizi hazır ve motive hissediyorduk. Fakat biraz da yolculuk sırasında öğreniliyor ve gerçekler görülüyor.","not":{"rakam":"yedi yıl","ne":"Subcap’i kurduklarında mobil uygulama pazarında geçirdikleri süre"}},
+  {"bolum":"Dersler","kisa":"Mobil pazara girecekler","ozet":"“Süper bir fikrim var” ile olmuyor iş. Rakip analizi, piyasa analizi şart."},
+  {"bolum":"Dersler","kisa":"Öğrenme kaynakları","ozet":"Bu işin tek anahtarı istek. Üzerine çalışacağınız çok saatleriniz olmalı ve isteyerek yapmalısınız."},
+  {"bolum":"Dersler","kisa":"Son tavsiyeler","ozet":"1- Çalışma şevki 2- Keyif alma 3- Kıyas yapmama 4- Sabır 5- Kabullenme"}
+]

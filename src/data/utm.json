@@ -1,0 +1,10 @@
+{
+  "okur-x": { "source": "x", "medium": "social", "campaign": "okur-paylasimi" },
+  "okur-linkedin": { "source": "linkedin", "medium": "social", "campaign": "okur-paylasimi" },
+  "okur-baglanti": { "source": "baglanti", "medium": "paylasim", "campaign": "okur-paylasimi" },
+  "davet": { "source": "davet", "medium": "mesaj", "campaign": "projeni-anlat" },
+  "hesap-x": { "source": "x", "medium": "social", "campaign": "hesap-paylasimi" },
+  "hesap-linkedin": { "source": "linkedin", "medium": "social", "campaign": "hesap-paylasimi" },
+  "hakkimizda": { "source": "fikrinhayati", "medium": "referral", "campaign": "hakkimizda" },
+  "alt-bolum": { "source": "fikrinhayati", "medium": "referral", "campaign": "alt-bolum" }
+}

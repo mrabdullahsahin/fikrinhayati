@@ -1,0 +1,32 @@
+---
+/** Listedeki bir inceleme: inceleme sayfasının girişiyle aynı düzende, kapak ve künye yan yana. */
+import Kapak from "@/components/Kapak.astro";
+import Kunye from "@/components/inceleme/Kunye.astro";
+import type { Inceleme } from "@/lib/inceleme";
+
+interface Props { i: Inceleme; oncelikli?: boolean; [veri: `data-${string}`]: string | number }
+const { i, oncelikli = false, ...veri } = Astro.props;
+const d = i.veri;
+---
+
+<article {...veri}>
+  <h2><a href={i.yol}>{d.baslik}</a></h2>
+  <p>{d.ad}, <time datetime={d.tarih.toISOString().slice(0, 10)}>{i.tarih}</time>, {i.dakika}&nbsp;dakikada okunur</p>
+  <div class="ust">
+    <Kapak kapak={d.kapak} alt={`${d.ad} incelemesinin kapağı`} sizes="(max-width: 960px) calc(100vw - 40px), 740px" oncelikli={oncelikli} />
+    <Kunye liste={d.kunye.slice(0, 6)} />
+  </div>
+</article>
+
+<style>
+  article { position: relative; padding-block: 44px 56px; border-top: 1px solid var(--cizgi); }
+  h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+  article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  h2 a:focus-visible { outline: none; }
+  h2 a:focus-visible::after { outline: 3px solid var(--odak); outline-offset: 6px; }
+  p { margin: 12px 0 28px; color: var(--metin-ikincil); }
+  .ust { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .ust :global(.kapak) { border: 1px solid var(--cizgi); }
+  @media (max-width: 640px) { article { padding-block: 32px 40px; } }
+  @media (max-width: 960px) { .ust { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+</style>

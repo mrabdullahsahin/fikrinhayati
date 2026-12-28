@@ -1,0 +1,43 @@
+---
+/** Bir yerdeki etkin sponsorlar. Sponsor yoksa hiçbir şey yazmaz. */
+import { sponsorAdresi, sponsorlar, type Sponsor, type Yer } from "@/lib/sponsor";
+
+/** ornek: Sponsor ol sayfasındaki tıklanmayan örnek. */
+interface Props { yer: Yer; ornek?: Pick<Sponsor, "ad" | "metin"> }
+const { yer, ornek } = Astro.props;
+const liste = ornek ? [] : sponsorlar(yer);
+---
+
+{liste.map((s) => (
+  <a class:list={["sponsor", yer]} href={sponsorAdresi(s, yer)} rel="sponsored noopener" target="_blank" data-bitis={s.bitis} data-olay="sponsor-tik" data-olay-sponsor={s.ad} data-olay-yer={yer}>
+    {s.logo && yer !== "alt" && <img src={s.logo} alt="" width="128" height="72" loading="lazy" decoding="async" />}
+    <span class="yazi"><span class="etiket">Sponsor{yer === "alt" && ":"}</span>{" "}<b>{s.ad}</b>{yer !== "alt" && <span class="metin">{s.metin}</span>}</span>
+    <span class="gizli">(yeni sekmede açılır)</span>
+  </a>
+))}
+{ornek && (
+  <div class:list={["sponsor", yer]}>
+    {yer !== "alt" && <span class="logo" aria-hidden="true">Logo</span>}
+    <span class="yazi"><span class="etiket">Sponsor{yer === "alt" && ":"}</span>{" "}<b>{ornek.ad}</b>{yer !== "alt" && <span class="metin">{ornek.metin}</span>}</span>
+  </div>
+)}
+
+<style>
+  .sponsor { display: flex; align-items: center; gap: 24px; padding: 24px; border: 1px solid var(--cizgi); border-radius: 8px; line-height: 1.4; }
+  .sponsor + .sponsor { margin-top: 16px; }
+  /* Koyu temada da görünsün diye logonun zemini hep beyaz. */
+  img, .logo { flex: none; width: 128px; height: 72px; padding: 10px; border-radius: 6px; background: #fff; object-fit: contain; }
+  .logo { display: grid; place-items: center; border: 1px dashed #8b8c86; color: #55564f; font-size: 16px; }
+  .etiket { font-size: 16px; color: var(--metin-ikincil); }
+  .yazi { min-width: 0; }
+  .sponsor:not(.alt) .etiket, .metin { display: block; }
+  b { font-size: 22px; line-height: 1.25; }
+  .metin { margin-top: 4px; }
+  a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .alt { display: inline-flex; padding: 10px 0; border: 0; }
+  .alt + .alt { margin: 0 0 0 24px; }
+  .alt b { font-size: 16px; }
+  .sponsor[hidden] { display: none; }
+  @media (max-width: 520px) { .sponsor:not(.alt) { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; } }
+  @media print { .sponsor { display: none; } }
+</style>

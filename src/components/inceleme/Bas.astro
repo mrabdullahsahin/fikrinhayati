@@ -1,0 +1,36 @@
+---
+import Kapak from "@/components/Kapak.astro";
+import Kunye from "@/components/inceleme/Kunye.astro";
+import type { Inceleme } from "@/lib/inceleme";
+
+interface Props { i: Inceleme }
+const { i } = Astro.props;
+const d = i.veri;
+---
+
+<div class="kap bas">
+  <h1>{d.baslik}</h1>
+  <p class="alt">{d.ad} incelemesi, <time datetime={d.tarih.toISOString().slice(0, 10)}>{i.tarih}</time>, {i.dakika}&nbsp;dakikada okunur</p>
+  <div class="ust">
+    <div>
+      <Kapak kapak={d.kapak} alt={`${d.ad} kapak görseli`} sizes="(max-width: 960px) calc(100vw - 40px), 740px" oncelikli />
+      <p class="uyari">Bu bir röportaj değil. Kurucusunun kendi yazılarından ve başka yayınlara verdiği röportajlardan derledik. Rakamlar kendi beyanı, bağımsız olarak doğrulanmadı.</p>
+    </div>
+    <Kunye liste={d.kunye} baglantili />
+  </div>
+  <button type="button" class="devam" data-devam hidden>Kaldığın yerden devam et: <span data-devam-yer></span></button>
+</div>
+
+<style>
+  .bas { padding-block: 48px 56px; }
+  h1 { font-size: clamp(33px, 1.5rem + 1.8vw, 50px); }
+  .alt { margin: 18px 0 36px; color: var(--metin-ikincil); }
+  .ust { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .ust :global(.kapak) { border: 1px solid var(--cizgi); }
+  .uyari { margin-top: 20px; padding: 16px 20px; background: var(--yuzey); border-radius: 8px; }
+  .devam { min-height: 46px; margin-top: 36px; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--sari); color: var(--sari-metin); font-weight: 700; line-height: 1.3; text-align: left; }
+  .devam[hidden] { display: none; }
+  @media print { .devam { display: none; } }
+  @media (max-width: 960px) { .ust { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .bas { padding-block: 40px 44px; } .alt { margin-bottom: 28px; } }
+</style>

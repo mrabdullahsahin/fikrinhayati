@@ -1,0 +1,31 @@
+---
+interface Props {
+  baslik: string;
+  not: string;
+  toplam: number;
+  satirlar: { ad: string; sayi: number }[];
+}
+const { baslik, not, toplam, satirlar } = Astro.props;
+---
+
+<div>
+  <h3>{baslik}</h3>
+  <p class="ikincil">{not}</p>
+  <ul>
+    {satirlar.map((s) => (
+      <li>
+        <div class="ust"><span>{s.ad}</span><b>{s.sayi}</b></div>
+        <div class="zemin" aria-hidden="true"><div class="dolu" style={`width: ${Math.round((s.sayi / toplam) * 100)}%`} /></div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  h3 { font-size: 22px; line-height: 1.25; }
+  p { margin: 4px 0 20px; font-size: 16px; }
+  ul { display: grid; gap: 14px; padding: 0; list-style: none; }
+  .ust { display: flex; justify-content: space-between; gap: 12px; }
+  .zemin { height: 10px; margin-top: 5px; background: var(--dolgu-zemin); }
+  .dolu { height: 10px; background: var(--dolgu); }
+</style>

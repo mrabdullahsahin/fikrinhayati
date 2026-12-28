@@ -1,0 +1,18 @@
+---
+/** Kalıcı yönlendirme. GitHub Pages 301 veremediği için sayfa anında yenilenir; Google bunu kalıcı taşınma sayar. */
+import { tamAdres } from "@/lib/seo";
+
+interface Props { yol: string }
+const { yol } = Astro.props;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sayfa taşındı</title>
+    <meta http-equiv="refresh" content={`0;url=${yol}`} />
+    <link rel="canonical" href={tamAdres(yol)} />
+  </head>
+  <body><p>Bu sayfa taşındı. <a href={yol}>Yeni adrese git</a></p></body>
+</html>

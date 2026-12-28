@@ -1,0 +1,75 @@
+---
+import Bas from "@/components/okuma/Bas.astro";
+import Benzer from "@/components/okuma/Benzer.astro";
+import Buyutec from "@/components/okuma/Buyutec.astro";
+import Cubuk from "@/components/okuma/Cubuk.astro";
+import Kenar from "@/components/okuma/Kenar.astro";
+import Metin from "@/components/okuma/Metin.astro";
+import Son from "@/components/okuma/Son.astro";
+import Destek from "@/components/Destek.astro";
+import Sponsor from "@/components/Sponsor.astro";
+import { sponsorlar } from "@/lib/sponsor";
+import Site from "@/layouts/Site.astro";
+import { benzerler, okuma as okumaHazirla } from "@/lib/okuma";
+import { roportajlar } from "@/lib/roportaj";
+import { roportajSeo } from "@/lib/seo";
+
+export async function getStaticPaths() {
+  const hepsi = await roportajlar();
+  return hepsi.map((r) => ({ params: { id: r.id }, props: { r, benzer: benzerler(r, hepsi) } }));
+}
+
+const { r, benzer } = Astro.props;
+const okuma = await okumaHazirla(r);
+const { ad, kisi } = r.proje;
+const adres = new URL(r.yol, Astro.site).href;
+// Çok kısa röportajda iki süre aynı dakikaya yuvarlanır; o zaman yalnızca adları görünür.
+const sureli = okuma.kisaDakika < r.dakika;
+const uzunluklar = [
+  { deger: "tam", ad: sureli ? `Tamamı, ${r.dakika} dk` : "Tamamı" },
+  ...(okuma.bolumlu ? [{ deger: "kisa", ad: sureli ? `Kısası, ${okuma.kisaDakika} dk` : "Kısası" }] : []),
+];
+---
+
+<Site {...roportajSeo(r)}>
+  <script is:inline>
+    (function (d) {
+      d.classList.add("js");
+      try {
+        var p = JSON.parse(localStorage.getItem("fikrinhayati-okuma")) || {};
+        if (p.uzunluk === "kisa") d.dataset.uzunluk = "kisa";
+        if (p.boyut === "0" || p.boyut === "2") d.dataset.boyut = p.boyut;
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <article data-okuma={r.id} data-tam={r.dakika} data-kisa={okuma.kisaDakika} data-ad={ad} data-kisi={kisi}>
+    <Bas r={r} uzunluklar={uzunluklar} />
+    <Cubuk r={r} okuma={okuma} uzunluklar={uzunluklar} />
+    <div class="kap govde">
+      <Kenar okuma={okuma} />
+      <div>
+        <div class:list={["okuma-metin", { kisali: okuma.bolumlu }]} data-metin><Metin okuma={okuma} /></div>
+        <Son adres={adres} />
+        <div class="yazi-sonu"><Sponsor yer="yazi" /><Destek yer="yazi-sonu" sponsor={!sponsorlar("yazi").length} /></div>
+      </div>
+    </div>
+  </article>
+  <Benzer liste={benzer} />
+  <Buyutec />
+</Site>
+
+<style>
+  .yazi-sonu { display: grid; gap: 24px; margin-top: 24px; }
+  .govde { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px 72px; align-items: start; padding-block: 56px 72px; }
+  @media (max-width: 960px) {
+    .govde { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
+  }
+
+  /* Ana menü, okuma çubuğunun üstünde açılıp kapanır (src/scripts/menu.ts). */
+  :global(.menu-oynar .site-ust) { position: sticky; top: 0; z-index: 6; background: var(--zemin); box-shadow: 0 0 0 100vmax var(--zemin); clip-path: inset(0 -100vmax); transition: transform 200ms ease-out; }
+  :global(.menu-oynar.menu-gizli .site-ust) { transform: translateY(-100%); }
+</style>
+
+<script>
+  import "@/scripts/okuma";
+</script>

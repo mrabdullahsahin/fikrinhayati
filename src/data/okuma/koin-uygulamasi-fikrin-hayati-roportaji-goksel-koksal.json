@@ -1,0 +1,60 @@
+[
+  {
+    "bolum": "Tanışma",
+    "kisa": "Kimsiniz?",
+    "ozet": "Yazılım geliştiriciyim ve 5 senedir iOS platformunda geliştirme yapıyorum. Çalıştığım şirketi ilk 1 sene ikna etmek zor olsa da çıktığı günden beri Swift yazıyorum."
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Koin ne yapıyor?",
+    "ozet": "Kısaca; Koin ile çok kullandığınız döviz kurları arasında hızlıca çeviri yapabiliyorsunuz. Kur değerleri saatlik olarak güncelleniyor ve cihazınızda saklanıyor.",
+    "not": {
+      "rakam": "6300",
+      "ne": "indirme, aşağı yukarı 2 sene içinde"
+    }
+  },
+  {
+    "bolum": "Fikir ve ekip",
+    "kisa": "Kaç kişisiniz?",
+    "ozet": "Tasarımı Ebru, geliştirmeyi ben yaptım. Ebru benim ilkokul arkadaşım."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Plan ve süre",
+    "ozet": "Hatırladığım kadarıyla 3-4 ay sürede bitirebileceğimizi öngörmüştük ama herhangi bir bitiş tarihi belirlemedik.",
+    "not": {
+      "rakam": "3-4 ay",
+      "ne": "başta öngördükleri süre"
+    }
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Görev takibi",
+    "ozet": "Tüm projeyi Trello, Dropbox ve Telegram üzerinden yürüttük diyebilirim."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "Araçlar ve kütüphaneler",
+    "ozet": "Birşeyi kendim yazmak bana çok zaman kaybettirmeyecekse genellikle kendim yazmayı tercih ediyorum. Her kütüphane kendi kısıtları ile beraber geliyor ve genellikle sadece ufak bir kısmı kullanılıyor."
+  },
+  {
+    "bolum": "Ürün",
+    "kisa": "En büyük zorluk",
+    "ozet": "Tam zamanlı bir işte çalışıyorsanız akşam eve gelip uzanmak, Dota oynamak, film seyretmek çok tatlı geliyor. En çok zorlandığımız nokta bu fiziksel yorgunluğa rağmen motivasyon bulabilmek olmuştur herhalde."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Neler öğrendiniz?",
+    "ozet": "Yeterli populariteniz ve “marketing” ağınız yoksa ağzınızla kuş da tutsanız parayla uygulama satamıyorsunuz."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Yeni başlayanlara tavsiye",
+    "ozet": "Çok ufak da olsa sizi heyecanlandıran bir fikriniz varsa hayata geçirin. En fazla 6 ay sonra markette bir uygulamanız olur ve en azından tecrübe edinmiş olursunuz."
+  },
+  {
+    "bolum": "Dersler",
+    "kisa": "Sürecin adımları",
+    "ozet": "Ürünün kullanılabilirliğini test etmek için sadece bir kağıda ihtiyacınız var. Telefon büyüklüğünde birkaç kağıda aklınızdakini çizin ve test edin."
+  }
+]

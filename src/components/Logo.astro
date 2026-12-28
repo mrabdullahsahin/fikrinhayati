@@ -1,0 +1,12 @@
+---
+import logolar from "@/data/logolar.json";
+
+const yol = (logolar as Record<string, string>)[Astro.props.id];
+---
+
+{yol ? <img src={yol} alt="" width="52" height="40" loading="lazy" decoding="async" /> : <span aria-hidden="true" />}
+
+<style>
+  img, span { display: block; width: 52px; height: 40px; border-radius: 6px; }
+  span { background: var(--dolgu-zemin); }
+</style>

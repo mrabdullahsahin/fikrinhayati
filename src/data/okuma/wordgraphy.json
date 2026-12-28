@@ -1,0 +1,13 @@
+[
+  {"bolum":"Tanışma","kisa":"Kimsiniz?","ozet":"Oyun tasarımcısıyım. Akıllı telefonlar için oyun geliştiriyorum."},
+  {"bolum":"Fikir ve ekip","kisa":"Wordgraphy nasıl bir oyun?","ozet":"Wordgraphy, harf grupları kuralıyla oyuncunun hamle seçeneklerini kısıtlayarak oyuncuyu alternatif kelimeler düşünmeye teşvik eden bir kelime oyunu."},
+  {"bolum":"Fikir ve ekip","kisa":"Kaç kişisiniz?","ozet":"Tek başıma çalıştığımdan, müzikler hariç geri kalanı benim tarafımdan geliştirildi. Oyunun müzikleri de Haim Mazar'ın eseri."},
+  {"bolum":"Ürün","kisa":"Plan ve süre","ozet":"Daha önce yaptığım iki kelime oyunundan sonra uzun süredir aklımda olan bir fikirdi.","not":{"rakam":"3 ay","ne":"oyunun yapım süresi"}},
+  {"bolum":"Ürün","kisa":"Görev takibi","ozet":"Evernote ve 2do elim kolum diyebilirim."},
+  {"bolum":"Ürün","kisa":"Tasarım süreci","ozet":"Test ederken teoride güzel duran fikirlerin, pratikte pek işlevsel olmadıklarını görebiliyorsunuz. Buna göre de tasarımınızı zaman içinde geliştiriyorsunuz/değiştiriyorsunuz."},
+  {"bolum":"Ürün","kisa":"Geliştirme araçları","ozet":"Proje başlangıcında Gamemaker mı kullansam kararsızlığı yaşasam da, aynı kaliteyi ortaya koyarken bana kazandıracağı zaman sebebiyle Gamesalad'ı seçtim bu oyun için."},
+  {"bolum":"Ürün","kisa":"En büyük zorluk","ozet":"225 bölümün zorluk ayarlamaları.","not":{"rakam":"225","ne":"zorluğu ayarlanan bölüm"}},
+  {"bolum":"Dersler","kisa":"Neler öğrendiniz?","ozet":"Kısa bir zaman aralığı içinde tek başına 225 bölümlük bir oyun yapmak pek iyi bir fikir değil gibi."},
+  {"bolum":"Dersler","kisa":"Yeni başlayanlara tavsiye","ozet":"Daima aklınıza gelen fikirleri hayata geçirmeye çalışın. Tecrübe edinin."},
+  {"bolum":"Dersler","kisa":"Sürecin adımları","ozet":"Mayıs 2017- Oyunu hayata geçirmeye karar verip, işe koyulmam. 10 Ağustos 2017 - Wordgraphy Appstore'da yayın hayatına başladı."}
+]
