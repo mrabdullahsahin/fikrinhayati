@@ -1,0 +1,25 @@
+---
+import type { Inceleme } from "@/lib/inceleme";
+
+/** Kaynak bağlantıları yalnızca inceleme sayfasında verilir; listede bütün alan incelemeye götürür. */
+interface Props { liste: Inceleme["veri"]["kunye"]; baglantili?: boolean }
+const { liste, baglantili = false } = Astro.props;
+---
+
+<dl aria-label="Künye">
+  {liste.map((k) => (
+    <div>
+      <dt>{k.ad}</dt>
+      <dd>{k.deger}<span>{k.tarih}, {baglantili ? <a href={k.adres} rel="noopener">{k.kaynak}</a> : k.kaynak}</span></dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl { border-top: 2px solid var(--cizgi-guclu); }
+  div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--cizgi); line-height: 1.35; }
+  dt { color: var(--metin-ikincil); }
+  dd { font-weight: 650; }
+  span { display: block; margin-top: 2px; font-size: 16px; font-weight: 450; color: var(--metin-ikincil); }
+  a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
