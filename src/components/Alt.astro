@@ -1,0 +1,27 @@
+---
+import config from "@/config/config.json";
+---
+
+<footer class="site-alt">
+  <div class="kap">
+    <p>Fikrin Hayatı, 2017’den beri açık kaynak.</p>
+    <nav aria-label="Alt menü">
+      <a class="bag" href="/#roportajlar">Röportajlar</a>
+      <a class="bag" href="/veriler/">Veriler</a>
+      <a class="bag" href="/sorular/">Sorular</a>
+      <a class="bag" href="/categories/">Kategoriler</a>
+      <a class="bag" href="/hakkimizda/">Hakkımızda</a>
+      <a class="bag" href="/gizlilik/">Gizlilik</a>
+      <a class="bag" href={config.social.github}>GitHub</a>
+      <a class="bag" href={config.social.x}>X</a>
+      <a class="bag" href={config.social.linkedin}>LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--cizgi); }
+  .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding-block: 28px 32px; font-size: 16px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 600; }
+  a { min-width: 44px; padding: 10px 0; }
+</style>
