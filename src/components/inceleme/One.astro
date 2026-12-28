@@ -19,8 +19,7 @@ const d = i.veri;
 </article>
 
 <style>
-  article { position: relative; }
-  h2 { max-width: 34ch; }
+  article { position: relative; margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--cizgi); }
   h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
   article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
   h2 a:focus-visible { outline: none; }
@@ -28,5 +27,6 @@ const d = i.veri;
   p { margin: 12px 0 28px; color: var(--metin-ikincil); }
   .ust { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .ust :global(.kapak) { border: 1px solid var(--cizgi); }
+  @media (max-width: 640px) { article { margin-top: 36px; padding-top: 32px; } }
   @media (max-width: 960px) { .ust { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 </style>
