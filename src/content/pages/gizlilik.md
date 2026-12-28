@@ -5,7 +5,7 @@ description: "Tarayıcında ne saklandığı, gönderdiklerinin ne için kullan�
 draft: false
 ---
 
-Bu sitede reklam yok; sayfalara çerez ya da izleyici kod koymuyoruz. Üye olman ya da adını vermen gerekmiyor.
+Bu sitede reklam ağı yok; sayfalara çerez ya da izleyici kod koymuyoruz. Üye olman ya da adını vermen gerekmiyor.
 
 ## Tarayıcında saklananlar
 
@@ -23,6 +23,12 @@ Tarayıcının ayarlarından bu siteye ait verileri temizlediğinde hepsi silini
 Projeni anlat sayfasındaki cevapların, sen gönderene kadar bize ulaşmaz. Formla ya da e-postayla gönderdiğin yazı, bağlantı ve görselleri röportajını hazırlamak ve sana dönmek için kullanırız. Gönderdiğin metnin sonunda, siteye hangi paylaşımdan geldiğin de yazar. E-posta adresin sitede yayımlanmaz.
 
 Yayımlanan röportajlar herkese açıktır. Sitenin kaynağı GitHub’da olduğu için eski sürümler orada da görülebilir.
+
+## Sponsorlar
+
+Bazı sayfalarda sponsor alanı olabilir, hepsinde “Sponsor” yazar. Bu alanlarda sponsorun takip kodu bulunmaz, logolar da bizim sitemizden yüklenir. Bağlantıya tıkladığında açılan adreste ziyaretin Fikrin Hayatı’ndan geldiği yazar. Tıklamaları toplu olarak sayar, sayıyı sponsorla paylaşabiliriz.
+
+Sponsorluk başvurusunda yazdıkların, sen e-postayı gönderene kadar bize ulaşmaz.
 
 ## Barındırma
 

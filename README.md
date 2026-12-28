@@ -20,6 +20,8 @@
 
 <a href="https://fikrinhayati.com/" target="_blank">Fikrin Hayatı</a>, hayata geçirilmiş olan fikirlerin, projelerin ve uygulamaların geliştirilme süreçlerini girişimciler ile paylaşan proje.
 
+İşinize yaradıysa sağ üstteki **Star** düğmesiyle yıldız verebilirsiniz, projeyi başkalarının da bulmasını kolaylaştırır.
+
 <br>
 
 # 👨‍💻 Kullanılan Teknolojiler
@@ -55,6 +57,17 @@ Yeni inceleme ekle;
 2. Künyedeki her bilgiye tarih ve kaynak yaz. Grafikler `grafikler` alanında tanımlanır, metinde `[grafik: ad]` satırıyla yerleşir.
 3. `suzgec` alanına ekip, gelir modeli ve büyüme yolunu yaz; liste sayfasındaki filtreler bunları kullanır.
 4. Son başlık her zaman "Kaynaklar" olsun.
+
+Sponsor ekle;
+
+1. Logoyu `public/images/sponsor/` klasörüne koy.
+2. `src/data/sponsorlar.json` dosyasına ekle. `yerler` alanına `yazi`, `ana-sayfa` ve `alt` adlarından istediklerini yaz. Süresi biten sponsor kendiliğinden kalkar.
+
+        [{
+          "ad": "Marka", "metin": "Ne yaptığını anlatan tek cümle.", "adres": "https://marka.com",
+          "logo": "/images/sponsor/marka.svg", "yerler": ["yazi", "alt"],
+          "baslangic": "2027-01-01", "bitis": "2027-01-31"
+        }]
 
 Ziyaretleri ölçmek istersen `src/config/config.json` içindeki `analytics` alanına Umami'nin betik adresini (`src`) ve site kimliğini (`id`) yaz. Boş kaldıkça hiçbir ölçüm kodu yüklenmez. Paylaşım bağlantılarının UTM adları `src/data/utm.json` dosyasında.
 
