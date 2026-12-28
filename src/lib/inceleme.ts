@@ -83,12 +83,10 @@ async function hazirla(e: CollectionEntry<"incelemeler">): Promise<Inceleme> {
   };
 }
 
-async function topla() {
-  const l = await Promise.all((await getCollection("incelemeler", (e) => !e.data.taslak)).map(hazirla));
-  return l.sort((a, b) => b.veri.tarih.getTime() - a.veri.tarih.getTime());
-}
-
 let onbellek: Promise<Inceleme[]> | undefined;
 
-/** Yayındaki bütün incelemeler, yeniden eskiye. Geliştirirken bellekte tutulmaz, yoksa içerik değişince eskisi kalır. */
-export const incelemeler = () => (import.meta.env.DEV ? topla() : (onbellek ??= topla()));
+/** Yayındaki bütün incelemeler, yeniden eskiye. */
+export const incelemeler = () =>
+  (onbellek ??= getCollection("incelemeler", (e) => !e.data.taslak)
+    .then((l) => Promise.all(l.map(hazirla)))
+    .then((l) => l.sort((a, b) => b.veri.tarih.getTime() - a.veri.tarih.getTime())));
