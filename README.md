@@ -49,6 +49,8 @@ Yeni röportaj ekle;
 
         npm run paylasim -- <adres>
 
+Ziyaretleri ölçmek istersen `src/config/config.json` içindeki `analytics` alanına Umami'nin betik adresini (`src`) ve site kimliğini (`id`) yaz. Boş kaldıkça hiçbir ölçüm kodu yüklenmez. Paylaşım bağlantılarının UTM adları `src/data/utm.json` dosyasında.
+
 Yayımlamadan önce denetle;
 
     npm run build

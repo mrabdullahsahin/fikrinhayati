@@ -1,4 +1,6 @@
 /** Projeni anlat: taslağı saklar, durumu gösterir, cevapları gönderir. */
+import { gelis, olay } from "@/scripts/olay";
+
 type Taslak = { v: Record<string, string | boolean>; open: Record<string, boolean> };
 
 const $ = <T extends HTMLElement>(s: string, k: ParentNode = document) => k.querySelector<T>(s)!;
@@ -175,6 +177,7 @@ function metin() {
   if (onay.checked) s.push("Yayın onayı: Verildi");
   cevaplar().forEach((c) => s.push("", c.soru, c.cevap));
   if (deger("gorsel")) s.push("", "Logo ve fotoğraflar", deger("gorsel"));
+  if (gelis()) s.push("", `Siteye geldiği yer: ${gelis()}`);
   return s.join("\n");
 }
 
@@ -212,6 +215,7 @@ function epostaEkrani() {
   $("[data-sonuc]").textContent = "";
   $<HTMLTextAreaElement>("[data-metin]").value = metin();
   ekran("eposta");
+  olay("form-eposta", { tur: turAdi() || "belirtilmedi" });
 }
 
 async function mektup() {
@@ -286,7 +290,7 @@ async function gonder() {
       signal: kes.signal,
       body: JSON.stringify({
         ad: deger("ad"), eposta: deger("eposta"), proje: deger("proje"), adres: deger("link"), tur: turAdi(),
-        cevaplar: cevaplar(), gorseller: deger("gorsel"), onay: onay.checked, metin: metin(),
+        cevaplar: cevaplar(), gorseller: deger("gorsel"), onay: onay.checked, metin: metin(), gelis: gelis(),
       }),
     });
     if (!y.ok) return gonderilemedi("Sunucu cevaplarını alamadı.");
@@ -298,6 +302,7 @@ async function gonder() {
     $("[data-tesekkur]").textContent = `Teşekkürler ${deger("ad").split(/\s+/)[0]}, cevapların bize ulaştı`;
     $("[data-donus]").textContent = deger("eposta");
     ekran("bitti");
+    olay("form-gonderildi", { tur: turAdi() || "belirtilmedi" });
   } catch {
     gonderilemedi(kes.signal.aborted ? "Yanıt gelmedi, cevapların ulaşmamış olabilir." : "Bağlantı kurulamadı.");
   } finally {
@@ -311,8 +316,10 @@ async function gonder() {
 /* Olaylar */
 const davetBaglantisi = () => ($<HTMLAnchorElement>("[data-wa]").href = `https://wa.me/?text=${encodeURIComponent(davet.value)}`);
 
+let basladi = false;
 alanlar.forEach((a) =>
   a.addEventListener("input", () => {
+    if (!basladi && a !== davet) { basladi = true; olay("form-basladi"); }
     if (a.tagName === "TEXTAREA") buyut(a);
     if (a === davet) davetBaglantisi();
     else {
@@ -351,6 +358,8 @@ $("[data-sonraki]").addEventListener("click", siradaki);
 $("[data-tanidik]").addEventListener("click", () => git($("#tanidik")));
 $("[data-kopyala]").addEventListener("click", (e) => kopyala(e.currentTarget as HTMLElement, metin()));
 $("[data-davet-kopyala]").addEventListener("click", (e) => kopyala(e.currentTarget as HTMLElement, davet.value));
+$("[data-wa]").addEventListener("click", () => olay("davet", { yer: "whatsapp" }));
+$("[data-davet-kopyala]").addEventListener("click", () => olay("davet", { yer: "kopyala" }));
 $("[data-eposta-yolu]").addEventListener("click", epostaEkrani);
 $("[data-mektup]").addEventListener("click", mektup);
 $("[data-indir]").addEventListener("click", indir);

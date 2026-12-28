@@ -1,10 +1,12 @@
 ---
+import config from "@/config/config.json";
 import Alt from "@/components/Alt.astro";
 import Seo, { type Props as SeoProps } from "@/components/Seo.astro";
 import Ust from "@/components/Ust.astro";
 import "@/styles/site.css";
 
 export type Props = SeoProps;
+const { src, id } = config.analytics;
 ---
 
 <!doctype html>
@@ -20,6 +22,17 @@ export type Props = SeoProps;
         document.documentElement.dataset.tema = t;
       })();
     </script>
+    <script is:inline>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search), ad = "fikrinhayati-gelis";
+          if (!p.get("utm_source") || sessionStorage.getItem(ad)) return;
+          var yer = ["utm_source", "utm_medium", "utm_campaign"].map(function (k) { return (p.get(k) || "").replace(/[^\w-]/g, "").slice(0, 40); });
+          sessionStorage.setItem(ad, yer.filter(Boolean).join(" / "));
+        } catch (e) {}
+      })();
+    </script>
+    {src && id && <script is:inline defer src={src} data-website-id={id} data-domains={new URL(config.site.base_url).hostname} />}
     <Seo {...Astro.props} />
   </head>
   <body>

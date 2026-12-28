@@ -12,6 +12,10 @@
   "form": {
     "endpoint": ""
   },
+  "analytics": {
+    "src": "",
+    "id": ""
+  },
   "social": {
     "github": "https://github.com/mrabdullahsahin/fikrinhayati",
     "x": "https://x.com/fikrinhayati",

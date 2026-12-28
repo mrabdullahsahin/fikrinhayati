@@ -2,16 +2,24 @@
 import { sayfaSeo } from "@/lib/seo";
 import Yazi from "@/components/Yazi.astro";
 import Site from "@/layouts/Site.astro";
+import config from "@/config/config.json";
 import { html } from "@/lib/roportaj";
 import { getEntry } from "astro:content";
 
 const sayfa = (await getEntry("pages", "gizlilik"))!;
+// İstatistik aracı bağlandığında sayfa bunu kendiliğinden söyler.
+const OLCUM = "sayfalara çerez ya da izleyici kod koymuyoruz.";
+const metin = sayfa.body ?? "";
+if (!metin.includes(OLCUM)) throw new Error("gizlilik.md: istatistik cümlesi bulunamadı");
+const govde = config.analytics.src && config.analytics.id
+  ? metin.replace(OLCUM, "çerez kullanmıyoruz. Hangi sayfaların okunduğunu, ziyaretlerin nereden geldiğini ve paylaşım ya da form gibi düğmelerin kullanımını Umami ile çerezsiz ve toplu olarak sayıyoruz.")
+  : metin;
 ---
 
 <Site {...sayfaSeo("gizlilik")}>
   <article class="kap sayfa">
     <h1>{sayfa.data.title}</h1>
-    <Yazi><Fragment set:html={await html(sayfa.body ?? "")} /></Yazi>
+    <Yazi><Fragment set:html={await html(govde)} /></Yazi>
   </article>
 </Site>
 

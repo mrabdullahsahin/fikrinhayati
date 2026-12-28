@@ -1,4 +1,5 @@
 /** Okuma sayfası: ilerleme, ayarlar, kaldığın yer, görsel büyütme, bağlantı kopyalama. */
+import { olay } from "@/scripts/olay";
 import { tema, temaAyarla, type Tema } from "@/scripts/tema";
 
 const kok = document.documentElement;
@@ -40,6 +41,7 @@ function kenardaGoster(a: HTMLElement | undefined) {
 /** Çapayla gelinen soru üst çubuğun hemen altına oturur; etkin soru çizgisi onun biraz aşağısındadır. */
 const ESIK = 130;
 
+let bitti = false;
 let sonYuzde = -1, sonKisa = false;
 function olc() {
   const boy = innerHeight, hiza = boy * 0.55;
@@ -60,6 +62,7 @@ function olc() {
     cizgi.setAttribute("aria-valuenow", String(yuzde));
     kalan.textContent = yuzde >= 99 ? "Bitti" : yuzde < 1 ? `${toplam} dk` : `${Math.max(1, Math.ceil(toplam * (1 - oran)))} dk kaldı`;
     if (yuzde > 4) yaz(YER, { soru: sorular[Math.max(i, 0)].id, yuzde } satisfies Yer);
+    if (yuzde >= 99 && !bitti) { bitti = true; olay("roportaj-bitti", { roportaj: sayfa.dataset.okuma!, uzunluk: kisaMi() ? "kisa" : "tam" }); }
     sonYuzde = yuzde;
     sonKisa = kisaMi();
   }
@@ -176,10 +179,12 @@ const kopyala = bul("[data-kopyala]"), durum = bul("[data-kopya-durum]"), ilk = 
 let sure = 0;
 kopyala.addEventListener("click", async () => {
   let sonuc = "Kopyalandı";
-  try { await navigator.clipboard.writeText(kopyala.dataset.kopyala!); } catch { sonuc = "Kopyalanamadı"; }
+  try { await navigator.clipboard.writeText(kopyala.dataset.kopyala!); olay("paylas", { yer: "baglanti", roportaj: sayfa.dataset.okuma! }); } catch { sonuc = "Kopyalanamadı"; }
   kopyala.textContent = durum.textContent = sonuc;
   clearTimeout(sure);
   sure = window.setTimeout(() => { kopyala.textContent = ilk; durum.textContent = ""; }, 3000);
 });
+
+for (const a of hepsi("[data-paylas]")) a.addEventListener("click", () => olay("paylas", { yer: a.dataset.paylas!, roportaj: sayfa.dataset.okuma! }));
 
 olc();
