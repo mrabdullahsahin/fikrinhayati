@@ -13,8 +13,8 @@
     "endpoint": ""
   },
   "analytics": {
-    "src": "",
-    "id": ""
+    "src": "https://analytics.abdullahsahin.org/script.js",
+    "id": "ffad57ca-4dad-4971-8ff8-4a75d0dc799d"
   },
   "social": {
     "github": "https://github.com/mrabdullahsahin/fikrinhayati",
