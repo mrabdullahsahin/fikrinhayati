@@ -1,0 +1,84 @@
+---
+import config from "@/config/config.json";
+import { KURUCU, ogGorseli, semaGrafi, tamAdres } from "@/lib/seo";
+
+export interface Props {
+  title: string;
+  /** Paylaşım kartındaki başlık; arama sonucundaki gibi kısalması gerekmez. */
+  ogTitle?: string;
+  description?: string;
+  /** Verilmezse sayfanın /og/ altındaki görseli kullanılır. */
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  published?: Date;
+  /** Röportajın kategorisi (article:section). */
+  section?: string;
+  noindex?: boolean;
+  jsonLd?: object | object[];
+}
+const {
+  title,
+  ogTitle = title,
+  description = config.metadata.meta_description,
+  image = ogGorseli(Astro.url.pathname),
+  imageAlt = config.site.title,
+  type = "website",
+  published,
+  section,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const adres = tamAdres(Astro.url.pathname);
+const gorsel = tamAdres(image);
+const paylasim = image.startsWith("/og/");
+const sema = JSON.stringify(semaGrafi(adres, title, description, jsonLd)).replace(/</g, "\\u003c");
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={adres} />
+<meta name="robots" content={noindex ? "noindex, follow" : "max-image-preview:large"} />
+
+<meta property="og:site_name" content={config.site.title} />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={adres} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={gorsel} />
+{paylasim && <meta property="og:image:width" content="1200" />}
+{paylasim && <meta property="og:image:height" content="630" />}
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@fikrinhayati" />
+
+{type === "article" && (
+  <Fragment>
+    <meta name="author" content={KURUCU} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta property="article:author" content={tamAdres("/hakkimizda/")} />
+    {section && <meta property="article:section" content={section} />}
+  </Fragment>
+)}
+
+{/* site.css içindeki --zemin değerleri; tema elle değişince aşağıdaki betik günceller. */}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="alternate" type="application/rss+xml" title={config.site.title} href="/rss.xml" />
+
+<script type="application/ld+json" is:inline set:html={sema} />
+
+<script>
+  const boya = () => {
+    const zemin = getComputedStyle(document.documentElement).getPropertyValue("--zemin").trim();
+    if (zemin) document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => (m.content = zemin));
+  };
+  boya();
+  addEventListener("tema", boya);
+</script>
