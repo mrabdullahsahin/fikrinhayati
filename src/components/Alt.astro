@@ -26,6 +26,12 @@ const { ad, site, projeler } = config.kurucu;
       <a class="bag" href={config.social.x} {...disari("X", "alt-bolum")}>X</a>
       <a class="bag" href={config.social.linkedin} {...disari("LinkedIn", "alt-bolum")}>LinkedIn</a>
     </nav>
+    <nav class="dosyalar" aria-label="RSS ve yapay zekâ dosyaları">
+      <a class="bag" href="/rss.xml">RSS</a>
+      <a class="bag" href="/llms.txt">llms.txt</a>
+      <a class="bag" href="/llms-full.txt">llms-full.txt</a>
+      <a class="bag" href="/sitemap-index.xml">Site haritası</a>
+    </nav>
   </div>
 </footer>
 
@@ -62,4 +68,5 @@ const { ad, site, projeler } = config.kurucu;
   .kim p a:hover { text-decoration-thickness: 2px; }
   nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 600; }
   nav a { min-width: 44px; padding: 10px 0; }
+  .dosyalar { flex-basis: 100%; font-weight: 400; color: var(--metin-ikincil); }
 </style>
