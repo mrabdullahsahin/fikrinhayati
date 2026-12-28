@@ -112,8 +112,8 @@ function ayir(govde: string) {
 
 let onbellek: Promise<Roportaj[]> | undefined;
 
-/** Yayındaki bütün röportajlar, yeniden eskiye. */
-export const roportajlar = () => (onbellek ??= topla());
+/** Yayındaki bütün röportajlar, yeniden eskiye. Geliştirirken bellekte tutulmaz, yoksa içerik değişince eskisi kalır. */
+export const roportajlar = () => (import.meta.env.DEV ? topla() : (onbellek ??= topla()));
 
 async function topla() {
   const posts = await getCollection("posts", (p) => p.data.draft !== true);
