@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Fikrin Hayatı</title>
+    <link>https://fikrinhayati.com/</link>
+    <atom:link href="https://fikrinhayati.com/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor. Ekip, süre, gider, gelir ve ilk müşteri kendi cümleleriyle.</description>
+    <language>tr</language>
+    <lastBuildDate>Mon, 28 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>TinyPilot: Evde yaptığı 100 dolarlık cihazı yılda 1 milyon dolar gelire taşıdı, sonra 598.000 dolara sattı</title>
+      <link>https://fikrinhayati.com/incelemeler/tinypilot/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/incelemeler/tinypilot/</guid>
+      <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>İnceleme</category>
+      <description>Michael Lynch’in evde yaptığı cihaz dört yılda 1 milyon dolar yıllık gelire ulaştı. Giderler, kâr, fiyat denemeleri ve satışın dökümü kaynaklarıyla.</description>
+    </item>
+    <item>
+      <title>SaaS Pegasus: Hazır kod satarak geçiniyordu, yapay zekâ yaygınlaşınca geliri iki yılda yüzde 80 düştü</title>
+      <link>https://fikrinhayati.com/incelemeler/saas-pegasus/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/incelemeler/saas-pegasus/</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>İnceleme</category>
+      <description>Cory Zue hazır kod satarak ayda 31.000 doları gördü, sonra gelir yüzde 80 düştü. İlk satış, fiyatlar ve düşüşün nedeni kaynaklarıyla.</description>
+    </item>
+    <item>
+      <title>Ayakapp: 48,5 numara ayakkabı ararken kendi arama motorunu yazdı</title>
+      <link>https://fikrinhayati.com/blog/ayakapp-fikrin-hayati-roportaji-burak-sozmen/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/ayakapp-fikrin-hayati-roportaji-burak-sozmen/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>SaaS</category>
+      <description>Burak Sözmen, Ayakapp projesinin nasıl yapıldığını 8 başlıkta anlatıyor. Araçları Vue, Nuxt, React Native ve Expo.</description>
+    </item>
+    <item>
+      <title>Bank Statement Converter: Banka dökümünü Excel’e çeviren site ayda 40.000 dolara ulaştı, şimdi yeni abone bulmakta zorlanıyor</title>
+      <link>https://fikrinhayati.com/incelemeler/bank-statement-converter/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/incelemeler/bank-statement-converter/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>İnceleme</category>
+      <description>Tek kişinin yürüttüğü site ayda 40.000 dolara ulaştı, sonra yeni aboneler azaldı. Reklam gideri, fiyatlar ve iptal nedenleri kaynaklarıyla.</description>
+    </item>
+    <item>
+      <title>İmza.com: Bir müşterinin organik trafiğini 6 ayda yaklaşık 5 katına çıkardılar</title>
+      <link>https://fikrinhayati.com/blog/imza-seo-ajansi-fikrin-hayati-roportaji-hasan-yasar/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/imza-seo-ajansi-fikrin-hayati-roportaji-hasan-yasar/</guid>
+      <pubDate>Thu, 22 Jan 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>Ajans</category>
+      <description>Hasan Yaşar, İmza.com projesinin nasıl yapıldığını 18 soruda anlatıyor. Ekipte 8 kişi var, gelir kaynağı SEO hizmeti ve yayınlar.</description>
+    </item>
+    <item>
+      <title>KiDoSe: İlk satışını büyük bir reklam olmadan, bir atölye çalışmasında yaptı</title>
+      <link>https://fikrinhayati.com/blog/kidose-fikrin-hayati-roportaji/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/kidose-fikrin-hayati-roportaji/</guid>
+      <pubDate>Mon, 12 Jan 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>SaaS</category>
+      <description>Celalettin Özer, KiDoSe projesinin nasıl yapıldığını 15 soruda anlatıyor. Ekipte yaklaşık 5 kişi var; gelir kaynağı kit satışı, kurumsal iş ve atölye.</description>
+    </item>
+    <item>
+      <title>Memotris: Hastanedeki boş vakitlerinde yazdığı uygulama reklamsız 100 kullanıcıyı geçti</title>
+      <link>https://fikrinhayati.com/blog/memotris-fikrin-hayati-roportaji/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/memotris-fikrin-hayati-roportaji/</guid>
+      <pubDate>Fri, 19 Dec 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>SaaS</category>
+      <description>Burak Can, Memotris projesinin nasıl yapıldığını 12 soruda anlatıyor. Projeyi tek kişi yaptı, geliri şimdilik yok, büyüme yolu tavsiye ve SEO.</description>
+    </item>
+    <item>
+      <title>Producter: 4-5 aracın yerine geçecek ürünü 12 kişiyle geliştiriyorlar</title>
+      <link>https://fikrinhayati.com/blog/producter-fikrin-hayati-roportaji/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/producter-fikrin-hayati-roportaji/</guid>
+      <pubDate>Tue, 22 Mar 2022 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>SaaS</category>
+      <description>Samet Özkale ve Merve Cankız Çoruh, Producter projesinin nasıl yapıldığını 11 soruda anlatıyor. Ekipte 12 kişi var, büyüme yolu içerik ve topluluklar.</description>
+    </item>
+    <item>
+      <title>Subcap: Yaklaşık 2 milyon kullanıcılı uygulamaları kapandı, yeniden başladılar</title>
+      <link>https://fikrinhayati.com/blog/subcap-fikrin-hayati-roportaji-zeynep-elif-ozdemir/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/subcap-fikrin-hayati-roportaji-zeynep-elif-ozdemir/</guid>
+      <pubDate>Fri, 11 Feb 2022 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>iOS</category>
+      <description>Zeynep Elif Özdemir, Subcap projesinin nasıl yapıldığını 16 soruda anlatıyor. Ekipte 3 kişi var, gelir kaynağı uygulama içi abonelik.</description>
+    </item>
+    <item>
+      <title>JusTerm: Hukuk öğrencisiyken yaklaşık bir ayda hukuk sözlüğü çıkardı</title>
+      <link>https://fikrinhayati.com/blog/justerm-fikrin-hayati-mert-toptas/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/justerm-fikrin-hayati-mert-toptas/</guid>
+      <pubDate>Fri, 05 Nov 2021 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>iOS</category>
+      <description>Mert Toptaş, JusTerm projesinin nasıl yapıldığını 16 soruda anlatıyor. Projeyi tek kişi yaptı; çıkış süresi yaklaşık 1 ay; geliri yok, açık kaynak.</description>
+    </item>
+    <item>
+      <title>504 Words: Bütün dünyaya açık uygulamanın tek gideri ayda 15 dolar</title>
+      <link>https://fikrinhayati.com/blog/504-absolutely-essential-words-yusuf-demirci/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/504-absolutely-essential-words-yusuf-demirci/</guid>
+      <pubDate>Mon, 18 Oct 2021 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>iOS</category>
+      <description>Yusuf Demirci, 504 Words projesinin nasıl yapıldığını 14 soruda anlatıyor. Projeyi tek kişi yaptı, gideri ayda 15 dolar, geliri şimdilik yok.</description>
+    </item>
+    <item>
+      <title>Kitapi: Yıllarca ücretsiz verdiler, ilk satışları 9 liralık bir çıkartma oldu</title>
+      <link>https://fikrinhayati.com/blog/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/</guid>
+      <pubDate>Sat, 09 Oct 2021 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>SaaS</category>
+      <description>Hasan Civelek, Kitapi projesinin nasıl yapıldığını 18 soruda anlatıyor. Ekipte 2 kişi var; gideri yalnızca sunucu; büyüme yolu tavsiye, etkinlik ve reklam.</description>
+    </item>
+    <item>
+      <title>Koin: Yalnızca kendi sosyal medya hesaplarında paylaşıp 2 yılda 6.300 indirme aldılar</title>
+      <link>https://fikrinhayati.com/blog/koin-uygulamasi-fikrin-hayati-roportaji-goksel-koksal/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/koin-uygulamasi-fikrin-hayati-roportaji-goksel-koksal/</guid>
+      <pubDate>Sat, 02 Sep 2017 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>iOS</category>
+      <description>Göksel Köksal, Koin projesinin nasıl yapıldığını 10 soruda anlatıyor. Ekipte 2 kişi var; büyüme yolu sosyal medya; araçları Swift, Xcode, Realm ve Sketch.</description>
+    </item>
+    <item>
+      <title>Wordgraphy: 225 bölümlük oyunu tek başına 3 ayda yaptı</title>
+      <link>https://fikrinhayati.com/blog/wordgraphy/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/wordgraphy/</guid>
+      <pubDate>Thu, 31 Aug 2017 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>iOS</category>
+      <description>Alper İskender, Wordgraphy projesinin nasıl yapıldığını 11 soruda anlatıyor. Projeyi tek kişi yaptı, çıkış süresi 3 ay, araçları GameSalad ve Sketch.</description>
+    </item>
+    <item>
+      <title>What Happened Today in History: İlk çizimden App Store’a 32 günde ulaştı</title>
+      <link>https://fikrinhayati.com/blog/what-happened-in-history-yusuf-demirci/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/what-happened-in-history-yusuf-demirci/</guid>
+      <pubDate>Sat, 05 Aug 2017 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>iOS</category>
+      <description>Yusuf Demirci, What Happened Today in History projesinin nasıl yapıldığını 10 soruda anlatıyor. Ekipte 2 kişi var, çıkış süresi 32 gün.</description>
+    </item>
+    <item>
+      <title>Fikrin Hayatı: Tek gideri 90 liralık alan adı olan röportaj sitesi</title>
+      <link>https://fikrinhayati.com/blog/fikrin-hayati-roportaji-abdullah-sahin/</link>
+      <guid isPermaLink="true">https://fikrinhayati.com/blog/fikrin-hayati-roportaji-abdullah-sahin/</guid>
+      <pubDate>Thu, 03 Aug 2017 00:00:00 GMT</pubDate>
+      <dc:creator>Abdullah Şahin</dc:creator>
+      <category>Web</category>
+      <description>Abdullah Şahin, Fikrin Hayatı projesinin nasıl yapıldığını 9 soruda anlatıyor. Projeyi tek kişi yaptı, gideri 90 TL alan adı, geliri yok.</description>
+    </item>
+  </channel>
+</rss>

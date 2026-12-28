@@ -1,0 +1,1 @@
+var e={ı:`i`,ş:`s`,ğ:`g`,ü:`u`,ö:`o`,ç:`c`,â:`a`,î:`i`,û:`u`,"’":`'`},t=t=>t.toLocaleLowerCase(`tr-TR`).replace(/[ışğüöçâîû’]/g,t=>e[t]);export{t};

@@ -1,0 +1,1 @@
+function e(e,t){try{window.umami?.track(e,t)}catch{}}function t(){try{return sessionStorage.getItem(`fikrinhayati-gelis`)??``}catch{return``}}export{e as n,t};

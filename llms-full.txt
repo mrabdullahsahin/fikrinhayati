@@ -1,0 +1,1337 @@
+# Fikrin Hayatı: bütün röportajlar
+
+> Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor. Ekip, süre, gider, gelir ve ilk müşteri kendi cümleleriyle.
+
+Bu dosyada 13 röportajın tam metni var. Metinler yayımlandığı gibidir. Rakamlar röportajın tarihine aittir.
+
+---
+
+# Ayakapp: 48,5 numara ayakkabı ararken kendi arama motorunu yazdı
+
+- Proje: Ayakapp
+- Konuşan: Burak Sözmen
+- Tarih: 28 Aralık 2026
+- Adres: https://fikrinhayati.com/blog/ayakapp-fikrin-hayati-roportaji-burak-sozmen/
+- Ne yapıyor: Ayakkabı arama ve fiyat karşılaştırma
+- Başlangıç: Kendisi için yaptığı WhatsApp otomasyonu
+- Yatırım: Almadılar
+- Araçlar: Vue, Nuxt, React Native, Expo
+
+##### Ayakapp nasıl ortaya çıktı?
+
+Ben Burak Sözmen, yazılım geliştiricisiyim. Ayakapp fikrinin çıkış noktası aslında günlük hayatta sürekli yaşadığım bir problem: 48,5 numara ayakkabı giyiyorum.
+
+Ayakkabı almak istediğimde mağazaların internet sitelerini açıp bir model beğeniyor, sonra beden seçeneklerine bakıyordum. Kendi numaramı göremezsem başka bir siteye geçip aynı işlemi baştan yapıyordum. Bir ürünün satışta olması, benim onu kendi numaramda satın alabileceğim anlamına gelmiyordu. Fiyatı uygun olan bir ayakkabıyı bulsam bile numaram yoksa bütün araştırmanın benim için anlamı kalmıyordu.
+
+Bir yazılımcı olarak önce kendim için basit bir çözüm geliştirdim. Kendi numaramdaki ayakkabıları farklı mağazalarda takip eden bir WhatsApp otomasyonu yaptım. Amacım her gün aynı aramaları tekrar tekrar gerçekleştirmek zorunda kalmamaktı. Sistemin aramayı benim yerime yapmasını istiyordum.
+
+Bu ihtiyacı kendi başıma yaşamadığımı fark ettim. Büyük ve küçük numaralarda ayakkabı giyen insanlar da benzer sorunlarla karşılaşabiliyor. Üstelik yaygın numaraları kullanan kişiler için bile farklı mağazalardaki fiyatları ve stokları karşılaştırmak zaman alabiliyor. Böylece kişisel bir otomasyon, daha kapsamlı bir ürünün başlangıcı oldu.
+
+##### Kendi ihtiyacımı çözmekten bir ürün geliştirmeye
+
+Kendiniz için bir yazılım geliştirmekle başkalarının kullanabileceği bir ürün geliştirmek arasında önemli bir fark var. Kişisel bir araçta neyi aradığınızı, hangi mağazaları takip etmek istediğinizi ve sonuçların nasıl görünmesi gerektiğini biliyorsunuz. Her şeyi kendi ihtiyaçlarınıza göre şekillendirebiliyorsunuz.
+
+Herkese açık bir hizmet geliştirdiğinizde ise bu varsayımların çoğu değişiyor. Kullanıcının ayakkabı numarası, bütçesi, tercih ettiği markalar ve kategoriler farklı olabiliyor. Kimi kullanıcı model adıyla ararken kimi kullanıcı yalnızca bir fotoğrafa sahip olabiliyor.
+
+Ayakapp'ı geliştirirken temel amacı belirgin tutmaya çalıştım: Kullanıcının aradığı ayakkabıyı daha kolay bulmasını sağlamak.
+
+Bugün, Aralık 2026 itibarıyla Ayakapp 126 mağazanın ürünlerini bir araya getiriyor. Kullanıcılar ayakkabıları numara, marka, kategori ve fiyat gibi ölçütlerle filtreleyebiliyor; farklı mağazalardaki seçenekleri karşılaştırabiliyor.
+
+Ayakapp bir ayakkabı mağazası değil. Biz kullanıcının satın alma kararından önceki arama ve karşılaştırma sürecini kolaylaştırıyoruz. Satın alma işlemi kullanıcının tercih ettiği mağazanın kendi internet sitesinde gerçekleşiyor.
+
+Bu ayrım, ürünün teknik tasarımından kullanıcı deneyimine kadar birçok kararı etkiliyor. Bizim işimiz mağazanın yerine satış yapmak değil; farklı yerlerdeki bilgileri kullanıcının anlayabileceği, işe yarar bir biçimde karşısına çıkarmak.
+
+##### En önemli teknik zorluk: Aynı ürünü tanımak
+
+E-ticaret sitelerinde aynı ürün her zaman aynı isimle yayınlanmıyor. Bir mağaza marka ve model adını kullanırken başka bir mağaza ürün kodunu, renk bilgisini veya hedeflediği kullanıcı grubunu başlığa ekleyebiliyor.
+
+Örneğin bir ayakkabı bir yerde yalnızca model adıyla, başka bir yerde marka, model, renk ve ürün kodu birlikte kullanılarak listelenebilir. İki ürünün başlıklarının benzer olması aynı ürün olduklarını garanti etmiyor. Tam tersine, isimleri farklı görünen iki ürün aslında aynı modelin aynı renk seçeneği olabiliyor.
+
+Bu durum fiyat karşılaştırma platformu geliştirirken önemli bir problem oluşturuyor. Eğer iki farklı ürünü yanlışlıkla aynı ürün olarak değerlendirirseniz kullanıcı yanıltıcı bir fiyat karşılaştırmasıyla karşılaşabilir. Aynı ürünü ayrı ürünler olarak değerlendirirseniz bu sefer kullanıcının bütün mağaza seçeneklerini birlikte görmesini engellemiş olursunuz.
+
+Bu nedenle ürün isimlerinin yanında model kodlarını, marka bilgilerini ve ürünün ayırt edici özelliklerini birlikte değerlendirmek gerekiyor.
+
+Benzerlik ile eşitlik arasındaki fark özellikle önemli. Görünüşü birbirine benzeyen iki ayakkabı aynı ürün olmak zorunda değil. Üreticinin aynı model serisinde farklı özelliklere sahip ürünleri bulunabiliyor. Ürünleri otomatik gruplandırırken yalnızca ortak kelimelere bakmak yeterli olmuyor.
+
+Yazılımın yaptığı işlemin çok sayıda üründe otomatik olarak çalışabilmesi, doğruluk konusundaki sorumluluğu ortadan kaldırmıyor. Aksine, küçük bir veri hatası birçok sonuca yansıyabildiği için kontrol etmek daha önemli hale geliyor. Ürün gruplandırma konusu üzerinde çalışmaya devam ediyorum.
+
+##### Fiyat kadar önemli olan bilgi: Beden
+
+Başlangıçta yaşadığım problem nedeniyle Ayakapp'ta beden bilgisinin ayrı bir önemi var.
+
+Bir ayakkabının fiyatının uygun olduğunu görmek tek başına satın alma kararınız için yeterli olmayabilir. Önce ayakkabının sizin numaranızda bulunup bulunmadığını anlamanız gerekir. Özellikle aynı modelin farklı mağazalarda farklı numaraları mevcut olduğunda bu bilgi önem kazanıyor.
+
+Bunu somutlaştırmak için 25 Aralık 2026 sabahı Ayakapp'ın herkese açık numara sayfalarında yaptığımız bir gözlemden örnek verebilirim. 40 numarada 155.248, 46 numarada 19.144, 48,5 numarada 888 ve 50 numarada 101 ürün sonucu listeleniyordu. Burada özellikle bir ayrım yapmak gerekiyor: Bunlar Ayakapp üzerinde o anda görüntülenen ürün sonuçlarıdır. Türkiye genelindeki stok adetleri, benzersiz modeller veya tüketici talebi değildir. Bir ürün birden fazla numarada listelenebilir. Dolayısıyla bu sayıları toplamak da doğru olmaz. Sayaçlar güncellenebilir; mağazadaki gerçek stok ve fiyat satın alma öncesinde kontrol edilmelidir.
+
+Kendi numaramda arama yaparken neden farklı mağazaları tek tek gezmek zorunda kaldığımı bu örnek iyi anlatıyor. Bir arama motorunun kullanıcıya gerçekten faydalı olabilmesi için fiyat, ürün ve beden bilgilerinin birlikte değerlendirilebilmesi gerekiyor. Bu yüzden beden filtresi yalnızca arayüze eklenen bir seçenek değil; verinin hazırlanmasından sonuçların gösterilmesine kadar bütün sistemin bir parçası.
+
+Kaynak olarak 40 numara (https://ayakapp.com/ayakkabi-numarasi/40), 46 numara (https://ayakapp.com/ayakkabi-numarasi/46), 48,5 numara (https://ayakapp.com/ayakkabi-numarasi/48.5) ve 50 numara (https://ayakapp.com/ayakkabi-numarasi/50) sayfalarına bakılabilir; canlı sayaçlar daha sonraki tarihlerde değişebilir.
+
+##### Model adını bilmeyen kullanıcılar için fotoğrafla arama
+
+Ayakkabı aramanın başka bir zorluğu da gördüğünüz modelin adını bilmemeniz. Bir ayakkabıyı sokakta, sosyal medyada veya bir mağazada görebilirsiniz. Rengini ve genel şeklini hatırlıyor olsanız bile doğru kelimelerle arama yapmak kolay olmayabiliyor.
+
+Ayakapp'a bu nedenle fotoğrafla ayakkabı arama özelliği ekledim. Kullanıcı bir ayakkabının görselini yükleyerek katalogdaki görsel olarak benzer modelleri keşfedebiliyor. Sonrasında mağaza fiyatlarını ve beden bilgilerini de inceleyebiliyor.
+
+Fotoğrafla aramanın teknik açıdan önemli tarafı, sistemin bir ayakkabının görsel özelliklerini arka plandaki diğer unsurlardan ayırt edebilmesi. Çekim açısı, ışık, gölge, arka plan veya görseldeki başka nesneler sonuçları etkileyebiliyor. Kullanıcının yüklediği fotoğraf ile mağazanın profesyonel ürün fotoğrafı arasındaki farklılıklar da dikkate alınmalı.
+
+Görsel benzerlik her zaman kesin eşleşme anlamına gelmiyor. Sistem birebir aynı ürünü bulamıyorsa kullanıcıya benzer seçenekler gösterebiliyor. Fotoğraftan ayakkabının numarasını tahmin etmek yerine, eşleşen ürünlerin katalogda bulunan beden seçeneklerini gösteriyoruz.
+
+Bu özellik fotoğrafla ayakkabı arama sayfasında (https://ayakapp.com/fotografla-ayakkabi-arama) incelenebilir.
+
+Burada yazılım geliştirenler açısından önemli bulduğum nokta şu: Yapay zekâyı ürüne eklemek başlı başına bir amaç olmamalı. Kullanıcının hangi işlemini kolaylaştırdığını düşünmek gerekiyor. Bizim örneğimizde yapay zekâ, ürün adını bilmeyen kişinin de arama yapabilmesini sağlıyor.
+
+##### Web deneyiminden mobil uygulamaya
+
+Ayakapp'ın web tarafında Vue ve Nuxt, mobil uygulamalarında ise React Native ve Expo kullanıyorum.
+
+Web sitesi ve mobil uygulama aynı probleme çözüm sunuyor fakat kullanıcıların iki ortamda ihtiyaçları ve kullanım şekilleri farklı olabiliyor. Mobilde kendi numaranıza göre daha hızlı ürün keşfetmek, kameradan fotoğrafla arama yapmak ve kaydettiğiniz favorileri takip edebilmek önem kazanıyor.
+
+Ayakapp'ta ürünleri favorilere eklemek, belirli bir ayakkabının fiyatındaki değişiklikleri ve beden stoklarını takip etmek de mümkün. Bazen kullanıcı satın almaya hemen hazır olmuyor. Ya istediği ürün henüz bütçesine uygun değil ya da kendi numarası o anda mevcut değil. Bildirim seçenekleriyle kişinin aynı ürünü sürekli manuel olarak kontrol etme ihtiyacını azaltmayı hedefliyoruz.
+
+Kişiselleştirme açısından da önemli bir fark var. Ayakkabı alışverişinde kullanıcının numarasını bilmek yalnızca bir tercih kaydetmek demek değil. Arama deneyiminde hangi ürünlerin gerçekten ilgili olduğunu belirlemeye yardımcı olabilecek temel bir bilgi.
+
+##### Bir ürünü geliştirirken öğrendiklerim
+
+Bir yazılımı ilk kez çalışır hale getirmek geliştirme sürecinin önemli bir aşaması. Ama kullanıcıya sürekli hizmet veren bir ürün geliştirmek söz konusu olduğunda iş burada bitmiyor.
+
+Veri toplamak, düzenlemek, ürünleri eşleştirmek, arama sayfalarının hızlı çalışmasını sağlamak ve yeni özellikler geliştirmek birbirinden farklı alanlarda dikkat gerektiriyor. Bunların hepsi kullanıcı açısından tek bir deneyime dönüşüyor.
+
+Kullanıcı bir ayakkabı aradığında arka planda kaç işlem gerçekleştiğini bilmek istemiyor. Aradığı ürünü görmek ve doğru bilgiye ulaşmak istiyor. Dolayısıyla geliştirici olarak teknik açıdan ilginç bir problemi çözmek ile kullanıcıya gerçekten değer sağlayan bir problemi çözmek arasındaki farkı düşünmek gerekiyor.
+
+Ayakapp'ın her zaman daha iyi hale gelmesi için ürün geliştirmeye, kullanıcı deneyimini iyileştirmeye ve mağaza kapsamını genişletmeye devam ediyoruz. Henüz erken aşamadayız ve yatırım almadık. Başlangıçtaki kişisel ihtiyacın daha kapsamlı bir yazılım ürününe dönüşmüş hali bu. Fakat ürünün gelişiminin tamamlandığını düşünmüyorum. Gerçek kullanımdaki ihtiyaçlar ve birlikte çalışması gereken veri kaynakları yeni problemler ortaya çıkarmaya devam ediyor.
+
+##### Yazılım ürünü geliştirmek isteyenlere önerilerim
+
+Öncelikle etrafınızda tekrar tekrar yaşadığınız problemlere bakın. Büyük bir fikir bulmak için her zaman çok uzaklara gitmek gerekmiyor. Kendinizin çözmek istediği somut bir sorun, üzerinde çalışabileceğiniz iyi bir başlangıç olabilir.
+
+İkinci olarak, fikrin ilk versiyonunu mümkün olduğunca sade tutun. İlk aşamada bütün kullanım senaryolarını çözmeye çalışmak yerine, temel işlevin gerçekten işe yarayıp yaramadığını anlamaya çalışın.
+
+Üçüncü olarak, ürününüz veriye dayanıyorsa verinin doğruluğunu tasarımın bir parçası haline getirin. İyi tasarlanmış bir arayüz yanlış bilgileri doğru hale getirmiyor. Özellikle karşılaştırma araçlarında verilerin nereden geldiği ve nasıl güncellendiği büyük önem taşıyor.
+
+Dördüncü olarak, geliştirdiğiniz her yeni özellik için kullanıcının hangi problemini çözdüğünüzü kendinize sorun. Bazen daha az seçenek sunan bir ekran, daha çok özellik içeren karmaşık bir ekrandan daha kullanışlı olabilir. Veri kalitesi, kullanım kolaylığı ve bir özelliğin gerçekten işe yaraması, o özelliği geliştirmek için harcadığınız emekten daha önemlidir.
+
+Son olarak, ilk yaptığınız ürünün son ürününüz olmayacağını kabul edin. Kendi ihtiyacımı çözmek için geliştirdiğim bir otomasyon ile bugün ayakapp.com (https://ayakapp.com/) üzerinde geliştirmeye devam ettiğimiz ürün arasında ciddi bir fark var.
+
+Bir fikri hayata geçirmek için o fikrin bütün geleceğini başlangıçta bilmeniz gerekmiyor. Çözdüğünüz problemi anlamak, ilk çalışan çözümü oluşturmak ve karşılaştığınız yeni problemlerden öğrenerek geliştirmeye devam etmek gerekiyor.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# İmza.com: Bir müşterinin organik trafiğini 6 ayda yaklaşık 5 katına çıkardılar
+
+- Proje: İmza.com
+- Konuşan: Hasan Yaşar
+- Tarih: 22 Ocak 2026
+- Adres: https://fikrinhayati.com/blog/imza-seo-ajansi-fikrin-hayati-roportaji-hasan-yasar/
+- Ekip: 8 kişi
+- Gelir: SEO hizmeti, yayınlar
+- Kuruluş bütçesi: Yatırım aldı
+- Büyüme: Referans, içerik
+- Araçlar: Semrush, Screaming Frog, Search Console
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz ve neler yapıyorsunuz?
+
+imza.com SEO Ajansı’nın kurucusu ve yöneticisiyim. Dijital dünyayla ilişkim oldukça erken başladı; 1999 yılında internet siteleri yapmaya başlayarak internetin ve dijital yayıncılığın Türkiye’deki gelişimini birebir deneyimledim. Bu süreçte hem teknolojinin hem de kullanıcı alışkanlıklarının nasıl değiştiğini yakından gözlemleme fırsatım oldu.
+Zamanla arama motorlarının dijital dünyadaki merkezi rolünün artmasıyla birlikte SEO alanına odaklandım. Bugün imza.com SEO Ajansı çatısı altında, SEO’yu yalnızca teknik bir süreç olarak değil, doğrudan iş büyümesine katkı sağlayan stratejik bir alan olarak ele alan projeler yürütüyorum.
+
+##### imza.com SEO Ajansı nasıl ortaya çıktı? Bu fikri hayata geçirme süreciniz nasıldı?
+
+imza.com SEO Ajansı, kendi projelerimde edindiğim deneyimi başkalarına aktarma isteğinden doğdu. Uzun yıllar boyunca farklı sektörlerde yürüttüğüm projelerde, SEO’nun çoğu zaman yanlış stratejilerle veya parçalı şekilde ele alındığını gördüm. Oysa gerçek sonuç; SEO, içerik ve teknik altyapının bir bütün olarak ele alınmasıyla ortaya çıkıyordu.
+2011 yılında bu yaklaşımı merkezine alan bir yapı kurarak imza.com SEO Ajansı’nı hayata geçirdim. Ayrıca bu alana gerçekten odaklanan, yalnızca SEO uzmanlığıyla ilerleyen ajans sayısının oldukça sınırlı olması da bu kararı almamda etkili oldu.
+
+##### imza.com SEO Ajansı bugün kaç kişilik bir ekipten oluşuyor ve ekip içi görev dağılımı nasıl?
+
+imza.com SEO Ajansı bugün 8 kişilik dahili bir ekiple çalışıyor. Bunun yanı sıra, proje bazlı olarak onlarca freelance uzmanla da iş birliği yapıyoruz. Bu yapı, hem esnek hareket etmemizi hem de farklı uzmanlık alanlarında derinleşmemizi sağlıyor.
+Ekip içi görev dağılımı net bir şekilde tanımlı. SEO stratejisi, içerik planlaması ve teknik uygulamalar ayrı ayrı ele alınsa da tüm süreçler birbiriyle entegre şekilde ilerliyor. Bu bütüncül yaklaşım, projelerde hem hız hem de kaliteyi aynı anda korumamıza olanak tanıyor.
+
+##### imza.com SEO Ajansı ilk müşterisini nasıl elde etti?
+
+İlk müşterimizi tamamen yaptığımız işler ve elde ettiğimiz sonuçlar sayesinde kazandık. Kendi projelerimizde elde ettiğimiz başarılar, zamanla çevremizdeki işletmelerin dikkatini çekti. Herhangi bir satış odaklı pazarlama sürecinden ziyade, güven ve referans temelli bir başlangıç yaptık.
+
+##### Bugüne kadar yaşadığınız en ilham verici başarı hikâyesini paylaşabilir misiniz?
+
+Bir müşterimiz daha önce, sosyal medya, reklam ve SEO süreçlerini birlikte yürüten başka bir ajansla çalışıyordu. Bize geldiklerinde detaylı bir analiz yaptık ve birçok şeyin yapılmış olmasına rağmen, temel SEO stratejisinin hatalı kurgulandığını gördük.
+Mevcut çalışmaları doğru bir stratejiyle yeniden ele aldık ve iyileştirmeler yaptık. İlk ay sonunda organik trafiği iki katına çıkardık. Bu artış kalıcı oldu ve 6 ayın sonunda toplamda yaklaşık 5 katlık bir organik trafik artışına ulaşıldı. Bu proje, doğru stratejinin SEO’daki en kritik unsur olduğunu net şekilde gösteren örneklerden biri oldu.
+
+##### imza.com SEO Ajansı’nı diğer SEO ajanslarından ayıran en önemli farklar neler?
+
+imza.com SEO Ajansı’nın en temel farkı, yalnızca SEO alanına odaklanması. Sosyal medya, reklam veya farklı dijital hizmetleri bilinçli olarak kapsamımıza almıyoruz. Tüm enerjimizi ve uzmanlığımızı SEO üzerine yoğunlaştırıyoruz.
+Bu sayede hem teknik derinliği olan hem de uzun vadeli sonuçlar üreten stratejiler geliştirebiliyoruz. SEO’yu içerik ve teknik altyapıyla birlikte, bir bütün olarak ele alıyoruz.
+
+##### SEO süreçlerinde hangi araçları ve yöntemleri kullanıyorsunuz?
+
+SEO süreçlerinde ağırlıklı olarak Semrush kullanıyoruz. Türkiye’deki sınırlı sayıdaki Semrush partnerlerinden biriyiz. Bunun yanı sıra Google Analytics, Google Search Console gibi Google’ın sunduğu araçlardan aktif şekilde faydalanıyoruz.
+Teknik analiz tarafında ise Screaming Frog bizim için önemli araçlardan biri. Ancak kullandığımız araçlardan daha önemli olan, bu araçlardan elde edilen verileri doğru şekilde yorumlayabilmek ve stratejiye dönüştürmek.
+
+##### imza.com SEO Ajansı’nı kurarken bütçeniz nasıldı ve bu bütçeyi nasıl değerlendirdiniz?
+
+Şirketi kurarken yatırım alarak yola çıktık, dolayısıyla belirli bir başlangıç bütçemiz vardı. Bu bütçeyi ağırlıklı olarak insan kaynağına, bilgi birikimine ve altyapıya ayırdık. Kısa vadeli harcamalardan ziyade, uzun vadeli değer üretecek alanlara yatırım yapmayı tercih ettik.
+
+##### imza.com SEO Ajansı’nı kurarken sahip olduğunuz deneyimin yeterli olduğunu düşünüyor muydunuz?
+
+Kuruluş döneminde sektördeki en tecrübeli kişilerden biri olduğumu söyleyebilirim. Ancak o döneme kadar bu deneyimi daha çok kendi projelerimizde kullanıyorduk, danışmanlık veya ajans modeliyle dışarıya aktarmıyorduk. imza.com SEO Ajansı ile birlikte bu bilgi birikimini başkalarıyla paylaşmaya başladık.
+
+##### Kurarken ve büyütürken karşılaştığınız en büyük zorluklar nelerdi?
+
+SEO’nun doğru anlatılması ve beklenti yönetimi en büyük zorluklardan biriydi. SEO’nun kısa vadeli değil, uzun vadeli bir yatırım olduğunu anlatmak zaman aldı. Şeffaf iletişim ve doğru hedef belirleme bu süreci aşmamızı sağladı.
+
+##### imza.com SEO Ajansı’nı büyütmek için hangi pazarlama stratejilerini kullandınız?
+
+En etkili pazarlama stratejimiz, yapılan işlerin konuşması oldu. Referanslar, ürettiğimiz içerikler ve uzun vadeli müşteri ilişkileri sayesinde doğal bir büyüme yakaladık. Bugün hâlâ en güçlü pazarlama kanalımız, memnun müşterilerimiz.
+
+##### imza.com SEO Ajansı’nın gelir modeli ve başlıca gelir kaynakları nelerdir?
+
+İki temel gelir modelimiz var. Birincisi, imza.com SEO Ajansı üzerinden sunduğumuz SEO hizmetleri. İkincisi ise kendi yayın ağlarımızdan elde ettiğimiz gelirler. filmler.com, indir.com, magazinhaberleri.com ve aramamotoru.com gibi projelerimiz bu yapının önemli bir parçasını oluşturuyor.
+
+##### Bir SEO projesinin başarılı olduğunu hangi metriklerle ölçümlüyorsunuz?
+
+Her projenin başarı kriteri farklıdır. Ancak nihai olarak, SEO’nun müşteriye gerçek bir katkı sağlaması en önemli ölçüttür. Organik trafiğin artması, dönüşümlerin yükselmesi ve en nihayetinde müşterinin işine doğrudan katkı sağlaması bizim için temel kriterlerdir.
+
+##### Bir SEO stratejisi beklenen sonucu vermediğinde ilk baktığınız noktalar neler oluyor?
+
+Öncelikle stratejiyi, kullanıcı niyetini ve teknik altyapıyı yeniden değerlendiriyoruz. Ardından içerik kalitesi ve rekabet yapısı üzerinde duruyoruz. Veriye dayalı geri bildirimlerle stratejiyi güncelliyoruz.
+
+##### SEO’daki sürekli değişim iş modelinizi nasıl etkiliyor?
+
+Her yıl SEO’nun gereksiz olduğu yönünde söylemler ortaya çıkıyor. Ancak insanlar internetten bir şeye ulaşmak istedikleri sürece, orada mutlaka bir optimizasyon ihtiyacı olacaktır. Bugün yapay zekâ konuşuluyor, daha önce sesli arama veya lokasyon bazlı aramalar gündemdeydi.
+Biz tüm bu gelişmelere ayak uydurarak kendimizi sürekli güncelliyoruz. SEO’nun değişen doğasına adapte olmak, iş modelimizin temel parçalarından biri.
+
+##### Google güncellemeleri ve sektörel gelişmeleri nasıl takip ediyorsunuz?
+
+Google’daki gelişmeleri hızlı anlamlandırmak ciddi bir avantaj sağlıyor. Bu nedenle gündemi sürekli takip ediyoruz. Öğrendiklerimizi ve analizlerimizi aramamotoru.com üzerinden paylaşıyor, hem kendimizi hem de sektörü besleyen bir yapı oluşturmaya çalışıyoruz.
+
+##### SEO ve girişimcilik alanında kariyer yapmak isteyen gençlere ne tavsiye edersiniz?
+
+Bol bol kitap okumalarını, film izlemelerini ve farklı alanlardan beslenmelerini öneririm. Gündemi ve teknolojiyi takip etmek kadar, öğrendiklerini uygulamaya geçirmek de çok önemli. Sadece teoride kalmamaları gerekiyor. Günümüzde tek bir alanda uzmanlaşmak kadar, farklı kültürleri ve bakış açılarını harmanlayabilmek de büyük bir avantaj.
+
+##### imza.com SEO Ajansı’nın önümüzdeki döneme dair hedefleri neler?
+
+Önümüzdeki dönemde özellikle filmler.com projesini bir üst seviyeye taşıyarak, Türkiye’nin en iyi film sitesi hâline getirmeyi hedefliyoruz. Bu doğrultuda hem Türkiye’deki hem de dünyadaki rakipleri detaylı şekilde analiz ederek kapsamlı bir yol haritası oluşturduk. Uzun vadede sürdürülebilir ve güçlü bir yayın ekosistemi kurmayı amaçlıyoruz.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# KiDoSe: İlk satışını büyük bir reklam olmadan, bir atölye çalışmasında yaptı
+
+- Proje: KiDoSe
+- Konuşan: Celalettin Özer
+- Tarih: 12 Ocak 2026
+- Adres: https://fikrinhayati.com/blog/kidose-fikrin-hayati-roportaji/
+- Ekip: Yaklaşık 5 kişi
+- Gelir: Kit satışı, kurumsal iş, atölye
+- Kuruluş bütçesi: Sınırlı
+- Büyüme: Etkinlik, tavsiye, sosyal medya
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Ben Muhammet Celalettin Özer. Makine mühendisiyim. Kendimi bildim bileli üretmeyi ve bir fikri somut bir değere dönüştürmeyi seven biriyim. Girişimcilik yolculuğum çocuklara dokunan, onların gelişimine katkı sağlayan projeler üretme isteğiyle şekillendi. KiDoSe markasının kurucusuyum; çocuklar için eğitici, öğretici ve aynı zamanda keyifli deneyimler sunan eğitim kitleri tasarlıyor ve üretiyoruz.
+Bunun yanı sıra genç girişimciliği destekleyen STK’larda aktif görev alıyorum. Genç arkadaşlarımın fikirlerini hayata geçirebilecekleri ortamlar oluşturmaya çalışıyorum. Benim için yaptığım işlerin merkezinde her zaman anlam, fayda ve sürdürülebilir etki mottosu var. Heyecanlı ve motivasyonu yüksek biri olarak görüyorum kendimi.
+
+##### KiDoSe'den ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+KiDoSe, çocukların sadece tüketen değil; üreten, düşünen ve hayal eden bireyler olarak büyümelerine katkı sağlama fikriyle ortaya çıktı. Süreç, çocuklar için piyasada bulunan ürünleri incelediğimde; eğitici olduğu iddia edilen pek çok ürünün çocuğun yaratıcılığına ve duygusal gelişimine yeterince alan tanımadığını fark etmemle başladı. Bu farkındalık beni, hem eğitici hem de çocuğun aktif katılımını merkeze alan kitler tasarlamaya yöneltti. KiDoSe’de her ürün; çocuğun el becerilerini, hayal gücünü ve duygusal dünyasını destekleyecek şekilde, sahada gözlemleyerek ve geri bildirimleri dikkate alarak geliştiriliyor. Bugün KiDoSe, yalnızca bir ürün markası değil; çocuklara öğrenmenin keyifli, aileler için ise güven veren bir yol arkadaşı olmayı hedefleyen bir eğitim yaklaşımı olarak yoluna devam ediyor.
+
+##### KiDoSe kaç kişilik bir ekipten oluşmaktadır ve görev dağılımı nasıldır?
+
+KiDoSe, çekirdek olarak küçük ama çok disiplinli bir ekipten oluşuyor. Tasarım, ürün geliştirme, üretim ve operasyon süreçlerini kapsayan yaklaşık 5 kişilik bir ana ekibimiz var. Bu çekirdek ekibin etrafında ise dönemsel olarak birlikte çalıştığımız eğitimciler, atölye yürütücüleri ve kreatif destek veren çözüm ortaklarımız bulunuyor. Ekip içinde görev dağılımı oldukça net; ürün fikirlerinin ortaya çıkması ve tasarım sürecini ben yürütüyorum. Üretim ve tedarik süreçleri ayrı bir ekip tarafından takip edilirken, satış–pazarlama ve kurumsal iş birlikleri yine kendi sorumluluk alanlarına sahip ekip arkadaşlarımız tarafından yönetiliyor. Bu yapı, hem hızlı karar almamıza hem de her ürünün titizlikle ortaya çıkmasına imkân sağlıyor.
+
+##### KiDoSe ilk müşterisini nasıl elde etti?
+
+KiDoSe’nin ilk müşterisi, aslında markanın fikrini de doğrulayan çok doğal bir süreçle ortaya çıktı. İlk ürünlerimizi geliştirdiğimiz dönemde çevremizdeki ailelere ve çocuklara deneme amaçlı ulaştırdık. Çocukların ürüne verdiği tepki, sürece dahil olma isteği ve ebeveynlerin geri bildirimleri bizi cesaretlendirdi.
+Bu geri bildirimlerin ardından ürünü küçük ölçekli bir atölye çalışmasında sergiledik ve ilk satışımız da burada gerçekleşti. Herhangi büyük bir reklam ya da kampanya olmadan, tamamen ürünün yarattığı deneyim ve ağızdan ağıza yayılan güven sayesinde ilk müşterimizi kazandık. Bu bizim için çok kıymetliydi; çünkü KiDoSe’nin gerçekten bir ihtiyaca karşılık verdiğini ilk elden görmüş olduk.
+
+##### KiDoSe'nin geliştirilme sürecinde hangi araçları veya kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+KiDoSe’nin geliştirilme sürecinde hem yaratıcı hem de pedagojik araçları birlikte kullandık. Ürün fikirleri ilk aşamada gözlem ve ihtiyaç analiziyle ortaya çıktı; çocukların oyun oynarken nasıl davrandığını, nelere daha uzun süre odaklandığını ve ebeveynlerin hangi konularda eksiklik hissettiğini dikkatle inceledik.
+Tasarım aşamasında çizim ve görselleştirme için dijital tasarım araçlarından, prototip üretiminde ise fiziksel deneme–yanılma süreçlerinden faydalandık. Bununla birlikte çocuk gelişimi, duygu eğitimi ve öğrenme psikolojisi üzerine hazırlanmış pedagojik kaynaklar ve akademik yayınlar da sürecin önemli bir parçası oldu.
+Sürecimiz genel olarak; fikir → taslak → prototip → çocuklarla test → geri bildirim → revizyon şeklinde ilerledi. Bu döngüyü birkaç kez tekrar ederek ürünleri olgunlaştırdık. KiDoSe’de hiçbir ürün tek seferde “tamam” kabul edilmez; sahadan gelen geri bildirimler doğrultusunda sürekli gelişen canlı bir yapı olarak ele alınır.
+
+##### KiDoSe'yi geliştirirken ve tasarlarken karşılaştığınız zorluklar neler oldu ve bu zorlukları nasıl aştınız?
+
+KiDoSe’yi geliştirirken karşılaştığımız en büyük zorluk, hem pedagojik olarak doğru hem de çocuklar için gerçekten eğlenceli ürünler ortaya koyabilmekti. Eğitici olmak çoğu zaman ürünü sıkıcı hâle getirebiliyor; biz ise bu dengeyi doğru kurmak için defalarca deneme yapmak zorunda kaldık.
+Bir diğer önemli zorluk, sınırlı imkânlarla üretim süreçlerini yönetmekti. Özellikle ilk dönemlerde maliyet, malzeme seçimi ve üretim adetleri konusunda çok dikkatli kararlar almamız gerekti. Bu noktada küçük ölçekli prototipler üreterek, ürünü sahada test edip emin olmadan seri üretime geçmemeyi tercih ettik.
+Tüm bu zorlukları; sahadan kopmadan, çocuklardan ve ebeveynlerden gelen geri bildirimleri merkeze alarak aştık. Her sorunu bir geri dönüş noktası olarak gördük. Bugün geriye dönüp baktığımızda, yaşadığımız her zorluğun KiDoSe’yi daha sağlam, daha gerçekçi ve daha güçlü bir marka hâline getirdiğini söyleyebilirim.
+
+##### KiDoSe'yi büyütmek için ne tür pazarlama stratejileri uyguladınız? Uyguladığınız pazarlama stratejilerinden ne tür sonuçlar elde ettiniz?
+
+KiDoSe’yi büyütürken klasik “yüksek bütçeli reklam” yaklaşımından ziyade, güven ve deneyim odaklı pazarlama stratejileri izledik. İlk aşamada ürünlerimizi doğrudan hedef kitleyle buluşturabileceğimiz atölyeler, etkinlikler ve birebir temas kurulan organizasyonlara odaklandık. Bu sayede ebeveynlerin ürünü sadece görmesini değil, çocuklarıyla birlikte deneyimlemesini sağladık.
+Dijital tarafta ise sosyal medyayı bir satış kanalından çok bir anlatı alanı olarak kullandık. Ürünlerin nasıl ortaya çıktığını, çocukların kitlerle neler ürettiğini ve gerçek kullanıcı deneyimlerini paylaşarak organik bir bağ kurduk. Ağızdan ağıza yayılan tavsiye sistemi, bizim için en güçlü büyüme araçlarından biri oldu.
+Bu stratejilerin sonucunda; yüksek reklam bütçeleri harcamadan sadık bir müşteri kitlesi oluşturduk, tekrar satın alma oranlarımız arttı ve kurumsal iş birliklerine giden kapılar açıldı. Elde ettiğimiz en önemli sonuç ise KiDoSe’nin sadece bir ürün markası değil, ebeveynlerin güvendiği bir eğitim yaklaşımı olarak konumlanması oldu.
+
+##### KiDoSe'nin gelir kaynakları nelerdir?
+
+KiDoSe’nin gelir modeli tek bir kanala bağlı değil; sürdürülebilirlik için farklı kaynaklara dayalı bir yapı kurduk. Temel gelir kaynağımız, doğrudan son kullanıcıya sunduğumuz eğitim kitlerinin perakende satışlarıdır. Bunun yanı sıra kırtasiyeler, oyuncakçılar ve eğitim kurumlarıyla yaptığımız toptan satışlar da önemli bir paya sahip.
+Ayrıca markalara ve kurumlara özel geliştirilen kurumsal promosyon ürünleri ve iş birlikleri, KiDoSe’nin bir diğer gelir kalemini oluşturuyor. Atölye çalışmaları, etkinlik organizasyonları ve dönemsel eğitim programları da hem marka bilinirliğimizi artıran hem de gelir sağlayan alanlar arasında yer alıyor.
+Bu çok kanallı yapı sayesinde KiDoSe, yalnızca ürün satışına bağlı kalmadan büyüyebilen, esnek ve uzun vadeli bir iş modeliyle yoluna devam ediyor.
+
+##### KiDoSe'yi kurarken sahip olduğunuz deneyim ve tecrübenin yeterli olduğunu düşünüyor muydunuz?
+
+Açık konuşmak gerekirse, KiDoSe’yi kurarken sahip olduğum deneyimin her yönüyle yeterli olduğunu düşünmüyordum. Girişimcilik süreci zaten biraz da bilmediklerinin içine cesaretle girmek demek. Ürünü hayal etmek ve tasarlamak konusunda güçlü bir motivasyonum vardı; ancak üretim, finans, pazarlama ve ölçekleme gibi alanlarda öğrenmem gereken çok şey olduğunu da biliyordum.
+Bu noktada beni ileriye taşıyan şey, “her şeyi biliyorum” demek yerine öğrenmeye açık olmak oldu. Süreç içinde deneye deneye, hata yaparak ve doğru insanlardan geri bildirim alarak tecrübe kazandım. Bugün geriye dönüp baktığımda, başlangıçta sahip olduğum sınırlı deneyimin; merak, azim ve öğrenme isteğiyle kısa sürede gerçek bir yetkinliğe dönüştüğünü söyleyebilirim.
+
+##### KiDoSe'yi kurarken bütçeniz nasıldı ve bu bütçeyi nasıl kullandınız?
+
+KiDoSe’yi kurarken çok büyük bir başlangıç bütçemiz yoktu. Aksine, imkânlarımız oldukça sınırlıydı ve bu durum bizi daha planlı, daha yaratıcı hareket etmeye zorladı. Sahip olduğumuz bütçeyi öncelikle ürün geliştirme ve prototip üretimine ayırdık; çünkü bizim için en önemli şey, ortaya koyduğumuz ürünün gerçekten işe yarıyor olmasıydı.
+İlk aşamada yüksek kira giderleri, büyük ekipler ya da yoğun reklam harcamalarından özellikle kaçındık. Üretimi küçük partiler hâlinde yaparak riskimizi minimize ettik. Pazarlama tarafında ise bütçeden çok emeğe dayalı bir yol izledik; etkinlikler, atölyeler ve birebir temas sayesinde markayı büyütmeye çalıştık.
+Bu yaklaşım bize şunu öğretti: Büyük bütçeler olmadan da doğru önceliklendirme ve disiplinli kaynak yönetimiyle sağlam bir marka temeli atılabiliyor. Bugün KiDoSe’nin attığı her adımın arkasında bu bilinçli ve kontrollü büyüme anlayışı var.
+
+##### Kitlerin hazırlanma süreci nasıl işliyor? Bu süreçte nelere dikkat ediyorsunuz? Kitlerin içeriğini belirlerken hangi kriterlere odaklanıyorsunuz?
+
+KiDoSe’de kitlerin hazırlanma süreci, bir fikirle değil bir ihtiyaçla başlar. Öncelikle çocukların yaş gruplarını, gelişim seviyelerini ve hangi becerilerinin desteklenmesi gerektiğini belirleriz. Bu aşamada çocukların oyun davranışlarını gözlemler, ebeveynlerden ve eğitimcilerden gelen geri bildirimleri dikkate alırız.
+İçerik belirleme sürecinde; pedagojik uygunluk, çocuğun aktif katılımı ve yaratıcılığa alan açması bizim için temel kriterlerdir. Çocuğun sadece talimatları uyguladığı değil, kendi kararlarını verebildiği ve üretebildiği içerikler tasarlamaya özen gösteririz.
+Tasarım ve üretim aşamasında ise malzeme güvenliği, dayanıklılık ve kullanım kolaylığına özellikle dikkat ederiz. Her kit, prototip aşamasında çocuklarla test edilir; anlaşılmayan, zorlayıcı ya da ilgi çekmeyen noktalar revize edilir. Ancak bu test ve geri bildirim sürecinden sonra ürün nihai hâlini alır.
+Kısacası KiDoSe’de her kit; çocuk, aile ve eğitim dünyası arasında sağlıklı bir denge kuracak şekilde, titizlikle ve defalarca gözden geçirilerek hazırlanır.
+
+##### KiDoSe eğitim kitlerini rakiplerinden ayıran en güçlü yönler neler? Ebeveynler ve çocuklar neden KiDoSe’yi tercih etmeli?
+
+KiDoSe’yi rakiplerinden ayıran en güçlü yön, ürünlerimizin merkezinde çocuğun aktif rol almasıdır. KiDoSe kitleri, çocuğa “ne yapacağını söyleyen” değil; onu düşünmeye, denemeye ve kendi yolunu çizmeye teşvik eden bir yapıya sahiptir. Bu sayede çocuk yalnızca bir ürünü kullanmaz, sürecin gerçek bir parçası olur.
+Bir diğer önemli farkımız, pedagojik hassasiyet ile yaratıcılığı aynı potada buluşturmamızdır. Her kit; yaş grubuna uygun, güvenli ve gelişim alanlarını destekleyen bir içerikle hazırlanırken, aynı zamanda hayal gücünü sınırlamayan açık uçlu deneyimler sunar.
+Ebeveynler KiDoSe’yi tercih etmeli; çünkü çocuklarının kaliteli, güvenilir ve gerçekten fayda sağlayan bir içerikle vakit geçirdiğinden emin olurlar. Çocuklar ise KiDoSe’yi sever; çünkü bu kitler onlara “doğru–yanlış” baskısı kurmadan, özgürce üretme ve keşfetme alanı tanır.
+KiDoSe, kısa süreli eğlence sunan bir ürün değil; çocuğun gelişim yolculuğunda ona eşlik eden bir deneyim sunmayı hedefler.
+
+##### Kullanıcı sayınız, gelir veya etkileşim gibi ölçülebilir sonuçlar hakkında paylaşmak istediğiniz bilgiler var mı?
+
+KiDoSe olarak ölçülebilir verileri sadece büyüklük göstergesi değil, doğru yolda olup olmadığımızın bir teyidi olarak görüyoruz. Bugüne kadar binlerce çocuğun KiDoSe kitleriyle temas ettiğini, ürünlerimizi kullanan ailelerin önemli bir kısmının tekrar satın alma eğilimi gösterdiğini söyleyebilirim.
+Dijital tarafta ise sosyal medya ve etkinlik kanallarımız üzerinden yüksek etkileşim alan, geri dönüşü güçlü bir topluluk oluşturduk. Özellikle ürünlerin deneyimlenerek paylaşıldığı içeriklerde, ebeveynlerden gelen mesajlar ve öneriler bizim için en değerli metriklerden biri.
+Gelir tarafında istikrarlı ve kontrollü bir büyüme grafiği izliyoruz. En önemlisi ise sayılardan bağımsız olarak, KiDoSe’nin ebeveynler tarafından güvenilen ve çocuklar tarafından severek kullanılan bir marka hâline gelmiş olması.
+
+##### Yeni başlayan girişimcilere tavsiye edebileceğiniz öğrenme kaynakları nelerdir?
+
+Yeni başlayan girişimcilere verebileceğim en önemli tavsiye, tek bir kaynağa bağlı kalmamalarıdır. Girişimcilik sadece kitaplardan öğrenilen bir alan değil; deneyim, gözlem ve insan ilişkileriyle şekillenen bir yolculuk. Bu yüzden öğrenme kaynaklarını da çok yönlü seçmek gerekiyor.
+Kitap tarafında; girişimcilik, ürün geliştirme ve insan odaklı tasarım üzerine yazılmış temel eserler iyi bir başlangıç noktası oluyor. Bunun yanında, podcast’ler ve röportajlar sayesinde gerçek girişim hikâyelerini dinlemek, sürecin sadece “başarı” tarafını değil zorluklarını da görmeyi sağlıyor.
+En kıymetli öğrenme alanlarından biri ise sahadır. Etkinliklere katılmak, atölyelerde yer almak, farklı sektörlerden insanlarla birebir temas kurmak ve mümkünse küçük ölçekli projelerle deneme yapmak, teorik bilgiden çok daha hızlı öğretici oluyor.
+Son olarak; mentorluk ve doğru çevre, bir girişimcinin en güçlü öğrenme kaynağıdır. Doğru soruları sorabileceğiniz, geri bildirim alabileceğiniz insanlar, kitaplarda yazmayan pek çok bilgiyi size kazandırır.
+
+##### KiDoSe olarak gelecek hedefleriniz ve planlarınız nelerdir?
+
+KiDoSe olarak gelecek hedeflerimizi hızlı büyümeden ziyade doğru ve sürdürülebilir büyüme üzerine kuruyoruz. Kısa vadede, mevcut ürünlerimizi geliştirerek yaş gruplarına ve farklı gelişim alanlarına hitap eden yeni kitler eklemeyi planlıyoruz. Özellikle duygu eğitimi, yaratıcılık ve aile–çocuk etkileşimini güçlendiren içerikler bu süreçte önceliğimiz olacak.
+Orta vadede, KiDoSe’yi yalnızca bir ürün markası değil; atölyeler, eğitim içerikleri ve kurumsal iş birlikleriyle desteklenen bir öğrenme ekosistemine dönüştürmeyi hedefliyoruz. Eğitim kurumları ve markalarla yapılacak ortak projelerle daha fazla çocuğa temas etmek istiyoruz.
+Uzun vadede ise KiDoSe’nin yerel bir marka olmanın ötesine geçerek, çocuk gelişimi alanında güvenilen ve referans gösterilen bir marka hâline gelmesini amaçlıyoruz. Her adımda temel hedefimiz değişmiyor: Çocuklara dokunan, ailelerin gönül rahatlığıyla tercih ettiği ve gerçekten fayda üreten işler yapmak.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Memotris: Hastanedeki boş vakitlerinde yazdığı uygulama reklamsız 100 kullanıcıyı geçti
+
+- Proje: Memotris
+- Konuşan: Burak Can
+- Tarih: 19 Aralık 2025
+- Adres: https://fikrinhayati.com/blog/memotris-fikrin-hayati-roportaji/
+- Ekip: 1 kişi
+- Gelir: Şimdilik yok
+- Gider: Reklam gideri yok
+- Büyüme: Tavsiye, SEO
+- Araçlar: Next.js, React, Convex, Clerk
+
+##### 1. Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Merhabalar, ben Burak Can. Şu anda Göğüs Cerrahisi asistanı olarak görev yapıyorum. Günlerimin büyük kısmı hastane koridorlarında, serviste hasta takibiyle, pansumanlarla ve tüp-dren takipleriyle geçiyor. Henüz asistanlığımın başlarındayım; yani "çömez" diyebileceğimiz o yoğun öğrenme sürecindeyim.
+
+Ama işin ilginç tarafı şu: Önlüğümü çıkardığım an, bilgisayar başına geçip kod yazan tutkulu bir yazılım geliştiriciye dönüşüyorum. Tıp ve yazılım... Birbirine çok uzak görünebilirler ama aslında ikisi de temelde aynı şeyi yapıyor: _problem çözme_. Ben de bu iki dünyayı birleştirmeye, tıbbi eğitim sorunlarına teknolojik çözümler üretmeye çalışıyorum.
+
+##### 2. Memotris'ten ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+Memotris, öğrenmeyi daha kalıcı ve verimli hale getirmek için geliştirdiğim, "Aralıklı Tekrar" (Spaced Repetition) yöntemini temel alan akıllı bir çalışma platformu. Ama aslında hikaye bundan çok daha kişisel bir yerden başlıyor.
+
+TUS'a hazırlanırken fark ettim ki asıl sorun _öğrenmek_ değil. Asıl sorun, o öğrendiğin devasa bilgi yığınını aylarca hafızanda taze tutabilmek. Sayısız ders notu, binlerce konu... Hepsini bir kez öğreniyorsun ama sınav gününe kadar hatırlamak başka bir mesele.
+
+Piyasada Anki gibi global devler vardı tabii. Ama o uygulamayı her açtığımda içimden bir ses "Bu mu yani?" diyordu. Arayüzü 90'lardan kalma gibiydi, kullanımı karmaşıktı ve en önemlisi bizim sınav kültürümüze, çalışma dinamiklerimize hiç hitap etmiyordu.
+
+Bir gece nöbetten sonra düşündüm: "Neden hem bilimsel metodu kullanan, hem de modern ve bizim ihtiyaçlarımızı anlayan bir platform yok?" İşte Memotris'in ilk satırları o gece yazıldı.
+
+##### 3. Memotris kaç kişilik bir ekipten oluşuyor ve görev dağılımı nasıl?
+
+Açıkçası Memotris şu an "tek kişilik bir ordu" tarafından yürütülüyor. Fikir aşamasından tasarıma, veritabanı mimarisinden arayüz kodlamasına, SEO çalışmalarından kullanıcı desteğine kadar her şeyi "Solo Founder" olarak ben yönetiyorum.
+
+Bu durum bazen yorucu oluyor, yalan yok. Ama bir avantajı da var: Hedef kitlem bizzat benim. Bir doktor olarak, neyin gerçekten işe yarayıp neyin gereksiz olduğuna çok hızlı karar verebiliyorum. Kullanıcıların yaşadığı hayal kırıklıklarını birebir yaşadım çünkü.
+
+##### 4. Memotris ilk kullanıcısını nasıl elde etti?
+
+Henüz yolun başındayız, bu yüzden "müşteri" demek yerine "kullanıcı" demeyi tercih ediyorum — çünkü platform şu an temel özellikleriyle tamamen ücretsiz.
+
+İlk kullanıcılarım, nöbet aralarında projeyi gösterdiğim yakın doktor arkadaşlarım ve çalışma grubum oldu. Onların geri bildirimleriyle ürünü şekillendirdim: "Şu buton daha büyük olsun", "Burası kafamı karıştırıyor", "Bu özellik harika ama şöyle olsa daha iyi"... Her biri altın değerinde bilgiydi.
+
+Daha sonra profesyonel bir SEO optimizasyonu aldık ve internette görünürlüğümüz arttı. Şu an hiçbir reklam harcaması yapmadan, tamamen organik olarak ve _kulaktan kulağa_ yayılarak **100'den fazla aktif kullanıcıya** ulaştık. İnsanların fayda gördüğü bir şeyi birbirine tavsiye etmesi, bizim için en değerli büyüme motoru.
+
+##### 5. Memotris'in geliştirilme sürecinde hangi araçları/teknolojileri kullandınız?
+
+Modern ve kullanıcı dostu bir deneyim sunmak en başından önceliğimdi. Bunu başarmak için güncel ve güçlü bir teknoloji yığını tercih ettim:
+
+###### Teknik Altyapı
+
+- **Frontend:** Next.js 15 ve React 19 kullanıyorum. Bu, hem hızlı bir kullanıcı deneyimi hem de SEO dostu bir yapı sağlıyor.
+- **Backend:** Convex — sunucu yönetimini sıfıra indiren, real-time senkronizasyon sunan harika bir platform. Veritabanı, API ve cron job'lar hep bir arada.
+- **Kimlik Doğrulama:** Clerk ile güvenli ve rol tabanlı erişim kontrolü (RBAC).
+- **PWA (Progressive Web App):** Uygulama mağazasına gerek kalmadan, tarayıcıdan yüklenebilen, **offline çalışabilen** bir deneyim. Hastanede internet kesilse bile çalışmaya devam edebilirsiniz.
+
+###### Özellikler
+
+Sadece kart çevirmek yetmezdi; kullanıcıyı motive etmek gerekiyordu:
+
+- **SM-2 Algoritması:** Kartları "tam unutulacakken" tekrar gösteriyor. Bu, çalışma süresini yarı yarıya azaltırken kalıcılığı 3 kata kadar artırıyor.
+- **Oyunlaştırma (Gamification):** XP puanları, çalışma serileri (streak), rozetler ve liderlik tabloları ile tatlı bir rekabet ortamı yarattık.
+- **Akıllı Bildirim Sistemi:** Sistem, kullanıcının unutmaya başladığı anı hesaplayıp "Hey, bu kartlara bakman lazım" diye dürtüyor. Ama spam yapmadan — 4 saatlik "yorgunluk koruması" var.
+- **Topluluk Özellikleri:** Desteler herkese açık paylaşılabiliyor, oylanabiliyor, yorumlanabiliyor. "Doğrulanmış İçerik Üreticisi" sistemiyle kaliteli içerikler öne çıkarılıyor.
+
+###### Kolaylık
+
+- **Import/Export:** Excel, JSON formatlarında kolayca veri aktarımı. Kimse verisini içeri sokarken veya dışarı alırken zorlanmasın.
+- **Tek Tıkla Paylaşım:** Hazırlanan destelerin anında başkalarıyla paylaşılabilmesi, topluluk hissini çok güçlendirdi.
+
+##### 6. Memotris'i geliştirirken karşılaştığınız zorluklar neler oldu?
+
+Memotris'in kodlarına Mayıs 2025'te başladım. O dönem Hakkari'de sınırda zorunlu görevdeydim, ardından Karaman'da Acil Servis'te çalıştım. Son dönemdir de Göğüs Cerrahisi asistanıyım.
+
+En büyük zorluğum teknik değildi açıkçası — _zihinseldi_. "Context Switching" yani bağlam değiştirme denen şey.
+
+Düşünün: Bir an serviste hastanın drenini kontrol ediyorsunuz, belki bir acil durum yönetiyorsunuz, fiziksel ve mental olarak tükeniyorsunuz. Sonra 15-20 dakika boşluk bulup bilgisayarı açtığınızda, o "doktor" modundan çıkıp "yazılımcı" moduna geçmek, nerede kaldığını hatırlamak, koda odaklanmak... İnanılmaz zor bir süreç.
+
+Bu dikkat dağınıklığını aşmak için kendi metodumu geliştirdim: Projeyi _çok küçük parçalara_ bölüyorum ve her boşlukta sadece _tek bir ufak göreve_ odaklanıyorum. Bir butonu düzelt, bir fonksiyon yaz, bir bug fix yap. Böylece yarım saat içinde bile somut bir ilerleme kaydedebiliyorum.
+
+Ayrıca AI destekli kod editörleri (Cursor gibi) bu süreçte hayat kurtarıcı oldu. Sanki yanımda deneyimli bir yazılımcı oturuyor ve "Nerede kalmıştık?" soruma anında cevap veriyor.
+
+##### 7. Memotris'i büyütmek için ne tür pazarlama stratejileri uyguladınız?
+
+Şu an için _"Önce değer üret, büyüme arkadan gelir"_ mantığıyla ilerliyorum.
+
+###### SEO (Arama Motoru Optimizasyonu)
+
+TUS, ezber teknikleri, spaced repetition gibi konularda arama yapanların karşısına doğru içeriklerle çıkmaya çalışıyoruz. Blog yazıları, rehberler, teknik içerikler üretiyoruz.
+
+###### Kulaktan Kulağa (Word of Mouth)
+
+Şu ana kadarki en etkili yöntemimiz bu oldu. Bir asistanın diğerine "Bu uygulama ile çalışmak çok rahat" demesi, binlerce liralık reklamdan daha değerli. Şu anki 100+ kullanıcımızın büyük çoğunluğu bu samimi tavsiyelerle geldi.
+
+###### İçerik Pazarlaması
+
+Sosyal medyada (X, TikTok) TUS'a hazırlananlara yönelik içerikler üretmeyi planlıyoruz. Hedefimiz "TUS'a hazırlanan herkesin tanıdığı araç" olmak.
+
+##### 8. Yapay Zekânın Memotris'e ne gibi bir katkısı oldu?
+
+Yapay zeka benim gibi tek başına çalışan biri için gerçek bir _süper güç_.
+
+###### Geliştirme Aşamasında
+
+Cursor gibi AI destekli kod editörlerini yoğun şekilde kullanıyorum. Karmaşık bir algoritma yazarken, bir bug'ı çözerken veya yeni bir özellik eklerken sanki yanımda kıdemli bir yazılımcı oturuyor gibi hissediyorum. "Bu kodu nasıl optimize ederim?", "Bu hatanın kaynağı ne olabilir?" gibi sorulara anında kaliteli cevaplar alabiliyorum.
+
+###### Ürün Tarafında (Yakında)
+
+Kullanıcılarımıza yakında çok daha fazlasını sunacağız. Planlarımız arasında:
+
+- **AI ile Kart Üretimi:** Kullanıcı uzun bir ders notunu veya PDF'i yükleyecek, yapay zeka saniyeler içinde bunu soru-cevap kartlarına dönüştürecek. Bu, kart hazırlama süresini 10 kat kısaltacak bir devrim.
+- **Görsel Gizleme (Image Occlusion):** Özellikle anatomi ve patoloji için kritik. Bir görsel yükleyip üzerindeki etiketleri gizleyerek kendinizi test edebileceksiniz.
+- **Klinik Vaka Simülasyonu:** "Hasta X semptomlarıyla geldi → Tanın ne? → Tedavin ne?" şeklinde dallanmalı senaryolar. TUS'un gerçek formatını simüle edecek.
+
+##### 9. Memotris'in gelir kaynakları nelerdir?
+
+Şu an için Memotris'in temel özellikleri tamamen **ücretsiz**. Odak noktamız para kazanmak değil; ürünün gerçekten işe yaradığını kanıtlamak ve kullanıcı tabanını büyütmek.
+
+İlerleyen dönemde çok kanallı bir gelir modeli planlıyoruz:
+
+###### 1. Freemium Model (B2C)
+
+Temel özellikler hep ücretsiz kalacak. Ama sınırsız AI kullanımı, gelişmiş analizler, offline mod gibi premium özellikler için makul bir aylık/yıllık abonelik sistemi gelecek.
+
+###### 2. Kurumsal Lisanslama (B2B)
+
+Dershaneler ve üniversiteler için toplu lisans satışı. Kurumlar kendi öğrencilerinin ilerlemesini tek bir panelden takip edebilecek, özel içerikler oluşturabilecek.
+
+###### 3. İçerik Üretici Pazaryeri (Marketplace)
+
+"Doğrulanmış İçerik Üreticileri" — yani TUS'ta yüksek puan almış veya alanında uzman kişiler — kendi premium destelerini satabilecek. Memotris de bu satışlardan komisyon alacak. Bu model, hem kaliteli içerik üretimini teşvik ediyor hem de sürdürülebilir bir gelir kaynağı oluşturuyor.
+
+##### 10. Memotris kurarken sahip olduğunuz deneyimin yeterli olduğunu düşünüyor muydunuz?
+
+Kesinlikle **hayır**. Hatta çoğu zaman "Ben ne yapıyorum ya?" diye sorguladığım anlar oldu. Tıp fakültesinde bize kodlama öğretmiyorlar sonuçta.
+
+Ama zamanla şunu fark ettim: Girişimcilikte "yeterli bilgiye sahip olmak" diye bir şey yok, _"yeterli meraka sahip olmak"_ var.
+
+Proje boyunca bilmediğim onlarca teknolojiyi — PWA, Service Workers, IndexedDB, veritabanı optimizasyonu, push notification sistemleri — ihtiyacım oldukça, deneye yanıla öğrendim. Bir şeyi bilmemek, onu yapmama engel değil; _öğrenemeyeceğime inanmak_ engel.
+
+Kervan yolda düzüldü diyebilirim. Ve hâlâ düzülmeye devam ediyor.
+
+##### 11. Yeni başlayan girişimcilere tavsiye edebileceğiniz öğrenme kaynakları nelerdir?
+
+###### Pratik Yapın
+
+YouTube'da "baştan sona proje geliştirme" videoları izlemek, teorik bilgiden çok daha değerli. Bir e-ticaret sitesi, bir todo uygulaması, bir blog... Ne olursa olsun, _bir şey_ yapın.
+
+###### Dokümantasyon Okuyun
+
+Kullandığınız teknolojinin resmi dokümanları en iyi rehberdir. Next.js docs, Convex docs, React docs... Bunları okumaktan kaçmayın.
+
+###### Yapay Zekâyı Akıllıca Kullanın
+
+ChatGPT, Claude, Cursor gibi AI araçlarını sadece kod yazdırmak için kullanmayın. "Bu neden böyle çalışıyor?", "Alternatif yaklaşımlar neler?" gibi sorular sorun. Onları bir _öğretmen_ gibi kullanın.
+
+###### Küçük Başlayın, Hızlı Bırakın (veya Devam Edin)
+
+Büyük vizyonlar güzel ama ilk hafta "dünya çapında platform" kurmaya çalışmayın. En küçük çalışan versiyonu (MVP) yapın, kullanıcılara gösterin, geri bildirim alın. Ya doğru yolda olduğunuzu anlarsınız, ya da erken vazgeçip yeni bir şey denersiniz.
+
+##### 12. Memotris olarak gelecek hedefleriniz ve planlarınız nelerdir?
+
+###### Kısa Vade: TUS Pazarında "Vazgeçilmez" Olmak
+
+Öncelikli hedefimiz, TUS'a hazırlanan hekimler arasında _"Bu olmadan çalışamıyorum"_ dedirten bir araç olmak. Bunun için AI özelliklerini (Text-to-Cards, Image Occlusion) ve TUS'a özel araçları (Klinik Vaka Simülasyonu) bir an önce yayına almayı hedefliyoruz.
+
+###### Orta Vade: Komşu Pazarlara Genişleme
+
+TUS'taki başarımızı "sosyal kanıt" olarak kullanarak — _"Doktorlar bile bu sistemi kullanıyor!"_ — DUS, YDS, YKS, KPSS gibi ezberin ve düzenli tekrarın kritik olduğu tüm sınavlara açılmak istiyoruz.
+
+###### Uzun Vade: Türkiye'nin Öğrenme Platformu
+
+Sınavlara hazırlanan herkesin cebinde, onları anlayan ve onlara özel bir çalışma planı sunan akıllı bir asistan. Sadece bir flashcard uygulaması değil; _akıllı bir öğrenme ekosistemi_.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Producter: 4-5 aracın yerine geçecek ürünü 12 kişiyle geliştiriyorlar
+
+- Proje: Producter
+- Konuşan: Samet Özkale, Merve Cankız Çoruh
+- Tarih: 22 Mart 2022
+- Adres: https://fikrinhayati.com/blog/producter-fikrin-hayati-roportaji/
+- Ekip: 12 kişi
+- Gelir: Kullanıcı başına aylık ücret
+- Büyüme: İçerik, topluluklar
+- Araçlar: React, Java, Spring Boot, GraphQL
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Samet Özkale: Merhabalar, Producter’dan önce birçok startupa product ve product design alanlarında hizmet vererek çalıştım. İki farklı startup kurdum ve 15’ten fazla ürünün üretim aşamasından stratejilerinin belirlenmesine uçtan uca birçok kanadı deneyimleme şansı elde ettim. Şu anda ise global ürün yönetimi pazarında gördüğümüz boşluk ve değer önerimizin motivasyonuyla her gün Producter’ı bir sonraki aşamaya taşımak için çalışıyorum.
+
+Merve Cankız Çoruh: Merhabalar, girişimcilikle yolum ilk kez üniversitenin ilk senesinde kesişti. New York’da bir AR startup’ında staj yapma fırsatı yakaladım ve bir teknoloji girişimi kurma hayalim orada başladı. Mezun olduktan sonra da iki farklı startup’da Product ve Marketing takımlarında rol oynadım. Şu an ise Product-Led Growth’u temele yayarak Producter’ın globalde fark yaratması için hızla ilerliyoruz.
+
+##### Producter'dan ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+Bir SaaS startup fikri bulmak için Ikigai uyguladım ancak hayat siz planlar yaparken size kendi planlarını yaşatıyor olabiliyor. Ikigai'nin çıktısıyla o dönemde çalıştığımız startupta yaşadığımız sorun aynı dikeydeydi.
+Ve Producter'ı taslak haline getirdikten sonra bu sorunu birlikte yaşadığım şu anki ortağım o zamanki takım arkadaşım Merve'yi davet ettim. Producter'ın yaşadığımız soruna çözüm olacak olması onu daha da heyecanlandırdı. Merve'nin marketing kanadındaki tecrübesini arkasına alan bir ürün insanı oluşu, benim tasarım geçmişine sahip bir ürün insanı olmam, masada büyümeyi kafasına takmış sağlam bir kurucu takım ortaya çıkardı diyebiliriz.
+
+##### Producter kaç kişilik bir ekipten oluşmaktadır ve görev dağılımı nasıldır?
+
+Biz şu anda full-time ve part-time karışık olmak üzere 12 kişilik bir takımız. Tüm departmanların iç içe ve istedikleri ölçüde dahil olabilecekleri şeffaf bir yapıda Product, Growth ve Development olacak şekilde üç bacaklı bir ekip yapımız var.
+
+##### Producter ilk müşterisini nasıl elde etti?
+
+Sürekli yazılı, görsel veya farklı stratejiye sahip içerik üretiyoruz ve bu içerikleri product management dikeyindeki topluluklara dağıtıyoruz. Bu sayede hedeflenmiş bir pazara içerik ile gittiğimizden daha kaliteli leadler toplama şansı buluyoruz.
+
+##### Producter'ın geliştirilme sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Biz ön yüzde React, Redux ve Webpack kullanıyoruz. Arka tarafta ise Java, Springboot ve GraphQL var. Producter Google Cloud’da yatan ve App Engine’den beslenen bir tech stacke sahip diyebiliriz kısaca.
+
+##### Producter'ı geliştirirken ve tasarlarken karşılaştığınız zorluklar neler oldu ve bu zorlukları nasıl aştınız?
+
+Global sahnede başarı yakalamak tamamıyla takımın kimlerden oluştuğuna bağlı. Bu nedenle dengesiz bir ekonomide çok büyük olmayan bir kaynakla Producter’ın global olan vizyonuna ilk günden inanacak yoldaşlar arıyoruz. Bu bizim en çok zaman ayırdığımız ve birçok görüşme yaptığımız süreçteki en önemli zorluk. Ancak sizinle birlikte inanan insanları gördükçe ve birlikte geliştirdikçe tüm bu zorluklar yerini “iyi ki” lere bırakıyor.
+
+##### Producter'ı büyütmek için ne tür pazarlama stratejileri uyguladınız? Uyguladığınız pazarlama stratejilerinden ne tür sonuçlar elde ettiniz?
+
+Blog, Glossary veya Gated contentler üretiyoruz. Side bir listing projemiz Product Hunt’ta günün ürünü oldu. Her ay için bir pazarlama takvimi oluşturuyoruz ve hem bu topluluklarda hem de sosyal medyada bir alan inşa ediyoruz. Bunu düzenli ve sürdürülebilir kılmak içinse bir sürü şey denedik, yanıldık ancak siz ilerlemeye devam ettikçe süreçler sistemler de yerine oturuyor.
+
+##### Producter'ın gelir kaynakları nelerdir?
+
+Producter aylık kullanıcı başı fiyatlandırılarak gelir elde bir SaaS aracı. Yazılım ürünü geliştiren şirketlerin süreçleri uçtan uca yönetebilecekleri ve hepsi bir arada olan bir ürün yönetimi platformu olduğundan normalde bir startupın 4-5 farklı araca ücret ödemesi gerekirken Producter bunu tek gider kalemine ve fiyat avantajı sağlayacak şekilde sağlıyor. Ek olarak yakın zamanda Türk şirketlerine özel ilk kampanyamızı duyuruyor olacağız.
+
+##### Producter’ı kurarken sahip olduğunuz deneyim ve tecrübenin yeterli olduğunu düşünüyor muydunuz?
+
+Birçok startupla birlikte çalıştık. Bir önceki çalıştığımız şirkette ise beraberdik. Bunun getirdiği birçok avantaj oluyor. Bir çalışma mekanizması geliştirip onu sürdürülebilir kılabiliyorsunuz ya da daha kolay görev paylaşımı yapabiliyorsunuz. Birbirimizin güçlü veya eksik yanlarını biliyor olmak ve eksiklerimizi kapatmak adına paslaşmak çok keyifli.
+
+##### Yeni başlayan girişimcilere tavsiye edebileceğiniz öğrenme kaynakları nelerdir?
+
+Medium’da bolca zaman geçirsinler. Bir numaralı sosyal mecraları orası olsun. Birçok farklı dikeyden profesyonel çeşitli konularda içerik üretiyorlar. Onları takip etmek gelişim sürecini özellikle ilk yıllarda oldukça hızlandıracak.
+
+##### Producter olarak gelecek hedefleriniz ve planlarınız nelerdir?
+
+2022 bizim için hedeflerin yılı. İlk hedefimiz yeni Producter’ları takımımıza kazandırmak. Development, Growth ve Marketing alanlarında yeni takım arkadaşları arıyoruz.
+
+İkinci hedef kullanıcı hacmimizi global ölçeğe daha da yaymak ve yıl sonunda en az 100 ödeyen müşterimizin olmasını amaçlıyoruz.
+
+Global ürün yönetimi pazarında Producter’ın bilinirliğini artıracak Eventler, Ambassadorlar, İçerikler ise takvimde yerini aldı. (Ayrıca TR için özel bir ürün yönetimi konferansı yapabiliriz.)
+
+Producter’ın global vizyon ve hedefi ise bugün satış denildiğinde akla gelen bir Salesforce var. Pazarlama dendiğinde akla gelen bir Hubspot var ya da tasarım dediğimizde Figma. Şu anda ürün yönetimi alanında akla gelen bir numara yok. Buradaki dinamikleri iyi biliyoruz ve ürün yönetimi pazarında ilk akla gelen olmak için çalışıyoruz.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Subcap: Yaklaşık 2 milyon kullanıcılı uygulamaları kapandı, yeniden başladılar
+
+- Proje: Subcap
+- Konuşan: Zeynep Elif Özdemir
+- Tarih: 11 Şubat 2022
+- Adres: https://fikrinhayati.com/blog/subcap-fikrin-hayati-roportaji-zeynep-elif-ozdemir/
+- Ekip: 3 kişi
+- Gelir: Uygulama içi abonelik
+- Gider: Ağırlıklı olarak ekip
+- Büyüme: Reklam, influencer
+- Araçlar: Flutter
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+İsmim Zeynep Elif Özdemir. 1989 Denizli doğumluyum. İş hayatına İstanbul’da farklı kurumsal firmalarda yarı ve tam zamanlı çalışarak başladım. Yedi yıldır eşim İbrahim’le kendi yazılım şirketimizi yönetiyoruz. Önceleri Turkcell, Türk Telekom, Ikea ve TRT Çocuk gibi firmalara yazılım hizmeti veriyorduk. Son üç yıldır tamamen kendi ürünlerimiz üzerine çalışıyoruz.
+
+##### Yazılıma nasıl başladınız?
+
+Yazılıma ilgim çok eskiden beri vardı. Hatta ilkokuldayken en büyük hayalim oyun yazmaktı. Üniversitede yazılım derslerim vardı ama yazılıma asıl tam anlamıyla daldığım yer Ratel’dir. Teoride öğrendiğim yazılımı pratiğe dökmem burada oldu.
+
+##### Yazılım öğrenmek isteyenlere tavsiyeleriniz nelerdir?
+
+İlk önce İngilizce’yi araştırma yapabilecek seviyede öğrenmelerini tavsiye edebilirim. İngilizce, yazılımda kendinizi iyi bir seviyeye getirmeniz için bence olmazsa olmaz. Yazılımda karşılaştığım hiçbir sorunu Türkçe araştırmadım.
+
+Bir diğer önerim de, temelinizi sağlam tutmak. Yazılımın temellerini, nesne yönelimli programlamayı iyi oturtmak gerekiyor. Yazılım kesinlikle ezber işi değil. Ve en önemlisi, yazılımı sevmelisiniz, çünkü burada çok vakit harcayacaksınız. Sevmezseniz çok zor gelecektir. Ama bir şeyleri yerine oturttuğunuzda harcadığınız zaman acayip keyif verecek ve üretmenin hazzını net bir şekilde yaşayacaksınız.
+
+##### Subcap ilk girişiminiz mi? Varsa önceki girişimlerinizden bahsedebilir misiniz?
+
+İlk girişimimiz değil, uygulama dünyasına Liker Analyzer ile başladık. Instagram hesabınızda en çok beğeni alan fotoğraflarınızı, kullandığınız etiketleri, paylaşım zamanlarınızı, takiplerinizi ve takipçilerinizi analiz eden ve çıkarımlar yapan bir uygulamaydı. Yaklaşık iki milyon kullanıcıya ulaşmıştık. Oluşturduğumuz değer ise güvendi. Analizler yapılırken hiçbir web servis kullanılmadı, yani tüm işlemler kullanıcının cihazında yapılıyordu; böylelikle kullacının verilerini göremiyorduk, depolamıyorduk, kullanıcı güvenle instagram girişi yapabiliyordu. Fakat yayına çıktıktan yaklaşık 18 ay sonra Facebook’tan uygulamamızı kapatmamız gerektiğine dair mail aldık. Her ne kadar ciddi bir başarıya imza atmış olsak da bu maceramızı sonlandırmak durumunda kaldık. Ondan sonra City Widget adında bir widget ve gezi uygulaması çıkardık. Her gün dünyanın seçilmiş bir şehrinden fotoğrafları telefonunuzun ekranına widget’lar sayesinde gelir. Bu şehri isterseniz gezi planlarınız için listeye alabilir ya da “bu şehire gittim” olarak işaretleyebilirsiniz. Daha sonra 2021 Wallpaper uygulamamız geldi. Bu uygulama ile de kategorizelenmiş bir şekilde telefon ekranınıza duvar kağıdı seçebilirsiniz. Bu iki uygulama da şu an App Store ve Google Play Store’da ve güzel bir kullanıcı kitlesi ile büyümeye devam ediyor.
+
+##### Subcap'ten ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+Liker maceramızı sonlandırdıktan sonra yeni fikir arayışına girdik. O zaman beraber çalıştığımız bir arkadaşımızla beyin fırtınası yaparken sosyal medyadaki eksiklikleri ve etkileşimi arttırmak için neler yapılabileceğini konuşurken bir anda videoların sessiz izlendiğinden ve videoların gerektiği gibi tüketilemediğinden konuştuk. Videolara altyazı eklemenin hem duyma engelliler için hem de birçoğumuz gibi videoları sessiz izleyen/izlemek durumunda kalanlar için çok iyi olacağını konuştuk. Piyasa araştırması ve rakip analizi yaptıktan sonra [Subcap](https://subcap.app/?ref=fikrinhayati.com)’i yapmaya karar verdik.
+
+##### Subcap kaç kişilik bir ekipten oluşmaktadır ve görev dağılımı nasıldır?
+
+Subcap şu anda üç kişi. Ben, ürünün tasarımından, rakip incelemelerinden ve App Store ve Google Play’deki uygulama yönetiminden (ASO) sorumluyum. İbrahim (Özdemir), uygulamaların yazılımından ve App Store üzerindeki reklam yönetiminden sorumlu. Berin (Soylu) ise dijital pazarlama üzerine çalışmakta.
+
+##### Subcap'in geliştirilme sürecinde hangi araçları veya kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Son 3-4 yıldır uygulamalarımızı Flutter ile geliştiriyoruz. Her ne kadar ben Android, İbrahim de Android ve iOS native kodlayabilsek de Flutter bize çok esnek geliyor ve iş gücümüzü düşürüyor. Özellikle Google’ın Flutter’a desteği ve kendi araçlarını da bu platformla geliştirmesi, Flutter’ı seçmemizde ve Flutter’la devam etmemizde önemli bir etken. Biz beta versiyonundan beri Flutter’ı kullanıyoruz ve hatta o zamanda geliştirdiğimiz bir alert kütüphanemiz var, [RFlutter](https://github.com/RatelHub/rflutter_alert?ref=fikrinhayati.com) alert isminde. Komunite tarafından çok destek görüyor, biz de gelen taleplere göre desteğimizi sürdürüyoruz. Kendi uygulamalarımızda da kütüphanemizi kullanıyoruz. İhtiyaca göre pub.dev üzerinden null safety ve yüksek volumlu kütüphaneleri kullanıyoruz.
+
+##### Subcap'i geliştirirken ve tasarlarken karşılaştığınız zorluklar neler oldu ve bu zorlukları nasıl aştınız?
+
+En büyük zorluk küçük bir ekip olmamız. Fikrimiz ve geliştirmek istediklerimiz çoktu, fakat sınırlı kaynakla hızlıca iş çıkarmak oldukça zor. Bunun için ekibe yeni arkadaşlar dahil etmemiz gerekti fakat bu da ciddi bir süreç, efor ve maddi kayıp. Bu sebeple yapmak istediklerimizi küçük parçalara ayırıp planlama yaptık. Sıraya koyup verimli çalışma modelini benimsedik. “Geç kaldık” düşüncesi ile panik olmak yerine, eforumuzu arttırıp biraz da kabullenme yoluna gittik. İbrahim’le beraber hem evlilik hem iş yürütmemiz bu noktada çok işe yaradı, çünkü beraber fazla mesai yapıyoruz ve birbirimizi anlıyoruz :)
+
+##### Subcap'i büyütmek için ne tür pazarlama stratejileri uyguladınız? Uyguladığınız pazarlama stratejilerinden ne tür sonuçlar elde ettiniz?
+
+Şu anda Apple Search Ads reklamı veriyoruz ve reklam verimliliklerini çeşitli araçlarla inceliyoruz. Öz sermaye ile girdiğimiz bu işte, parayı verimli kullanmak bizim için çok kıymetli. Bu sebeple “analiz” bizim işimizin en büyük parçası. Mobil uygulama dünyasında verimliliği arttıracak araçlara para vermek zorundasınız, çünkü size getirisi gerçekten çok fazla. Ülke bazlı kampanya çıkıyoruz. Bir de “think global, act local” düşüncesini benimsemek önemli. Lokalizasyon uygulamada çok şey kazandırıyor. Son birkaç aydır Berin ile birlikte influencerlarla kampanya çıkma yoluna gitmeye başladık. Çok başındayız ama müşterilerle birebir temasın etkili olduğunu görüyoruz.
+
+##### Subcap'in masrafları nelerdir?
+
+Hemen her yazılım şirketinde olduğu gibi en büyük masrafımız insan gücü. Onun dışında ek bir masrafımız yok.
+
+##### Subcap'in gelir kaynakları nelerdir?
+
+Subcap uygulama içi satın alma ile gelir elde ediyor. Yani uygulamayı marketten indirmek ücretsiz ama uygulama içindeki bazı fonksiyonları kullanabilmek için aylık, 3 aylık ya da 6 aylık abonelik almak gerekiyor.
+
+##### Şu an ki deneyim ve birikiminiz ile Subcap'i kurduğunuz ilk güne dönseydiniz neleri daha iyi yapardınız ve neleri yapmazdınız?
+
+Bazı detayların üzerinde çok durduk ve bu yüzden markete çıkmakta biraz geç kaldık. Maalesef MVP mantığı oturtmakta zor olan bir kavram. Bunu anlamakta geç kaldık. Şimdiki aklımız olsa çok daha erken piyasaya çıkıp, mükemmeliyetçilik yapmazdık.
+
+##### Subcap'i kurarken sahip olduğunuz deneyim ve tecrübenin yeterli olduğunu düşünüyor muydunuz?
+
+Subcap’i kurduğumuzda yedi yıldır mobil uygulama pazarındaydık. Ama en önemlisi mobil uygulama bizim hayatımız olmuştu. Store’da çok vakit geçiriyorduk. Müşteri işini bırakıp ürünleşmeye gideli üç yıl olmuştu. O yüzden kendimizi hazır ve motive hissediyorduk. Fakat biraz da yolculuk sırasında öğreniliyor ve gerçekler görülüyor.
+
+İçine girmeden bilemiyorsunuz. Şu da bir gerçektir ki her uygulamanın yolculuğu farklı ve ona özel. Bazı şeyleri önden kestirmek zor.
+
+##### Mobil uygulama pazarına giriş yapmak isteyenlere neler tavsiye edersiniz?
+
+Hacmi çok büyük, yer edinmesi çok zor bir pazar mobil uygulama pazarı. Her geçen gün daha da zorlaşıyor da. Ama bunun yanında müşteri kitlesi de büyüyor. İnsanlar uygulama için artık daha çok para veriyorlar. Özellikle pandeminin çok faydası oldu bu konuda. Analiz bu işin çok büyük bir bölümü bence. “Süper bir fikrim var” ile olmuyor iş. Rakip analizi, piyasa analizi şart. Biraz bütçe hesabı da yapmak lazım, ne kadar dayanabilirim ya da ne kadar dayanabilirim şeklinde. Ama müthiş derya deniz bir alan. Bence cesaret edilip girilmeli :)
+
+##### Yeni başlayan girişimcilere tavsiye edebileceğiniz öğrenme kaynakları nelerdir?
+
+Şu zamanda bu kadar çok kaynakla iş yapamayacak kimse yok. Bu işin tek anahtarı istek. Üzerine çalışacağınız çok saatleriniz olmalı ve isteyerek yapmalısınız. Çalıştıkça ve araştırdıkça hangi kaynakların güzel ve yararlı olduğunu farkedeceksiniz. Ama şunu diyebilirim ki benim özellikle hiçbir şey bilmeden kendimi geliştirmek istediğim bir nokta olduğunda Udemy’den faydalanıyorum. Fikir sahibi olduğumda ise zaten gerisi çorap söküğü gibi geliyor. Bir de Twitter’ı da iyi karıştırmak lazım, zor da olsa çok güzel bilgiler edinebiliyorsunuz.
+
+##### Son olarak bu yazıyı okuyanlara vereceğiniz beş tavsiyeniz neler olurdu?
+
+1- Çalışma şevki
+
+2- Keyif alma
+
+3- Kıyas yapmama
+
+4- Sabır
+
+5- Kabullenme
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# JusTerm: Hukuk öğrencisiyken yaklaşık bir ayda hukuk sözlüğü çıkardı
+
+- Proje: JusTerm
+- Konuşan: Mert Toptaş
+- Tarih: 5 Kasım 2021
+- Adres: https://fikrinhayati.com/blog/justerm-fikrin-hayati-mert-toptas/
+- Ekip: 1 kişi
+- Çıkış süresi: Yaklaşık 1 ay
+- Gelir: Yok, açık kaynak
+- Büyüme: Google Ads
+- Araçlar: Flutter, Firebase, Algolia
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Merhaba ben [Mert Toptaş](https://twitter.com/merttoptas). Yirmi altı yaşındayım, 2020 yılında İstanbul Aydın Üniversitesi Hukuk Fakültesi bölümünden mezun oldum. Mezun olduktan sonra ise yazılım sektörüne geçiş yaptım ve bir yıldır aktif olarak çalışmaktayım. Mobil uygulamalar geliştirmekteyim. Bulunduğum projeler arasında Hopi ve Istegelsin bulunmakta.
+
+##### Yazılıma nasıl başladınız? Avukatlıktan neden Yazılım'a geçiş yaptınız?
+
+Hukuk fakültesi ikinci sınıftayken bir hobi olarak yazılıma başladım. Daha sonrasında hobiyi ilerlettim ve profesyonel olarak yapma kararı aldım. Kararı aldıktan sonra da hukuk eğitimini devam ettirdim. O sıralar önce C# ile masaüstü uygulamaları daha sonrasında mobil uygulama geliştirmeyi devam ettirmiştim. 2020 yılında mezun olduktan sonra Invio şirketinde stajyer Android Geliştirici olarak çalışmaya başlayarak yazılıma profesyonel olarak geçiş yaptım.
+
+Avukatlıktan geçmemin en büyük sebebi avukatlık mesleğinin kendi kişilik yapıma uygun olmamasıydı. En başta ilgimi çekmiyordu. Onun harici çok fazla koşuşturmalar, insanlarla sürekli birebir iletişimde olmak, mesleki tatminin çok olmaması, yaptığım işten zevk almıyor olmam ve en önemlisi kod yazıyor olmaktan çok zevk almamdan dolayı geçiş yaptım. Geçiş yapma kararı verirken tamamen ne istediğime ve kişilik yapıma uygun şekilde hangisinin uygun olduğunu düşünerek karar verdim. Şu an için hiç pişman olmadım, gerçekten de avukatlık bana göre değilmiş. Mesleğimde şu an oldukça mutluyum.
+
+##### Yazılım öğrenmek isteyenlere tavsiyeleriniz nelerdir?
+
+İlk tavsiyem kesinlike yazılım öğrenmekten ve kod yazmaktan keyif alıyorlarsa öğrenmeyi devam etmeleri yönünde. Yazılım öğrenmeye çok kişi heves ediyor ama gördüğüm kadarıyla heves edenlerin çoğunluğu harekete geçmiyor, harekete geçenlerin bir kısmı da ilk karşılaştığı zorlukta bırakıyorlar. Çok azınlığı ise pes etmeden sorunları çöze çöze ilerleyerek öğreniyorlar. Yazılım gerçekten sabırla yaklaşılması gereken uzun bir maraton. Ve maalesef bu maratonun bir sonu da yok. Ne kadar yolda olursanız o kadar iyi ilerlesiniz.
+
+Dİğer tavsiyem ise kod yazmaya başlamadan önce bilgisayarın, sistemin, derleyicinin(compiler) ve kodun nasıl çalıştığının yapısını araştırıp öğrenmeleridir. Gerçekten fark yaratıyor, bir sistemin nasıl çalıştığını anlarsanız onu öğrenmek ve devam ettirmek kolaylaşıyor.
+
+Son olarak ise algoritma konusuna çok ağırlık verilmeli. Algoritma bu işin önemli bir kısmını oluşturuyor. İyi kod yazmak isteyen algoritma becerisini geliştirmeli. Bunun için de bol bol algoritma problemleri çözülmeli. Ben hala çözmeye çalışıyorum ve geliştirdiğini düşünüyorum.
+
+##### JusTerm'den ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+[JusTerm](https://play.google.com/store/apps/details?id=com.merttoptas.engtrhukuksozluk) şöyle ortaya çıktı. Hukuk fakültesindeyken mesleki eğitim olarak hukuk terminolojisi dersi almıştık. Burada bize İngilizce olarak hukuki terimler ve metinlerin okunmasına yönelik eğitim veriliyordu. Özellikle yabancılarla çalışmak isteyen öğrenciler için İngilizce dilekçe okuyacak yazacaklar için oldukça önemli bir dersti. O dersi dinlerken bu materyallere hem hukuk öğrencilerin hem de avukatların rahatça ulaşamadığını, İngilizce bir hukuki metin olsa yararlanacak kaynağın oldukça kısıtlı olduğunu fark etmiştim. Elimde yeterli materyal de vardı.
+
+O sıralarda Flutter popüler olmaya başlamıştı, öğrenip uygulama geliştirmek istiyordum. Ben de bir mobil uygulamayla hem hukuk öğrencilerin hem avukatların uygulama içerisinde hukuki kelimeleri rahatça arayacağı, kendi listesini oluşturabileceği, yeni kelime öğrenecek şekilde alıştırmalar yapabilecek şekilde bir uygulama yapmak istedim. Aslında ilk olarak dersi alırken bir ihtiyaç olduğunu fark etmiştim, daha sonrasında mobil uygulamayla neler yapabileceğimi belirlemiştim.
+
+Uygulamayı geliştirmeden önce veritabanına bütün kelimeleri tek tek giriş yaptım. En uzun iş burada oldu açıkası, elimdeki kaynakları bir araya getirip tek tek hem Türkçe hem de İngilizce anlamlarının veri girişini yaptım. Herhangi bir yerden beslenmedim. Yaklaşık bir aylık geliştirme sürecinden sonra JusTerm ortaya çıktı.
+
+##### JusTerm kaç kişilik bir ekipten oluşmaktadır ve görev dağılımı nasıldır?
+
+Aslında JusTerm’i tek başıma geliştirip yayımladım. Her şeyiyle ben ilgilendim.
+
+##### JusTerm ilk müşterisini nasıl elde etti?
+
+JusTerm’den gelir edecek şekilde bir yapı kurgulamadım. O sebeple hem açık kaynak hem de ücretsiz şekilde uygulamamı yayımladım. Yaklaşık bir senedir yayımda uygulama ve gelir elde etmedim.
+
+##### JusTerm'in geliştirilme sürecinde hangi araçları veya kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+İlk olarak Flutter ile geliştirdim. Dil olarak Dart’ı kullandım. Servis ve veritabanı olarak Firebase kullandım. Firebase cloud functions, cloud store, crashlytic NodeJs, arama yapmak içinde Algolia servisini kullandım. State management için de Getx kütüphanesini tercih ettim ve onu uyguladım.
+
+##### JusTerm'i geliştirirken ve tasarlarken karşılaştığınız zorluklar neler oldu ve bu zorlukları nasıl aştınız?
+
+Sanırım en büyük zorluk tasarım geliştirmekti. Tasarımcı değildim ve tasarımı da kendim yapmam gerekiyordu. Bir geliştirici olarak tasarımı sıfırdan tasarlamak gerçekten zordu. O sebeple biraz sade bir tasarım tercih ettim. Tasarımdan yanı sıra elimdeki yazılı tüm veriyi veri tabanına geçirmek çok uğraştırdı, günlerce sırf bunun için uğraştım diyebilirim. Her birini tek tek girip kontrol etmek oldukça meşakkatli bir işti.
+
+##### JusTerm'i büyütmek için ne tür pazarlama stratejileri uyguladınız? Uyguladığınız pazarlama stratejilerinden ne tür sonuçlar elde ettiniz? JusTerm'in masrafları nelerdir?
+
+Pazarlama olarak Google Play Store’da Google Ads servisini kullandım. Orada daha çok mobil uygulamalarda reklam çıkacak şekilde hukuka ait aramalar yapan kullanıcıların önüne çıkacak şekilde reklam stratejisi oluşturdum. Böylelikle hukuk kategorisinde önlerde çıkmaya başladım en son ilk 10’da diye hatırlıyorum.
+
+##### JusTerm'in gelir kaynakları nelerdir
+
+Maalesef şu an için JusTerm için bir gelir kaynağı bulunmamakta.
+
+##### JusTerm aracılığı ile gelecekte hayata geçireceğiniz fikirleriniz için neler öğrendiniz? Edindiğiniz tecrübeler neler oldu?
+
+Açıkcası uygulama geliştirmeden önce fikir aşamasındayken kesinlikle pazar araştırması yapmak gerektiğini fark ettim. Uygulama geliştirmek gerçekten bir işin küçük kısmı, asıl olay iyi bir pazarlama ve iyi bir reklam stratejisinden geçtiğini fark ettim. Çünkü uygulamanız ne kadar iyi olursa olsun ne kadar az hata veriyor olursa olsun pazar tarafından son kullanıcı açısından bilinmiyorsa, fark edilmiyorsa yani kullanıcıya ulaşamıyorsa bunların bir anlamı kalmıyor.
+
+O sebeple yeni bir fikri hayata geçirmeden önce geliştirme aşamasından önce pazar araştırması yapmak çok önemli.
+
+##### Şu an ki deneyim ve birikiminiz ile JusTerm'i kurduğunuz ilk güne dönseydiniz neleri daha iyi yapardınız ve neleri yapmazdınız?
+
+Uygulamaya reklam eklemiştim, şu an yapacak olsam uygulama içine reklam koymazdım. Çünkü proje çok dar ve niş kitleye hitap ettiği için buradan reklam ile gelir elde etme olasılığı çok çok düşük. Bu sebeple kullanıcı deneyimini daha iyileştirmek adına reklam koymaktan vazgeçerdim.
+
+Uygulama tasarımıyla daha fazla uğraşırdım, daha güncel arayüzleri takip edip daha iyi bir tasarımla çıkacağımı düşünüyorum.
+
+##### JusTerm'i kurarken sahip olduğunuz deneyim ve tecrübenin yeterli olduğunu düşünüyor muydunuz?
+
+Hayır yeterli değildi zaten öğrenciydim, tamamen deneme yanılma projesiydi.
+
+##### Kişilik özelliklerinizin JusTerm'i hayata geçirmeye olan etkisi hakkında ne düşünüyorsunuz?
+
+Hem gözlemci hem sabırsız bir yapım var. İyi gözlem yapıp bir an evvel yapmak isteyen birisiyim. O yüzden çok hızlı şekilde projeyi ortaya çıkardım.
+
+##### Yeni başlayan girişimcilere tavsiye edebileceğiniz öğrenme kaynakları nelerdir?
+
+Açıkcası kendimi çok girişimci olarak görmüyorum, hukuk üzerine bir açıklık görmüştüm ve bunun üzerine bir uygulama yapan bir geliştiriciyim aslında. Bu uygulamadan sonra bir uygulama çıkartmadım, girişimci olarak değil tam zamanlı olarak çalışmaya devam ettiğim için kendimi tavsiye verebilen konumda görmüyorum.
+
+##### Son olarak bu yazıyı okuyanlara vereceğiniz beş tavsiyeniz neler olurdu?
+
+1 - İlki uygulama geliştirmek istiyorlarsa akıllarına ilk gelen fikri uygulamaya döksünler.
+
+2 - Uygulama geliştirmek istiyor ama fikir bulamıyorlarsa var olan fikirler üzerinden gidip deneme yanılma yapsınlar.
+
+3 - Fikir üzerine para kazanma odaklı düşünen var ise ilk önce pazar araştırması yapsınlar.
+
+4 - Yazılım öğrenmeye niyet eden varsa düşünmeden ilk gördüğü yerden öğrenmeye başlasın.
+
+5 - Son olarak kesinlikle keyif aldığınız işi yapın.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# 504 Words: Bütün dünyaya açık uygulamanın tek gideri ayda 15 dolar
+
+- Proje: 504 Words
+- Konuşan: Yusuf Demirci
+- Tarih: 18 Ekim 2021
+- Adres: https://fikrinhayati.com/blog/504-absolutely-essential-words-yusuf-demirci/
+- Ekip: 1 kişi
+- Gelir: Şimdilik yok
+- Gider: Ayda 15 dolar
+- Araçlar: Xcode, Node.js
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Yusuf Demirci, 27 yaşındayım, freelance iOS developer olarak çalışıyorum. Yaklaşık 4.5 senedir iOS geliştirme yapıyorum. Freelancing’den önce Almanya Münih’te bir firmada çalışıyordum. Ondan öncesinde [Martı](https://www.marti.tech/?ref=fikrinhayati.com)’da, ve daha öncesinde ise Turkcell’de [YaaniMail](https://www.yaanimail.com/?ref=fikrinhayati.com) projelerinde görev aldim. Boş zamanlarımda bildiklerimi [Twitter](https://twitter.com/demirciy7/?ref=fikrinhayati.com) ve [Medium](https://demirciy.medium.com/?ref=fikrinhayati.com) hesabımdan paylaşıyorum. Hobilerim her Türk erkeği gibi futbol, arabalar ve mesleğim :))
+
+##### Yazılıma nasıl başladınız?
+
+Lise üç gibi artık hangi bölümü seçmem gerektiğini sorgularken karar verdim. O zamanlar bilgisayar ile çok haşır neşirdim. Sabahtan akşama kadar oyun oynardım. Mesleğimin de en çok sevdiğim şey üzerine olması gerektiğine karar verdim. En çok sevdiğim şeyi sorguladığımda ise önüme bilgisayar çıktı. Bu karar ile tercihimi bilgisayar mühendisliğinden yana kullandım. Lise sonda ise bir C# kitabindakı kodları çalıştırarak terminalde basit bir hesap makinesi yaptım. İlk yazılımım bu oldu. Üniversitede ise alan seçmem gerektiğine karar verdim. Mobilde kendi başıma bir ürün yapıp bunu insanların hizmetine sunabilmem benim mobili seçmemdeki en büyük etken oldu. Aynı zamanda o zamanlar, yani 2015 gibi, cep telefonları artık popülerliğini kanıtlamıştı. Mobilde gelecek olduğunu düşünerek Android geliştirmeye başladım. Akbank’da on ay çalıştıktan sonra sevdiğim bir abimin `iOS developer arıyoruz. Gel seni yetiştirelim` teklifini kabul ederek iOS dünyasına geçmiş oldum.
+
+##### Yazılım öğrenmek isteyenlere tavsiyeleriniz nelerdir?
+
+Bu bir süreç ve sabır işi. Normal hayattaki düşünme tarzımızın dışına çıkıp farklı düşünmek gerekiyor. Bu farklı düşünce disiplinini elde etmek ise sabır istiyor. Bu yüzden belirli bir süre sabır gösterip çalışmak gerekiyor. Bu çalışma sonunda ödülümüz ise sektöre adım atıp güzel firmalarda güzel maaşlara çalışmak oluyor.
+
+##### Uygulamanızdan ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+Uygulamam 504 Absolutely Essential Words kitabının uygulama hali. Bu kitapta günlük hayatta en çok kullanılan 504 İngilizce kelime, bunların anlamları ve örnek cümleleri var. İngilizce eğitimi aldığım zamanlar hocam bana bu kitabı çalışma kitabı olarak verdi ve çok hoşuma gitti. O zamanlar proje fikri arıyordum. Bu kitabın bir uygulaması neden olmasın dedim ve işe koyuldum.
+
+##### Uygulamayı kaç kişi ile birlikte geliştirdiniz ve görev dağılımı nasıldır?
+
+Tek başıma geliştirdim. Zaten şu anda sadece iOS versiyonu var. Çok basit bir backend geliştirmesi gerekiyordu. Onu da ben yaptim.
+
+##### Uygulamanın geliştirilme sürecinde hangi araçları veya kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+iOS geliştirmesini [Xcode](https://developer.apple.com/xcode/?ref=fikrinhayati.com)’da, backend geliştirmeyi ise [VS Code](https://code.visualstudio.com/?ref=fikrinhayati.com)’da yaptım. Backend tarafında [NodeJS](https://nodejs.org/en/?ref=fikrinhayati.com) kullanıldı. Önce ekranlar arası akışı çıkardım. Sonra bunları çok basit bir tasarıma döktüm. Çoğunlukla native component’ler kullandığım için tasarım konusunu oldukça basit tuttum.
+
+##### Uygulamayı geliştirirken ve tasarlarken karşılaştığınız zorluklar nelerdir ve bu zorlukları nasıl aştınız?
+
+Günlük olarak bildirim gönderilmesi gerekiyordu. Bunun için bir backend job’u yazmam gerekiyordu ama backend bilgim yoktu. Basit bir şekilde NodeJS öğrenip bunun geliştirmesini yaptım.
+
+##### Uygulamanız aracılığı ile gelecekte hayata geçireceğiniz fikirleriniz için neler öğrendiniz? Edindiğiniz tecrübeler neler oldu?
+
+Basit fikirlerin bile güzel sunumlarla ne kadar çok kişiye ulaşabileceğini gördüm.
+
+##### Uygulamanız farklı ülkelerde yayınlanmakta mıdır? Ülkemize göre diğer ülkelerde gelir ve kullanıcı durumu nasıl?
+
+Evet tüm dünyada yayınlanıyor. Kullanıcılarımın çoğu İran'dan. Hatta bi ara İran'da elektrik ve internet problemi olmuştu. O hafta aktif kullanıcı sayım yarıya düşmüştü. Gelir oranı ise globale eşit dağılmış vaziyette.
+
+##### Uygulamanızın masrafları nelerdir?
+
+Şu Anda sadece sunucu masrafı var, o da aylık 15 dolar. İsteğe bağlı reklam verilebilir.
+
+##### Uygulamanızın gelir kaynakları nelerdir?
+
+Şu versiyonda bir gelir kaynağı yok. Daha önce bağış alıyordum ve reklamlar gosteriliyordu. Bir sonraki versiyonda tekrar reklam entegre edeceğim. Ondan sonraki versiyonda ise haftalık ve aylık üyelik modeli getireceğim.
+
+##### Mobil uygulama pazarına giriş yapmak isteyenlere neler tavsiye edersiniz?
+
+Hangi alanı seviyorlarsa onunla ilgilensinler. Mobil alanın hâlâ geleceği olduğunu düşünüyorum. Pazar ise çok büyük, bu yüzden yapacakları basit bir uygulama bile güzel bir sunum ile çok iyi kitlelere erişebilir.
+
+##### Son olarak bu yazıyı okuyanlara vereceğiniz beş tavsiyeniz neler olurdu?
+
+Emin olduğunu bildikleri şeyden vaz geçmesinler, güzel şeyler zaman alır sabretmesini bilsinler, kalite odaklı olsunlar, çevresindeki kişileri eğitsinler ki çevrelerinin kalitesi artsın, çok çalışsınlar.
+
+Uygulamayı [buradan](https://apps.apple.com/us/app/504-essential-english-words/id1452101398/?ref=fikrinhayati) inceleyebilir ve indirebilirsiniz.
+
+##### Uygulamanın içerisinden ekran görüntüleri
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-1.jpg)
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-2.jpg)
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-3.jpg)
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-4.jpg)
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-5.jpg)
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-6.jpg)
+
+![](/images/posts/504-absolutely-essential-words-yusuf-demirci/504-absolutely-essential-words-7.jpg)
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Kitapi: Yıllarca ücretsiz verdiler, ilk satışları 9 liralık bir çıkartma oldu
+
+- Proje: Kitapi
+- Konuşan: Hasan Civelek
+- Tarih: 9 Ekim 2021
+- Adres: https://fikrinhayati.com/blog/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/
+- Ne yapıyor: Ücretsiz kütüphane otomasyonu
+- Başlangıç: 2015, şirket 2020
+- Ekip: 2 kişi
+- Gelir: Mağaza, reklamsız kullanım
+- Gider: Yalnızca sunucu
+- İlk satış: 9 TL, bir çıkartma
+- Büyüme: Öğretmenden öğretmene
+- Araçlar: Laravel, yeni sürümde Vue 3
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Öncelikle platformunuzda bize yer verdiğiniz için çok teşekkür ederim. İsmim [Hasan Civelek](<https://twitter.com/hcivelek?ref=fikrinhayati>). Rizeliyim. 2001 [Karadeniz Teknik Üniversitesi](<https://www.ktu.edu.tr/?ref=fikrinhayati>) Elektrik-Elektronik Mühendisliği mezunuyum. 20 yıldır profesyonel olarak yazılım sektöründe [PHP](<https://www.php.net/?ref=fikrinhayati>) üzerine çalışmaktayım.
+
+##### Yazılıma nasıl başladınız?
+
+Ortaokul son sınıftayken (1993) İstanbul'a gelmiştim. Burda dayımla tanıştım. Mağazasındaki bilgisayarları bana gösterdi. Ticari bir yazılım kullanıyordu. Yanında çalışan bir eleman aynı zamanda programcıymış. Onun bana verdiği [GW Basic](<https://tr.wikipedia.org/wiki/GW-BASIC?ref=fikrinhayati>) kitabı ve [Q-Basic](<https://tr.wikipedia.org/wiki/QuickBASIC?ref=fikrinhayati>) CD'si ile yazılım dünyasına girmiş oldum.
+
+##### Yazılım öğrenmek isteyenlere tavsiyeleriniz nelerdir?
+
+Tavsiye verecek konumda değilim ancak bir kaç tespitimi paylaşayım.
+
+Yazılım öğrenmenin yaşı olmadığını öğrendim. Kırk yaşında yazılıma başlayıp altı yıl içerisinde güzel bir konuma gelenler var. PHP'yi kitaplarından öğrendiğim Hakkı abi (Dr. Hakkı Öcal) bu kitapları 50'li yaşlarında yazmıştı.
+
+Kendi mesleğiniz yazılım öğrenmenize mâni değil. Doktor olup, polis olup, avukat olup yazılım öğrenen ve yazanlar var. Hakkı abi buna da güzel bir örnek. Kendisi yıllarca Türkiye'de yazı işleri müdürlüğüne kadar gazetecilik yapmıştı. Sonra ABD'de profesyonel olarak yazılımcı oldu, üniversitelerde ders verdi.
+
+Yazılım öğrenmek için kursa gitmek şart değil. Yirmi yıl önce internet bu kadar gelişmemişken, YouTube, [Laracasts](<https://laracasts.com/?ref=fikrinhayati>), [PHPUzem](<https://phpuzem.com/?ref=fikrinhayati>) gibi platformlar yokken programcılığı kitaplardan öğrenebiliyorsak şimdi hayli hayli öğrenebiliriz. Kurs bana daha çok spor yapamayıp, spor kulübüne para verince spor yaparım diye düşünmek gibi geliyor. Ama bu ifadelerim kurslar tamamen kullanışsız, faydasız diye anlaşılmasın. Eğer yukarıda saydığım kaynaklarda ilgilendiğiniz programlama diline dair aradığınızı bulamıyorsanız ve bunun bir kursu varsa o zaman deneyebilirsiniz. Ben de böyle yaptım. 2010'da iOS programlamaya girmek istedim. Yıllardır web çalışan biri olarak zorlandım. Daha doğrusu işin ABC'sini bilememek beni zorladı. Sıfır tecrübeyle kopyala yapıştır yaparak ilk uygulamamı (TGRT-FM) yayına aldım. O zamanlar iOS için yeterli Türkçe kaynak yoktu. Yabancı kaynaklardan da yeterince faydalanamıyordum. Çareyi kursa gitmekle buldum. İşin temellerini öğrendiğimde gerisi çorap söküğü gibi geldi. On yıl sonra şimdi Javascript dünyasına giriş yaptığımda kursa ihtiyaç duymadım. Çünkü artık yüzlerce yerli yabancı kaynak var.
+
+##### Kitapi ilk girişiminiz mi? Varsa önceki girişimlerinizden bahsedebilir misiniz?
+
+Kitapi'den önce de bazı denemelerimiz oldu. 2008 idi sanırım. Pixi diye bir yazılım hazırlamıştık. Bununla kendi web sitenizi kod yazmadan oluşturabiliyor, içerisindeki üç-dört temadan birini seçip sitenizi özelleştirebiliyordunuz. [Wordpress](<https://wordpress.com/tr/?ref=fikrinhayati>) gibi ama çok daha amatördü ayrıca kod indirilmiyor, kendi sunucumuzda çalışıyordu. "Kobilere web sitesi zorunluluğu geldi" haberleri üzerine Pixi'yi bölümlere ayırdık. PixiKobi, PixiHobs (Her Okula Bir Site) gibi alt projeler çıkardık. Bunlardan bilhassa okul siteleri iyi gidiyordu. Çok cüzi, komik denebilecek bir ücret alıyorduk. Okulların zaten maddi imkanları yoktu. Neyse ki okul domainleri -k12.tr- 5 TL gibi ucuz bir fiyata satılıyordu. O yüzden müdürleri ikna etmem kolay oluyordu. Bir süre sonra MEB okullara 5 MB ücretsiz hosting alanı ve meb.k12.tr altında ücretsiz [subdomain](<https://tr.wikipedia.org/wiki/Alt_alan_ad%C4%B1?ref=fikrinhayati>) vermeye başlayınca müdürler oraya gitti. :) Pixi de hayal oldu.
+
+##### Kitapi'den ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+Kitapi 2015'de ihtiyaçtan ortaya çıktı. Kitapi projesindeki ortağım ve kuzenim [Sefa Avcılar](<https://twitter.com/sefavcilar?ref=fikrinhayati>) -kendisi öğretmendir- okulundaki kütüphaneyi ayağa kaldırmak istiyordu. Bunun için bir yazılım yapabilir miyiz diye sormuştu. Daha önceki görev yerlerinde de ufak tefek yazılım ihtiyacı olduğunda ben de yardım etmeye çalışmıştım. Bu kez acele etmemesini söyledim, belki daha büyük bir şey yazarız, sadece onun okulunu değil başka okulların da, hatta halk kütüphanelerinin de ihtiyacını görürüz diye düşündük. Çünkü kısa bir süre önce Gönen'deyken ilçe kütüphanesinde bir kitap sormuştum ve görevli kadın, önünde bilgisayar olduğu halde raflardan kendim bakmam gerektiğini söylemişti. Kitaplar bilgisayara kayıtlı değildi. Muhtemelen pahalı olduğu için herhangi bir yazılım kullanmıyorlardı. İşte bu iki olay üst üste gelince belki bu ihtiyaçları temel ölçüde giderecek ve herkesin erişebilmesi için ücretsiz olacak bir yazılım hazırlarız diye düşündük. Böyle ortaya çıktı. Ticari bir proje değildi yani.
+
+<p align="center">
+
+![Kitapi Kurucuları: Sefa Avcılar, Hasan Civelek](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/hasan-civelek-sefa-avcilar.jpeg "Kitapi Kurucuları: Sefa Avcılar, Hasan Civelek")
+
+> _Kitapi Kurucuları: Sefa Avcılar, Hasan Civelek_
+
+</p>
+
+##### Kitapi kaç kişilik bir ekipten oluşmaktadır ve görev dağılımı nasıldır?
+
+Kitapi iki kişilik bir ekipten oluşuyor. Ben yazılım tarafına bakıyorum, Sefa Bey de destek ve iş geliştirme tarafına bakıyor diye özetleyebiliriz. Kitapi ticari bir girişim olmadığından gönüllü olarak bu işi yapıyorduk. Zaman zaman başka arkadaşlarımızdan da destek aldık. Örneğin Android uygulaması nasıl yazılır bilmediğimiz için bu işi aynı işyerinde çalıştığımız arkadaşlarımızdan rica etmiştik ve sağolsunlar ücret talep etmeden hem telefon hem de tablet uygulamalarını hazırlamışlardı. Bu uygulamaları zamanla güncelleyemediğimiz için her iki platformdan da kaldırıldılar maalesef. İnşallah tekrar oluşturacağız.
+
+![Gönüllü Android geliştiricimiz Murat Korkmazoğlu](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-gonullu-gelistirici-murat-korkmazoglu.jpeg "Gönüllü Android geliştiricimiz Murat Korkmazoğlu")
+
+> _Gönüllü Android geliştiricimiz Murat Korkmazoğlu_
+
+##### Kitapi ilk müşterisini nasıl elde etti?
+
+Bundan önce şunu ifade edeyim. Biz Kitapi'yi 2015'te gönüllü, ücretsiz bir proje olarak başlattık. Kısa bir sürede bilhassa okullardan teveccüh olunca zamanla kaynaklarımız yetmemeye başladı. Herhangi bir yerden ödeme de almıyorduk. Zaten istesek de resmi olarak alamazdık. Çünkü bir şirket değildik. Ama hedefimiz şirket kurmaktı. Dolayısı ile sadece sponsor arayışında bulunduk ilk yıllarda. Sağolsun kütüphanecilikle ilgili bazı firmalar bize küçük çapta sponsor oldular. Biz de onların ücretsiz yazılım çözümü olduk :) Profesyonel rakiplerimiz yıllık 10.000 TL gibi fiyatlar isterken biz hiç para talep etmiyorduk. Bu da pek çok müşterinin işine geliyordu. Biz nihayet 2020'de kendi şirketimizi kurabildik. Daha doğrusu bir teknoloji şirketi kurduk ve Kitapi bu şirketin ürünlerinden biri oldu. Kitapi'nin mağazasından alışveriş yapan ilk müşterimiz Hatay'dan Metin beydi. Kitapi sticker'i almıştı.
+
+![İlk Sipariş](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-ilk-siparis.jpeg "İlk Sipariş")
+
+> _Kitapi'nin İlk Siparişi_
+
+##### Kitapi'nin geliştirilme sürecinde hangi araçları veya kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Kitapi'yi [Laravel PHP Framework](<https://laravel.com/?ref=fikrinhayati>) ile kodladık. 2020'de kurduğumuz kendi şirketimiz olmakla beraber aslında on beş yılı aşkın bir süredir zaten bir teknoloji firmasında yazılım geliştirici ve direktör olarak çalışıyorum. Bu firmada uzun yıllardır [Zend PHP Framework](<https://www.zend.com/?ref=fikrinhayati>) kullanıyorduk. Şirkette dahil olduğum ekip Ar-Ge ekibi olduğu için yeni bir şey denemek genelde bizim ekibe nasip oluyordu. Kısa bir süre beraber çalıştığımız Türkiye'de PHP kullanıcılarının yakından tanıdığı [Emir Karşıyakalı](<https://twitter.com/EmirKarsiyakali?ref=fikrinhayati>) bize sık sık Laravel'i övüyordu :) Övdüğü kadar da varmış. İncelediğimde çok beğendim ve bir projede kullanmak istedim. Çalıştığım şirket kendi projelerimizi de geliştirmemize imkan veren, bunun çalışanların ve şirket know-how'unun gelişmesinde önemli rol aldığına inanan bir felseye sahip olduğu için Laravel'i Kitapi projesinde kullandım. Böylece kendimize bir proje çıkartırken çalıştığımız şirkete de yeni bir framework yeteneği katmış olduk. Geçen altı sene içerisinde çalıştığımız şirketteki yeni projelerin hemen hepsi Laravel ile yazıldı.
+
+Tabi Laravel'i yeni öğrendiğimiz için Kitapi'de çok acemilik yaptığımız yerler oldu. O nedenle yeni sürümünü bir süredir yazmaya gayret ediyoruz. Yeni sürümde [Laravel 8](<https://laravel.com/docs/8.x/releases?ref=fikrinhayati>) + [VueJS3](<https://vuejs.org/?ref=fikrinhayati>) frameworklerini kullanıyoruz. Backend ve Frontend yapılarını birbirinden ayırdık.Yeni sürümde çoklu dil desteği sunuyoruz. Backend API tabanlı geliştirildiği için mobil uygulamalarımızı hazırlarken bize büyük kolaylık sağlayacağını düşünüyoruz.
+
+![Kitapi kodlarken: Aslında bir video röportaj sırasında kodluyormuş gibi yaparken.](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-kodlarken.jpeg "İlk  Kitapi kodlarken: Aslında bir video röportaj sırasında kodluyormuş gibi yaparken.")
+
+> _Kitapi kodlarken: Aslında bir video röportaj sırasında kodluyormuş gibi yaparken._
+
+##### Kitapi'yi geliştirirken ve tasarlarken karşılaştığınız zorluklar neler oldu ve bu zorlukları nasıl aştınız?
+
+İlk sürümde fazla bir problemle karşılaşmadık. Hem yeni bir framework öğrenmenin verdiği heves, hem de o zaman diğer işlerimizin çok yoğun olmaması hızlıca geliştirip yayına çıkmamızı sağladı. Kütüphanecilik pek bilmediğimiz bir alan olduğu için profesyonel kütüphaneci tanıdıklarımızdan bilgi aldık. [Dewey](<https://tr.wikipedia.org/wiki/Dewey_Onlu_S%C4%B1n%C4%B1flama_Sistemi?ref=fikrinhayati>) kategori sistemini öğrendik. Bunu projemize uyguladık. Fakat "Kitapi profesyonel bir kütüphane yazılımıdır" diye bir iddiamız hiç olmadı. Çünkü profesyonel kütüphane yazılımları sadece kütüphanecilere yönelik hazırlanıyordu. Biz herkesin kullanabileceği ve çok temel fonksiyonları yerine getirebilecek bir yazılım hazırlamak istedik. Kitaplar kaydedilsin, üyeler kaydedilsin, kim hangi kitabı almış, bu takip edilebilsin. Asıl üç temel fonksiyon bunlar idi bizim için. Tabi bunun dışında pek çok özellik daha ekledik. Bazı ufak tefek özellikler kullanıcıların talepleri doğrultusunda geldi. Mesela okullarda teslim edilmeyen kitaplar büyük sorun oluyordu. Bunların kimlerin elinde olduğu, bu öğrencilerin hangi sınıflarda olduğu gibi bir liste gerekiyordu. Biz normalde üye bilgisi tutuyorduk ama bunun yanısıra sınıf ve numara bilgisi de tutmaya başladık. Sınıfları her sene bir artırabilecek bir buton koyduk, vs. Tabi bu fonksiyonlar okul dışındaki üyeler için anlamsız oluyordu ama Kitapi'yi kullanan kitlenin büyük bir çoğunluğu okullar olduğu için bunları Kitapi'ye katmak bizim için değerliydi.
+
+Karşılaştığımız bir diğer zorluk da bazı öğretmenlerin her sene, eski verileri silmek istemesi. Bunlar bizim için önemli verilerdi. Bu veriler Milli Eğitim Bakanlığında bile yok :) Biz Korona öncesi son iki yılda Kitapi Karnesi diye bir rapor verdik her üyeye. O raporda öğrenci olan üyeler kendi kitap okuma istatistiklerini görebildiği gibi, şubesinde, sınıfında, okulunda, ilçesinde ve ilinde ortalamanın neresinde olduğunu da görebiliyordu. Öğretmenler bu karneleri çıktı alıp öğrencilerine verebiliyordu. O nedenle bu bilgilerin kaybolmaması için öğretmenlere -daha doğrusu kütüphane sorumlularına- eski verileri silmemeleri gerektiğini anlatmaya çalışıyorduk.
+
+![2016 Eğitim Teknolojileri Zirvesi, Ankara](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-anlatiyoruz.jpeg "2016 Eğitim Teknolojileri Zirvesi, Ankara ")
+
+> _2016 Eğitim Teknolojileri Zirvesi, Ankara_
+
+##### Kitapi'yi büyütmek için ne tür pazarlama stratejileri uyguladınız? Uyguladığınız pazarlama stratejilerinden ne tür sonuçlar elde ettiniz?
+
+Aslında bu konuda pek bir çaba harcamadık. Çünkü şirket değildik, bir sermayemiz, bütçemiz yoktu. Kulaktan kulağa, öğretmenden öğretmene duyularak Kitapi kitlesi büyüdü. Buna ek olarak kendi kişisel bloglarımızda reklamlarımızı yaptık. İlk başlarda Facebook'a da reklam verdiğimizi hatırlıyorum. Bunun dışında bir çabamız olmadı. Çünkü çok büyük bir kitleyi Kitapi'yi kullandırmaya kalktığımızda sunucu kaynakları yeterli gelmiyor bizim cebimizden çıkan maaliyet artıyordu.
+
+Ayrıca zaman zaman çeşitli davetler geliyordu. Buralarda Kitapi'yi tanıtarak kitlemizi büyütmeye çalışıyorduk. Örneğin 2016'da Ankarada Eğitim Teknolojileri Zirvesi'ne katıldık. Yine 2016'da Bilişim Yıldızları'nın düzenlediği yarışmada Girişimci / Sosyal Sorumluluk kategorisinde 1’inci olup ödül aldık. Daha sonra Marmara Üniversitesi'nde düzenlenen kütüphanecilikle ilgili bir etkinlikte yine Kitapi'yi tanıtma fırsatı bulduk.
+
+![Bilişim Yıldızları 2016](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-odul-aldi.jpeg "Bilişim Yıldızları 2016")
+
+> _Bilişim Yıldızları 2016_
+
+##### Kitapi'nin masrafları nelerdir?
+
+Hâlihazırda yayında olan Kitapi'nin sunucu masrafı dışında düzenli bir masrafı yok. Korona nedeniyle okullar ve okul kütüphaneleri de eski randımanıyla faaliyet göstermedikleri için iki yıldır Kitapi'de fazla bir hareketlilik de yoktu. Bu sene okullar açıldığı için eski hareketli günlerimize -en azından %50'sine- döndük. Marka tescili, yıllık domain kaydı vs gibi çok tutmayan ya da bir seferlik masraflar da var elbet. Domain deyip geçmeyelim; henüz altından kalkamadığımız, ilerde olabilecek bir masraf daha var: kitapi.com. Bu domain biz projeye başladığımızda başkası tarafından kullanılıyordu. İçinde bir şey yoktu ama biri satın almıştı. Şimdi bir iki yıldır satışta ve 4.300 $ gibi bir fiyatı var. Bunu alacak durumda olduğumuzda almayı düşünebiliriz. Mevcut masrafları kendi şirketimiz diğer projelerden elde ettiği gelirlerle karşılıyor. Kitapi'den elde ettiğimiz gelirler de yardımcı oluyor.
+
+Ekibi anlatırken iş tanımlarını yapmıştık. Burada ne Sefa Bey, ne de biz herhangi bir ödeme, kendi kurduğumuz şirketten maaş vs almıyoruz. Sefa Bey zaten resmi olarak bizle çalışamıyor memuriyetinden dolayı. O hala %100 gönüllü olarak destek oluyor. Biz de günlük mesaimizin dışında haftanın hemen her günü en az iki-üç saat de olsa projenin yeni sürümünü kodluyoruz. Kurduğumuz şirket de fedakârlık yapıyor. Vergilerini ödüyor, diğer işlerinden gelen kaynaklarla Kitapi'yi finanse ediyor.
+
+##### Kitapi'nin gelir kaynakları nelerdir?
+
+Kitapi'de bir online mağazamız var. Buradan üyeler kitaplara yapıştırmak üzere etiket kağıdı sipariş verebiliyor ya da Kitapi'deki reklamları bir aylığına, üç aylığına ya da bir yıllığına kaldırmak için ücret ödeyebiliyorlar. Son iki-üç yıldır hiç olmadı ama sponsorluk karşılığı da kaynak elde edebiliyoruz zaman zaman. Kitapi'deki mevcut reklam alanlarından ise çok cüzi bir gelir geliyor.
+
+##### Kitapi aracılığı ile gelecekte hayata geçireceğiniz fikirleriniz için neler öğrendiniz? Edindiğiniz tecrübeler neler oldu?
+
+İki önemli tecrübe var.
+
+1. Hiçbir hizmeti tamamen ücretsiz vermemek lazım :) Bunu sadece kaybettiğimiz maddi imkân potansiyeli olarak söylemiyorum, bazı insanlar ücretsiz olan bir şeyin kıymetini bilemiyorlar maalesef. Genelde Kitapi için hep teşekkür aldık ama bulup da bunayanlar da arada çıkabiliyor. Öte yandan bir hizmeti sürdürülebilir hale getirmek istiyorsak az da olsa bir ücret talep etmeliydik. Bu konuda çok ikaz aldık. Yine de bir şekilde ödeme almanın yolunu açtık mağaza ile.
+
+2. İlk günden globale oynamak lazım. Yani en azından çoklu dil desteği sunup girişimi yurt dışına açmak lazım. Yurt dışında projeleri desteklemek için can atan kitleler var. Ülkemizde de bu kültür gelişiyor. Biz şimdi global sürümü yazmak için uzun bir süredir uğraşıyoruz. Daha bir de kitleye ulaşmak için ter dökeceğiz.
+
+##### Şu an ki deneyim ve birikiminiz ile Kitapi'yi kurduğunuz ilk güne dönseydiniz neleri daha iyi yapardınız ve neleri yapmazdınız?
+
+İlk güne dönebilseydik, tabi ki birinci olarak Kitapi'yi az da olsa bir ücretle sunardık. İkincisi, Kitapi iki ayak üzerinde ilerleyecekti aslında. Son kullanıcı (yani üyeler) ve kütüphane sorumluları. Biz sadece kütüphane sorumluları perspektifinden süreci götürebildik. Üyeler Kitapi'ye girince bir sosyal platforma girmiş gibi olacaklardı. Diğer üyeleri takip edip, onların okuduğu kitaplara yorum yazabileceklerdi. Kendi mesajlarını paylaşabileceklerdi. Bu hamlemizi aslında yaptık. Fakat Türk mevzuatına takıldık. Kitapi'de şimdiki Twitter -ya da eskilerin FriendFeed'i- gibi bir bölüm vardı. Bu bölümü iptal etmek zorunda kaldık. Çünkü okulda sosyal medya kullanımı problem oluşturuyordu. Birazda bundan, üyelerin olduğu kısmın üstüne gidemedik. Bunu nasıl düzeltebilirdik?; "okul" kavramını çok ortaya atmasaydık belki olabilirdi. Bir kütüphane yazılımından çok bir sosyal platform olarak çıksaydık gerisi kullanıcıların insiyatifine kalmış olacaktı. Bunu yapamadık ama blog özelliği sunduk. Bunu mesela daha da geliştirebilirdik, insanlara bloglarını farklı temalarla zenginleştirebilmesini sağlayabilirdik. Bu yönlerimizi çok zayıf bıraktık.
+
+![Kitapi Karnesi](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-karnesi.jpeg "Kitapi Karnesi")
+
+> _Kitapi Karnesi_
+
+![Kitapi Karnesi İstatistiği](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/kitapi-istatistik.jpeg "Kitapi Karnesi İstatistiği")
+
+> _Kitapi Karnesi İstatistiği_
+
+##### Kitapi'yi kurarken sahip olduğunuz deneyim ve tecrübenin yeterli olduğunu düşünüyor muydunuz?
+
+Yazılım anlamında evet, yeterliydi. Ancak ilk günden "ticari bir girişim" olabilecek projeyi biz yıllarca bu potansiyelden mahrum olarak ilerlettik. Bu konuda tecrübemiz yeterli olmaktan öte hiç yoktu.
+
+![Sefa Öğretmen kütüphanesini Kitapi'ye kaydediyor.](/images/posts/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/sefa-avcilar-ogretmen.jpeg "Sefa Öğretmen kütüphanesini Kitapi'ye kaydediyor.")
+
+> _Sefa Öğretmen kütüphanesini Kitapi'ye kaydediyor._
+
+##### Kişilik özelliklerinizin Kitapi'yi hayata geçirmeye olan etkisi hakkında ne düşünüyorsunuz?
+
+Ortağım Sefa Bey, aktif bir öğretmendir. Daha evvel Van'ın bir köyünde ilk vazifesini yaparken de rahat durmaz, orada yapabileceği ne varsa yapardı. Yolu teknolojiyle kesiştiğinde de ben yardımcı olurdum. Onu tetikleyen unsur aktif bir öğretmen olmasıydı. Beni tetikleyen şey de okullarımızın ve kütüphanelerimizin bilgisayar ve internet alt yapısına sahipken bunları etkin kullanamaması oldu. Bizim okullarımız profesyonel sayılabilecek bir hizmete sırf pahalı diye ulaşamıyordu. Biz bunu yapıp sunabilecek potansiyele sahiptik ve neden olmasın deyip yaptık. Yani aracımızla uzak bir yere gidiyorduk, neden aynı yere giden başka birini de ücretsiz olarak götürmeyelim gibi bir hissiyat.
+
+##### Yeni başlayan girişimcilere tavsiye edebileceğiniz öğrenme kaynakları nelerdir?
+
+Biz henüz ticari açıdan başarılı bir girişimci değiliz. Ama yine de edindiğimiz tecrübelerden bir kaçını söylemek istiyorum.
+
+Birincisi girişimci arkadaşlarımız "sermaye" kavramını iyice öğrenmeliler. Az olsun çok olsun farketmez. Resmi bir şirket olsun olmasın farketmez. Ortaya 1.000 TL de olsa bir sermaye koyup işlerini bununla yürütmeye ve bir dönemin sonunda bu sermayenin yerinde durup durmadığına bakarak ilerleyişlerini takip etmeye çalışsınlar. Sermayeleri olur da bitmeye yüz tutunca vazgeçmeyip üzerine ekleyip yola bir süre daha devam etsinler. Bir kaç arkadaş beraber girişiyorlarsa hepsi bu sermayeye ortak olup bütün masraflar burdan harcansınlar.
+
+İkinci tavsiyemiz; eğer yazılım üzerine bir girişim yapıyorlarsa sadece ana fonksiyonlara odaklanıp bir an önce yayına almaya baksınlar. Biz Kitapi'de bunu yaptık ve memnunuz. Fakat bir şekilde içinde olduğumuz başka başka girişimlerde sırf bütün modüller mükemmel olsun, en ufak ayrıntı t=0 anında bile devrede olsun gibi zorlayıcı unsurlarla boğuşmaktan, detaycılıktan o projelerin hayata geçemediğine de üzülerek şahit olduk. Bundan çok daha fazla tecrübeyi yaşamışlardan bizzat öğrenebilirsiniz. Mesela [Fırat Demirel](https://twitter.com/firatdemirel?ref=fikrinhayati)'in Geleceği Görenler kitabı çok güzel örnekler içeriyor. Tavsiye ederim.
+
+##### Son olarak bu yazıyı okuyanlara vereceğiniz beş tavsiyeniz neler olurdu?
+
+Biz tavsiye verecek kıymette kişiler değiliz. Her soruya cevap vermek lazım olduğundan yukarıdaki cevapları vermiş bulunduk :) Hülasa gayret etmeliyiz, çok çalışmalıyız ama gerisi nasip işi. Olmayınca çok üzülmemeliyiz.
+
+Bize bu fırsatı verdiğiniz için teşekkür ederiz. Sayenizde kendimiz için de geleceğe bir mesaj bırakmış olduk. Sevgiler.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Koin: Yalnızca kendi sosyal medya hesaplarında paylaşıp 2 yılda 6.300 indirme aldılar
+
+- Proje: Koin
+- Konuşan: Göksel Köksal
+- Tarih: 2 Eylül 2017
+- Adres: https://fikrinhayati.com/blog/koin-uygulamasi-fikrin-hayati-roportaji-goksel-koksal/
+- Ekip: 2 kişi
+- Büyüme: Sosyal medya
+- Araçlar: Swift, Xcode, Realm, Sketch
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Merhaba ben Göksel. Yazılım geliştiriciyim ve 5 senedir iOS platformunda geliştirme yapıyorum. Çalıştığım şirketi ilk 1 sene ikna etmek zor olsa da çıktığı günden beri Swift yazıyorum. Yazılım mimarisi ve temiz kod konusunda [yazmayı severim](https://medium.com/@gokselkoksal). Bilkent Üniversitesi Bilgisayar Mühendisliği mezunuyum. Ankara’da Mobil Atölye ve İstanbul’da Monitise’da (eski Pozitron'da) çalıştıktan sonra 6 ay önce evlenerek Dublin’e taşındım ve Verizon’da çalışmaya başladım.
+
+##### Fikrinizden bahsedebilir misiniz?
+
+Bizim fikrimiz basit bir döviz kuru çevirici. İsmi [Koin](https://itunes.apple.com/us/app/koin-simple-currency-converter/id1057039641), hemen şu an App Store’dan indirebilirsiniz. İnanılmaz yenilikçiyiz gibi bir iddiamız kesinlikle yok. Mütevazi ve ufak ama bir o kadar da güzel gözüken ve kullanışlı bir uygulama yapmaktı amacımız. Bunu da başardığımızı düşünüyorum. Kısaca; Koin ile çok kullandığınız döviz kurları arasında hızlıca çeviri yapabiliyorsunuz. Kur değerleri saatlik olarak güncelleniyor ve cihazınızda saklanıyor. Bu sayede yurtdışında internet paketinizin olmadığı bir ortamda bile saklanmış en güncel değerlere göre döviz çevirisi yapabiliyorsunuz. Hedef kitlemiz de çok seyahat ve alışveriş eden, farklı kurlarla ile uğraşan insanlar tabi ki.
+
+Kendi sosyal ağlarımızda paylaşmak dışında bir marketing aktivitemiz olmadı. Aşağı yukarı 2 sene içerisinde 6300 indirilme aldık. Henüz 5 yıldız dışında bir değerlendirme aldığımız olmadı markette. (Hayır, hepsi tanıdık değil.)
+
+##### Fikri kaç kişi ile birlikte geliştirdiniz ve kimler hangi pozisyonda yer aldı?
+
+Tasarımı [Ebru](https://dribbble.com/ebruhu), geliştirmeyi ben yaptım. Ebru benim ilkokul arkadaşım. Lise ve üniversiteyi aynı yerlerde okuyamasak da son 6 aya kadar aynı şirketlerde çalışıyorduk. Şu anda da eski şirketim olan Monitise'da tasarımcı olarak çalışmaya devam ediyor.
+
+##### Fikrin planını nasıl yaptınız, bitiş tarihlerini belirlerken nelere dikkat ettiniz? Bitiş tarihleri nelerdi?
+
+Bir akşam Ebru ile yemek yerken ufak uygulamalar geliştirip milyoner olmak istediğimi söyledim. Ona da mantıklı gelince…
+
+Milyoner kısmı hariç gerçekten bu şekilde oldu. O anda aklımda önceden bir kaç sayfasını çizdiğim bir döviz çevirici vardı. Başlangıç için güzel olacağını düşündük ve başladık. Hatırladığım kadarıyla 3-4 ay sürede bitirebileceğimizi öngörmüştük ama herhangi bir bitiş tarihi belirlemedik. Ürün geliştirme yaşayan bir süreç olduğu için daha kısa vadeli hedefler koymayı tercih ettik.
+
+##### Fikrinizde görev takibi ve görev paylaşımı için hangi servisleri veya araçları kullandınız?
+
+Tüm projeyi Trello, Dropbox ve Telegram üzerinden yürüttük diyebilirim.
+
+##### Fikrin tasarım/geliştirme sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Döviz kurları için [currencylayer](http://www.currencylayer.com).
+
+Tasarım için [Sketch](https://www.sketch.com/).
+
+Geliştirme içinse tabi ki [Xcode](https://developer.apple.com/xcode/) ve [Swift](https://developer.apple.com/swift/).
+
+Kullandığım kütüphaneler:
+
+- [Alamofire](https://github.com/Alamofire/Alamofire)
+- [SwiftyJSON](https://github.com/SwiftyJSON/SwiftyJSON)
+- [DateTools](https://github.com/MatthewYork/DateTools)
+- [FLKAutoLayout](https://github.com/floriankugler/FLKAutoLayout)
+- [GKValidator](https://github.com/gokselkoksal/GKValidator)
+- [iRate](https://github.com/nicklockwood/iRate)
+- pop
+- [PromiseKit](https://github.com/mxcl/PromiseKit)
+- [Realm](https://realm.io/)
+
+Dışardan kullandığım kütüphaneler konusunda biraz hassasım. Birşeyi kendim yazmak bana çok zaman kaybettirmeyecekse genellikle kendim yazmayı tercih ediyorum. Her kütüphane kendi kısıtları ile beraber geliyor ve genellikle sadece ufak bir kısmı kullanılıyor. Xcode ve Swift versiyon değişikliklerinde kütüphanenin güncellenmeme ihtimali de tam bir kabus. Bu nedenle “gerçekten” ihtiyacım olduğuna inanmam gerekiyor eklemeden önce. Paylaştığım liste uzun gibi gözükse de hepsi bu değerlendirmeden geçmiş kütüphaneler.
+
+##### Fikri geliştirirken ve tasarlarken karşılaştığınız en büyük zorluk ne oldu?
+
+Tam zamanlı bir işte çalışıyorsanız akşam eve gelip uzanmak, Dota oynamak, film seyretmek çok tatlı geliyor. En çok zorlandığımız nokta bu fiziksel yorgunluğa rağmen motivasyon bulabilmek olmuştur herhalde. Yaptığınız üründen keyif almıyorsanız bu çok mümkün değil bence.
+
+Bir de ben tasarım konusunda biraz hassas bir adamım. Ebru’ya biraz bela olmuş olabilirim bu süreçte. :) Karşınızdaki ile doğru iletişim kurabildikten sonra zor beğenmek bence bir artı bir haline geliyor. Ebru övgüyü seven ama aynı zamanda geri bildirimi de güzel göğüsleyen bir tasarımcı. Bu nedenle sonunda hep ikimizin de içine sinen tasarıma ulaşabildik.
+
+##### Bu fikir aracılığı ile gelecekte hayata geçireceğiniz fikirleriniz için neler öğrendiniz? Edindiğiniz tecrübeler neler oldu?
+
+Uygulamayı markete göndermeden önce bir “analytics” ürünü entegre etmediğim için baya pişmanım. Bu çok önemli ama beni çok sıkan ve yapmak istemediğim birşeydi zamanında.
+
+Yeterli populariteniz ve “marketing” ağınız yoksa ağzınızla kuş da tutsanız parayla uygulama satamıyorsunuz. Bu tarz ufak uygulamalarda en fazla reklam veya “in-app purchase” gidebileceğini öğrendim.
+
+##### Bu tarz projeler geliştirmek ve yer almak isteyen kişiler için neler tavsiye edersiniz?
+
+Şu ana kadar markete herhangi bir uygulama koymadıysanız bu iş gözünüzde büyümesin. Çok ufak da olsa sizi heyecanlandıran bir fikriniz varsa hayata geçirin. En fazla 6 ay sonra markette bir uygulamanız olur ve en azından tecrübe edinmiş olursunuz. Kimse beğenmezse CV’nize yazarsınız. “Bizde tasarımcı arkadaş yok ama” diyorsanız da pintilik yapmayın, freelance çalışan biriyle anlaşın. Düşündüğünüz kadar büyük paralar ödemezsiniz.
+
+##### Fikrinizin sürecini adım adım özetleyebilir misiniz? (Bonus Soru)
+
+- Örnekleme (Prototyping): Bu kısım çok önemli. Ürünün kullanılabilirliğini test etmek için sadece bir kağıda ihtiyacınız var. Telefon büyüklüğünde birkaç kağıda aklınızdakini çizin ve test edin. Mesela: [Travellr Paper Prototype](https://www.youtube.com/watch?v=_5FGeSQ7DBU)
+- Tasarım <-> Geri Bildirim
+- Geliştirme <-> Kullanıcı Testi (Tasarım Güncelleme)
+- Market!
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Wordgraphy: 225 bölümlük oyunu tek başına 3 ayda yaptı
+
+- Proje: Wordgraphy
+- Konuşan: Alper İskender
+- Tarih: 31 Ağustos 2017
+- Adres: https://fikrinhayati.com/blog/wordgraphy/
+- Ekip: 1 kişi
+- Çıkış süresi: 3 ay
+- Araçlar: GameSalad, Sketch
+
+##### Bize kendinden bahsedebilir misin? Kimsin, ne yapıyorsun?
+
+Oyun tasarımcısıyım.
+Akıllı telefonlar için oyun geliştiriyorum.
+Uzun vadede pc ve konsollara da oyun geliştirmeyi planlıyorum.
+
+##### Fikrinizden bahsedebilir misiniz?
+
+Wordgraphy, harf grupları kuralıyla oyuncunun hamle seçeneklerini kısıtlayarak oyuncuyu alternatif kelimeler düşünmeye teşvik eden bir kelime oyunu.
+
+##### Fikri kaç kişi ile birlikte geliştirdiniz ve kimler hangi pozisyonda yer aldı?
+
+Tek başıma çalıştığımdan, müzikler hariç geri kalanı benim tarafımdan geliştirildi.
+Oyunun müzikleri de Haim Mazar'ın eseri.
+
+##### Fikrin planını nasıl yaptınız, bitiş tarihlerini belirlerken nelere dikkat ettiniz? Bitiş tarihleri nelerdi?
+
+Daha önce yaptığım iki kelime oyunundan sonra uzun süredir aklımda olan bir fikirdi.
+
+O yüzden mayıs ayında oyunu yapmaya başladığımda sıfır noktasından başladığımı söylemek yanlış olur, ne yapılması gerektiği belliydi geriye sadece yapmak kalmıştı, bu da 3 ay sürdü.
+
+##### Fikrinizde görev takibi ve görev paylaşımı için hangi servisleri veya araçları kullandınız?
+
+Evernote ve 2do elim kolum diyebilirim.
+
+##### Fikrin tasarım sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Kağıt kalemle başlayan süreç, Sketch uygulaması ile devam etti.
+
+Geliştirilme süreci boyunca ilk planlanandan daha farklı noktalara gittiğini söyleyebilirim tasarımın.
+
+Test ederken teoride güzel duran fikirlerin, pratikte pek işlevsel olmadıklarını görebiliyorsunuz.
+
+Buna göre de tasarımınızı zaman içinde geliştiriyorsunuz/değiştiriyorsunuz.
+
+##### Fikrin geliştirme sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Wordgraphy Gamesalad ile geliştirildi.
+
+Proje başlangıcında Gamemaker mı kullansam kararsızlığı yaşasam da, aynı kaliteyi ortaya koyarken bana kazandıracağı zaman sebebiyle Gamesalad'ı seçtim bu oyun için.
+
+Şimdilik sonuçtan memnunum.
+
+##### Fikri geliştirirken ve tasarlarken karşılaştığınız en büyük zorluk ne oldu?
+
+225 bölümün zorluk ayarlamaları.
+
+##### Bu fikir aracılığı ile gelecekte hayata geçireceğiniz fikirleriniz için neler öğrendiniz? Edindiğiniz tecrübeler neler oldu?
+
+Kısa bir zaman aralığı içinde tek başına 225 bölümlük bir oyun yapmak pek iyi bir fikir değil gibi.
+
+Bölümler rasgele de oluşturulabilirdi ama oyunun zorluğunun kontrolümde olmasını istediğimden tek tek ilgilenmem gerekti bölümlerle.
+
+##### Bu tarz projeler geliştirmek ve yer almak isteyen kişiler için neler tavsiye edersiniz?
+
+Daima aklınıza gelen fikirleri hayata geçirmeye çalışın.
+
+Tecrübe edinin.
+
+##### Fikrinizin sürecini adım adım özetleyebilir misiniz?
+
+Eylül 2016 - Oyunla ilgili ilk notların alınmaya başlandığı tarih.
+
+Mayıs 2017- Oyunu hayata geçirmeye karar verip, işe koyulmam.
+
+10 Ağustos 2017 - Wordgraphy Appstore'da yayın hayatına başladı.
+
+Uygulamayı [App Store'dan](https://itunes.apple.com/us/app/wordgraphy/id1231595810?mt=8) indirebilirsiniz.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# What Happened Today in History: İlk çizimden App Store’a 32 günde ulaştı
+
+- Proje: What Happened Today in History
+- Konuşan: Yusuf Demirci
+- Tarih: 5 Ağustos 2017
+- Adres: https://fikrinhayati.com/blog/what-happened-in-history-yusuf-demirci/
+- Ekip: 2 kişi
+- Çıkış süresi: 32 gün
+- Araçlar: Xcode, Sketch
+
+##### Bize kendinden bahsedebilir misin? Kimsin, ne yapıyorsun?
+
+Yusuf Demirci. Beykent Üniversitesi yazılım mühendisliği 4. sınıf öğrencisiyim.
+1 yıl Akbank bünyesinde özel bir firmada Android yazdım.
+Son 1 yıldır ise iGones Labs'de iOS geliştirmesi yapıyorum.
+
+##### Fikrinizden bahsedebilir misiniz?
+
+Projemin adı kısaca What, uzunca What Happened Today in History.
+Belirli bir günde tarihte olan olayları gösteren bir uygulama.
+Aynı zamanda hikayeler özelliği ile tarihi fotoğraflar da paylaşmaya başladık.
+
+##### Fikri kaç kişi ile birlikte geliştirdiniz ve kimler hangi pozisyonda yer aldı?
+
+Fikrimi tek başıma tasarlayıp geliştirdim. Kardeşim içerik girme işini üstlendi.
+Ben is tasarımını yapıp uygulamada hayata geçiriyorum.
+
+##### Fikrin planını nasıl yaptınız, bitiş tarihlerini belirlerken nelere dikkat ettiniz? Bitiş tarihleri nelerdi?
+
+İlk önceliğim uygulamanın çalışabilir en küçük versiyonuyla mağazaya çıkmaktı.
+Bu yüzden ilk versiyon için olabildiğince sade ve çalışabilir bir ürün düşündüm.
+İlk tasarladığım ekran giriş ekranıydı. Aynı zamanda bu ekran kullanıcının en çok gezineceği ekrandı.
+
+1. 30 Mayıs, Sketch'de ufak bir ana ekran tasarımı yaptım.
+2. 15 Haziran, veritabanına olayları girmeye başladım.
+3. 22 Haziran, uygulama en basit halinde sadece ana ekranda olayları gösteriyor ve yayınlanmaya hazır.
+4. 1 Temmuz, appStore'da yayınladım.
+
+##### Fikrinizde görev takibi ve görev paylaşımı için hangi servisleri veya araçları kullandınız?
+
+Tek kişi çalıştığım için görev takibi kolay oldu.
+Bunun için not uygulamasını kullandım. Mağazaya çıkmadan önce, 1. güncelleme, 2. güncelleme şeklinde yapılacakları gruplandırdım.
+
+##### Fikrin tasarım sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Tasarım sürecinde Sketch'i kullandım.
+
+##### Fikrin geliştirme sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+iOS tarafında geliştirme için Xcode'u kullandım.
+
+- SDWebImage: Resim cache'leme kütüphanesi.
+
+##### Fikri geliştirirken ve tasarlarken karşılaştığınız en büyük zorluk ne oldu?
+
+Tasarımının daha güzel gözükebilmesi için baya uğraştım. Sanırım bir tasarımcıya ihtiyacım var :)
+
+##### Bu fikir aracılığı ile gelecekte hayata geçireceğiniz fikirleriniz için neler öğrendiniz? Edindiğiniz tecrübeler neler oldu?
+
+Bundan sonraki fikirlerimin uygulamaya geçirilebilirliği çok basit olmalı.
+Yani basit fikirler 1-2 haftalık geliştirme ile mağazaya çıkılabilecek fikirler önceliğim olacak.
+Bir tasarımcı ve bir backend geliştiricinin olması projeyi çok daha güzel bir şeye dönüştürebilir.
+
+##### Bu tarz projeler geliştirmek ve yer almak isteyen kişiler için neler tavsiye edersiniz?
+
+İnsanlar kendilerini geliştirmek istiyorlarsa yapamam dedikleri işten başlamaları gerekiyor.
+
+Uygulamaya [Product Hunt](https://www.producthunt.com/posts/what-happened-today-in-history) sayfasında upvote vererek destek olabilir. Aynı zamanda [App Store'dan](https://itunes.apple.com/us/app/what-happened-today-in-history/id1244529732?l=tr&mt=8) indirebilirsiniz.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---
+
+---
+
+# Fikrin Hayatı: Tek gideri 90 liralık alan adı olan röportaj sitesi
+
+- Proje: Fikrin Hayatı
+- Konuşan: Abdullah Şahin
+- Tarih: 3 Ağustos 2017
+- Adres: https://fikrinhayati.com/blog/fikrin-hayati-roportaji-abdullah-sahin/
+- Ekip: 1 kişi
+- Gelir: Yok
+- Gider: 90 TL alan adı
+- Araçlar: Hugo, GitHub Pages, Cloudflare, Figma
+
+##### Bize kendinizden bahsedebilir misiniz? Kimsiniz, ne yapıyorsunuz?
+
+Merhaba Ben Abdullah Şahin. "Veri bilimi", "[indie maker](https://www.quora.com/What-is-an-indie-maker)", "[bootstrapping](https://www.investopedia.com/terms/b/bootstrap.asp)", "[side hustle](https://dictionary.cambridge.org/tr/s%C3%B6zl%C3%BCk/ingilizce/side-hustle)" ve "[kullanıcı deneyimi](https://sherpa.blog/sozluk/kullanici-deneyimi-ux-nedir)" dediğimiz kavramlar üzerine okuyan, araştıran ve ürünler geliştiremeye çalışan birisiyim.
+
+##### Yazılıma nasıl başladınız?
+
+Meslek lisesinin bilişim teknolojileri bölümünü okudum. Öyle olunca lise yıllarımda yazılım ile tanıştım. O zamanlar [Pascal](<https://en.wikipedia.org/wiki/Pascal_(programming_language)>), [Visual Basic](<https://en.wikipedia.org/wiki/Visual_Basic_(classic)>) ve [C#](<https://en.wikipedia.org/wiki/C_Sharp_(programming_language)>) üzerine çalışmalar yapıyordum. Tabii o yıllar internete erişimde çok kolay değildi öyle olunca gerek kitaplar gerekse okulda öğrendiklerim ve çevremde daha iyi bilenler aracılığı ile öğrenme sürecime devam ettim. O yıllar bol bol klon uygulamalar ve kendi problemleri çözerek ilerliyordum.
+
+##### Yazılım öğrenmek isteyenlere tavsiyeleriniz nelerdir?
+
+Yazılım dünyası aşçılık gibidir. Bir aşçı yemek yapmadan nasıl daha iyi yemek yapabileceğini deneyimleyemezse sizlerde yazılımı öğrenebilmek ve daha iyi olabilmek için bol bol kod yazmanız ve okumanız gerekmektedir. Yani harekete geçmek ve harekette kalmak bu dünyanın önemli anahtarlarındandır.
+
+##### Fikrinizden ve nasıl ortaya çıktığından bahsedebilir misiniz?
+
+Fikrin Hayatı, 2017 yılında üniversite arkadaşlarım ile Üniversite Otomasyonu adlı mobil uygulama geliştirirken, diğer geliştiricilerin kullandıkları hizmetleri ve nasıl bir süreç izlediklerini merak etmemden ortaya çıkmış bir projedir. Projede ki amacım, yazılım hizmeti geliştirmek isteyen, startup kurmak isteyen girişimcilere ve yazılımcılara yol gösterebilmek ve câmiada bulunan değerli proje sahipleri ile ropörtajlar gerçekleştirip onların tecrübe ve deneyimlerini diğer girişimcilere aktarabilmek. Bu konuda bir nebzede olsa katkım olabilirse ne mutlu bana.
+
+##### Fikrin geliştirilme sürecinde hangi araçları/kütüphaneleri kullandınız ve nasıl bir süreç izlediniz?
+
+Fikrimi geliştirirken [static site generator](https://www.sitepoint.com/static-site-generators/) dediğimiz teknolojilerden yararlandım. Proje tamamen açık kaynak kodlu olduğu için [github pages](https://pages.github.com/) üzerinde barındırmaktayım. İlk başta [docsify](https://docsify.js.org) teknolojisini kullandım. Fakat içeriği okuyucuya en iyi şekilde sunmam için çokta güzel bir deneyim sunmuyordu. Yani benim tarafımdan yapılmış yanlış bir seçimdi. Öyle olunca uzun bir süre diğer işlerden de dolayı projeye ara verdim. Daha sonra sektördeki static site generator teknolojilerinin gelişmesi ve çoğalması ile tekrar projeyi ayağa kaldırdım. Şu an [gohugo](https://gohugo.io/) teknolojisini kullanmaktayım. Mail sistemi için [Yandex 360](https://360.yandex.com/business)'ın ücretsiz bir şekilde sunmuş olduğu mail altyapısını kullanıyorum. Ek olarakta [Cloudflare](ttps://www.cloudflare.com/) kullanmaktayım. Cloudflare aynı zamanda siteye ne kadar ziyaretçi gelmiş tarzında bazı istatistiksel bilgilerde sunmaktadır. Burada domain hizmeti sağlayıcısında DNS adreslerini Cloudflare tarafına yönlendirmekteyim. Github Pages'in sunmuş olduğu custom domain hizmeti için kullanılan A kayıtlarınıda Cloudflare üzerinden yönlendirmekteyim. Mail için gerekli MX ve diğer kayıtlarıda Cloudflare üzerinde ayarlamaktayım. Sitede kullanmış olduğum kapak resimlerini [Figma](https://www.figma.com/) ile hazırlamaktayım. Tasarımlara buradan(link yakında) ulaşabilirsiniz.
+
+##### Gohugo haricinde birçok statik site üretme teknolojisi varken, Neden Gohugo?
+
+Piyasada bulunan birçok statik site üretme teknolojilerini kullandım. Bu teknolojilerin hepsi aynı yapıya sahip olmak beraber sadece sundukları bazı avantajlar mevcut. Burada gohugo'nun en sevdiğim özelliği herhangi bir ek paket yüklemeden siteyi direk ayağa kaldırabiliyor olmam. Sadece gohugo'yu bilgisayarıma kurmam yetiyor. Daha sonra proeyi hızlı bir şekilde ayağa kaldırabiliyorum. Bu muazzam bir hız ve zamandan tasarruf sağlıyor.
+
+##### Fikrinizin masrafları nelerdir?
+
+Projede sadece domain masrafım var. Sitenin barındırılma işlemini github üzerinde yaptığım için herhangi bir hosting ücreti ödememekteyim. Domain içinde 90₺ ödedim.
+
+##### Fikrinizin gelir kaynakları nelerdir?
+
+Projenin şu an için herhangi bir gelir kaynağı bulunmamaktadır. İlerleyen süreçte sponsorluk anlaşmaları ve diğer gelir yöntemlerini aktif etmek niyetlerim arasında yer almaktadır.
+
+##### Son olarak bu yazıyı okuyanlara vereceğiniz beş tavsiyeniz neler olurdu?
+
+- Herhangi bir şey yaparken bu yaptığınızın sizlere beş veya on yıl sonra dönüşü ne olacak bunu en iyi şekilde düşünün.
+- Bir şey yapmadan önce sizden daha tecrübeli ve tecrübesi çok olmasa da insanlarla istişare edin daha sonra içinizde ölçüp, biçip ve tartıp kararınızı verin.
+- Bir süreç hakkında ne kadar çok faydalı bilgiye sahip olursanız süreci o kadar iyi yönetebilirsiniz.
+- Çalışmanız gerektiği zaman çalışmaz ve sorumluluklarınızı yerine getirmezseniz eğer ilerde bunun üç-beş katı daha fazla çalışmanız gerekecektir. Hazır zamanınız varken çalışın.
+- Öğrendiklerinizi her daim paylaşın. Paylaşmak önemlidir.
+
+---
+
+Herhangi bir sorunuz, geri bildiriminiz veya bir sonraki röportajın kiminle olmasını istediğinizi belirtmek için lütfen Twitter'dan bizimle paylaşmaktan çekinmeyin: **[@fikrinhayati](https://twitter.com/fikrinhayati)**
+
+---

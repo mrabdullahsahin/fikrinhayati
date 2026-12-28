@@ -1,0 +1,46 @@
+# Fikrin Hayatı
+
+> Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor. Ekip, süre, gider, gelir ve ilk müşteri kendi cümleleriyle.
+
+Sitede 13 röportaj var. Sorular Fikrin Hayatı’na, cevaplar proje sahiplerine ait. Rakamlar röportajın yayımlandığı tarihe aittir, sonradan değişmiş olabilir. Alıntı yaparken proje sahibinin adını ve röportajın adresini yaz.
+
+## Röportajlar
+
+- [Ayakapp: 48,5 numara ayakkabı ararken kendi arama motorunu yazdı](https://fikrinhayati.com/blog/ayakapp-fikrin-hayati-roportaji-burak-sozmen/): Burak Sözmen, Ayakapp projesinin nasıl yapıldığını 8 başlıkta anlatıyor. Araçları Vue, Nuxt, React Native ve Expo. Tarih: 28 Aralık 2026.
+- [İmza.com: Bir müşterinin organik trafiğini 6 ayda yaklaşık 5 katına çıkardılar](https://fikrinhayati.com/blog/imza-seo-ajansi-fikrin-hayati-roportaji-hasan-yasar/): Hasan Yaşar, İmza.com projesinin nasıl yapıldığını 18 soruda anlatıyor. Ekipte 8 kişi var, gelir kaynağı SEO hizmeti ve yayınlar. Tarih: 22 Ocak 2026.
+- [KiDoSe: İlk satışını büyük bir reklam olmadan, bir atölye çalışmasında yaptı](https://fikrinhayati.com/blog/kidose-fikrin-hayati-roportaji/): Celalettin Özer, KiDoSe projesinin nasıl yapıldığını 15 soruda anlatıyor. Ekipte yaklaşık 5 kişi var; gelir kaynağı kit satışı, kurumsal iş ve atölye. Tarih: 12 Ocak 2026.
+- [Memotris: Hastanedeki boş vakitlerinde yazdığı uygulama reklamsız 100 kullanıcıyı geçti](https://fikrinhayati.com/blog/memotris-fikrin-hayati-roportaji/): Burak Can, Memotris projesinin nasıl yapıldığını 12 soruda anlatıyor. Projeyi tek kişi yaptı, geliri şimdilik yok, büyüme yolu tavsiye ve SEO. Tarih: 19 Aralık 2025.
+- [Producter: 4-5 aracın yerine geçecek ürünü 12 kişiyle geliştiriyorlar](https://fikrinhayati.com/blog/producter-fikrin-hayati-roportaji/): Samet Özkale ve Merve Cankız Çoruh, Producter projesinin nasıl yapıldığını 11 soruda anlatıyor. Ekipte 12 kişi var, büyüme yolu içerik ve topluluklar. Tarih: 22 Mart 2022.
+- [Subcap: Yaklaşık 2 milyon kullanıcılı uygulamaları kapandı, yeniden başladılar](https://fikrinhayati.com/blog/subcap-fikrin-hayati-roportaji-zeynep-elif-ozdemir/): Zeynep Elif Özdemir, Subcap projesinin nasıl yapıldığını 16 soruda anlatıyor. Ekipte 3 kişi var, gelir kaynağı uygulama içi abonelik. Tarih: 11 Şubat 2022.
+- [JusTerm: Hukuk öğrencisiyken yaklaşık bir ayda hukuk sözlüğü çıkardı](https://fikrinhayati.com/blog/justerm-fikrin-hayati-mert-toptas/): Mert Toptaş, JusTerm projesinin nasıl yapıldığını 16 soruda anlatıyor. Projeyi tek kişi yaptı; çıkış süresi yaklaşık 1 ay; geliri yok, açık kaynak. Tarih: 5 Kasım 2021.
+- [504 Words: Bütün dünyaya açık uygulamanın tek gideri ayda 15 dolar](https://fikrinhayati.com/blog/504-absolutely-essential-words-yusuf-demirci/): Yusuf Demirci, 504 Words projesinin nasıl yapıldığını 14 soruda anlatıyor. Projeyi tek kişi yaptı, gideri ayda 15 dolar, geliri şimdilik yok. Tarih: 18 Ekim 2021.
+- [Kitapi: Yıllarca ücretsiz verdiler, ilk satışları 9 liralık bir çıkartma oldu](https://fikrinhayati.com/blog/kitapi-projesi-fikrin-hayati-roportaji-hasan-civelek/): Hasan Civelek, Kitapi projesinin nasıl yapıldığını 18 soruda anlatıyor. Ekipte 2 kişi var; gideri yalnızca sunucu; büyüme yolu tavsiye, etkinlik ve reklam. Tarih: 9 Ekim 2021.
+- [Koin: Yalnızca kendi sosyal medya hesaplarında paylaşıp 2 yılda 6.300 indirme aldılar](https://fikrinhayati.com/blog/koin-uygulamasi-fikrin-hayati-roportaji-goksel-koksal/): Göksel Köksal, Koin projesinin nasıl yapıldığını 10 soruda anlatıyor. Ekipte 2 kişi var; büyüme yolu sosyal medya; araçları Swift, Xcode, Realm ve Sketch. Tarih: 2 Eylül 2017.
+- [Wordgraphy: 225 bölümlük oyunu tek başına 3 ayda yaptı](https://fikrinhayati.com/blog/wordgraphy/): Alper İskender, Wordgraphy projesinin nasıl yapıldığını 11 soruda anlatıyor. Projeyi tek kişi yaptı, çıkış süresi 3 ay, araçları GameSalad ve Sketch. Tarih: 31 Ağustos 2017.
+- [What Happened Today in History: İlk çizimden App Store’a 32 günde ulaştı](https://fikrinhayati.com/blog/what-happened-in-history-yusuf-demirci/): Yusuf Demirci, What Happened Today in History projesinin nasıl yapıldığını 10 soruda anlatıyor. Ekipte 2 kişi var, çıkış süresi 32 gün. Tarih: 5 Ağustos 2017.
+- [Fikrin Hayatı: Tek gideri 90 liralık alan adı olan röportaj sitesi](https://fikrinhayati.com/blog/fikrin-hayati-roportaji-abdullah-sahin/): Abdullah Şahin, Fikrin Hayatı projesinin nasıl yapıldığını 9 soruda anlatıyor. Projeyi tek kişi yaptı, gideri 90 TL alan adı, geliri yok. Tarih: 3 Ağustos 2017.
+
+## İncelemeler
+
+Bunlar röportaj değildir. Kurucuların herkese açık yazılarından ve başka yayınlara verdiği röportajlardan derlenmiştir. Rakamlar kurucuların beyanıdır, tarihi ve kaynağı sayfada yazar.
+
+- [TinyPilot: Evde yaptığı 100 dolarlık cihazı yılda 1 milyon dolar gelire taşıdı, sonra 598.000 dolara sattı](https://fikrinhayati.com/incelemeler/tinypilot/): Michael Lynch’in evde yaptığı cihaz dört yılda 1 milyon dolar yıllık gelire ulaştı. Giderler, kâr, fiyat denemeleri ve satışın dökümü kaynaklarıyla. Tarih: 28 Aralık 2026.
+- [SaaS Pegasus: Hazır kod satarak geçiniyordu, yapay zekâ yaygınlaşınca geliri iki yılda yüzde 80 düştü](https://fikrinhayati.com/incelemeler/saas-pegasus/): Cory Zue hazır kod satarak ayda 31.000 doları gördü, sonra gelir yüzde 80 düştü. İlk satış, fiyatlar ve düşüşün nedeni kaynaklarıyla. Tarih: 28 Aralık 2026.
+- [Bank Statement Converter: Banka dökümünü Excel’e çeviren site ayda 40.000 dolara ulaştı, şimdi yeni abone bulmakta zorlanıyor](https://fikrinhayati.com/incelemeler/bank-statement-converter/): Tek kişinin yürüttüğü site ayda 40.000 dolara ulaştı, sonra yeni aboneler azaldı. Reklam gideri, fiyatlar ve iptal nedenleri kaynaklarıyla. Tarih: 28 Aralık 2026.
+
+## Tam metin
+
+- [Bütün röportajlar, tek dosya](https://fikrinhayati.com/llms-full.txt): Soruların ve cevapların tamamı, düz metin olarak.
+
+## Sayfalar
+
+- [İncelemeler](https://fikrinhayati.com/incelemeler/): Kurucuların herkese açık yazılarından ve röportajlarından derlenen proje incelemeleri. Her rakamın yanında tarihi ve kaynağı var.
+- [Veriler](https://fikrinhayati.com/veriler/): Projelerin ekibi, çıkış süresi, gideri, geliri, büyüme yöntemi ve araçları tek tabloda. Arayabilir, filtreleyebilir, sıralayabilirsin.
+- [Projeni anlat](https://fikrinhayati.com/hikayeni-paylas/): Projenle Fikrin Hayatı’nda röportaj ver. Üç soruyla başla, yazdıkların tarayıcında saklansın, istediğin zaman kaldığın yerden sürdür.
+- [Hakkımızda](https://fikrinhayati.com/hakkimizda/): Fikrin Hayatı’nı kim, neden yapıyor? Sitenin amacı, neler yayımladığı ve Abdullah Şahin’e ulaşabileceğin adresler.
+- [Sponsor ol](https://fikrinhayati.com/sponsor-ol/): Markan Fikrin Hayatı’nda röportaj sonlarında, ana sayfada ya da alt bölümde görünsün. Alanları gör, kuralları oku, e-postayla başvur.
+
+## Optional
+
+- [RSS](https://fikrinhayati.com/rss.xml): Yeni yazıları izlemek için.
+- [Kaynak kod](https://github.com/mrabdullahsahin/fikrinhayati): Site ve röportaj metinleri GitHub’da açık.
