@@ -183,7 +183,10 @@ const icine = (s: string) => (OZEL.test(s) ? s : s.charAt(0).toLocaleLowerCase("
 function aciklamaYaz(r: Roportaj) {
   const p = r.proje;
   const kisi = veli(p.kisi);
-  const ilk = `${kisi ? `${kisi}, ` : ""}${p.ad} projesinin nasıl yapıldığını ${r.sorular.filter((s) => s.kelime > 3).length} soruda ${kisi ? "anlatıyor" : "okuyabilirsin"}.`;
+  const dolu = r.sorular.filter((s) => s.kelime > 3);
+  // Kimi röportaj soru cevap değil, konu başlıklarıyla yazılmış bir anlatı.
+  const bicim = dolu.filter((s) => s.soru.includes("?")).length * 2 < dolu.length ? "başlıkta" : "soruda";
+  const ilk = `${kisi ? `${kisi}, ` : ""}${p.ad} projesinin nasıl yapıldığını ${dolu.length} ${bicim} ${kisi ? "anlatıyor" : "okuyabilirsin"}.`;
   const bilgi = [
     p.ekipSayi === 1 ? "Projeyi tek kişi yaptı" : p.ekip && `Ekipte ${icine(p.ekip)} var`,
     p.sure && `çıkış süresi ${icine(p.sure)}`,
