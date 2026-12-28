@@ -1,4 +1,57 @@
 {
+  "ayakapp-fikrin-hayati-roportaji-burak-sozmen": {
+    "ad": "Ayakapp",
+    "kisi": "Burak Sözmen",
+    "tur": "Web ve mobil uygulama",
+    "baslik": "48,5 numara ayakkabı ararken kendi arama motorunu yazdı",
+    "kisaBaslik": "48,5 numara için arama motoru yazdı",
+    "ekip": "",
+    "ekipSayi": 0,
+    "sure": "",
+    "sureGun": 0,
+    "gider": "",
+    "gelir": "",
+    "buyume": "",
+    "araclar": [
+      "Vue",
+      "Nuxt",
+      "React Native",
+      "Expo"
+    ],
+    "etiket": [
+      "web",
+      "mobil"
+    ],
+    "suzgec": {
+      "tur": "web",
+      "ekip": "bilinmiyor",
+      "gelir": "bilinmiyor",
+      "buyume": []
+    },
+    "rakam": "48,5",
+    "rakamNe": "kurucunun ayakkabı numarası, fikrin çıkış noktası",
+    "ilkMusteri": "",
+    "zorluk": "E-ticaret sitelerinde aynı ürün her zaman aynı isimle yayınlanmıyor.",
+    "ders": "Yapay zekâyı ürüne eklemek başlı başına bir amaç olmamalı.",
+    "kunye": [
+      [
+        "Ne yapıyor",
+        "Ayakkabı arama ve fiyat karşılaştırma"
+      ],
+      [
+        "Başlangıç",
+        "Kendisi için yaptığı WhatsApp otomasyonu"
+      ],
+      [
+        "Yatırım",
+        "Almadılar"
+      ],
+      [
+        "Araçlar",
+        "Vue, Nuxt, React Native, Expo"
+      ]
+    ]
+  },
   "imza-seo-ajansi-fikrin-hayati-roportaji-hasan-yasar": {
     "ad": "İmza.com",
     "kisi": "Hasan Yaşar",
