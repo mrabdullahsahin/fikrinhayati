@@ -87,9 +87,9 @@ Tutarlar dolar, küçük kalemleri almadık ([2023 değerlendirmesi](https://mtl
 
 Paranın önemli bölümü çip krizine gitti. Parçalar piyasadan kalktıkça devre kartını yeniden tasarlatmak zorunda kalıyordu ([2022 değerlendirmesi](https://mtlynch.io/bootstrapped-founder-year-5/)).
 
-Bir de site yenilemesi vardı. Üç sayfa için 15.000 dolar ve birkaç ay ayırmıştı. İş sekiz ay sürdü, 46.000 dolar tuttu. Lynch yazısına “46.000 dolarlık site yenilememe pişmanım” başlığını koydu ama satışların sonrasında yaklaşık yüzde 40 arttığını da ekledi ([tasarım yazısı](https://mtlynch.io/tinypilot-redesign/)).
+Bir de site yenilemesi vardı. Üç sayfa için 15.000 dolar ve birkaç ay ayırmıştı. İş sekiz ay sürdü, 46.000 dolar tuttu. Lynch yazısına “46.000 dolarlık site yenilemesinden pişmanım” başlığını koydu ama satışların sonrasında yaklaşık yüzde 40 arttığını da ekledi ([tasarım yazısı](https://mtlynch.io/tinypilot-redesign/)).
 
-## Aynı cihazı dört fiyata denedi
+## Aynı cihazı dört ayrı fiyatla denedi
 
 2023’ün başında üretim siparişe yetişmiyordu. Talebi yavaşlatmak için fiyatı adım adım artırdı ve sonucu not etti:
 
@@ -106,7 +106,7 @@ En pahalı ve en ucuz fiyat aynı kârı getirdi. 399 dolarda karar kıldı, ken
 
 2023’te kâr 236.000 dolara çıktı, bir önceki yılın 20 katından fazla. Lynch iki neden öne çıkarıyor ([2023 değerlendirmesi](https://mtlynch.io/bootstrapped-founder-year-6/)):
 
-- **Metal kasa:** O güne kadar kasaları yedi 3D yazıcıyla kendileri basıyordu. Metal kasaya geçince satış da müşterinin ödemeye razı olduğu fiyat da arttı.
+- **Metal kasa:** O güne kadar kasaları yedi üç boyutlu yazıcıyla kendileri basıyordu. Metal kasaya geçince satış da müşterinin ödemeye razı olduğu fiyat da arttı.
 - **Tasarımı dondurmak:** Donanımı sürekli yenilemekten vazgeçti, elektronik gideri 100.000 dolar azaldı.
 
 Aynı yıl önce kargoyu bir depoya, sonra üretimi bir fabrikaya devretti. Bunu hızlandıran bir su baskını oldu. Şubatta ofisin yanındaki odada yangın söndürme sistemi patladı. Bütün stok o küçük ofisteydi ve şans eseri ıslanmadı ([Mart 2023 yazısı](https://mtlynch.io/retrospectives/2023/03/)).
@@ -123,7 +123,7 @@ Nisan 2023’te bir güncellemeyi yalnızca lisansı geçerli olanlara verdi. Ü
 
 Lynch kod yazmayı özlemişti, günleri altı kişiyi ve tedarikçileri yönetmekle geçiyordu. Eşiyle çocuk sahibi olmak da istiyorlardı. TinyPilot’ın uyanık olduğu zamanın yüzde 40’ını, stresinin yüzde 90’ını aldığını yazıyor.
 
-Kolay satılmadı. Ekim 2022’de başvurduğu ilk aracı kurum, gelirin yüzde 98’i iki üründen geldiği için işi almadı. Bir şirket 150.000 dolar nakit, bir yıl maaşlı iş ve kârdan pay önerdi, onu da Lynch geri çevirdi. Sonunda bir konferansta tanıştığı Quiet Light aracılığıyla, kurumsal hayattan bıkmış, Scott adlı bir alıcı buldu.
+Kolay satılmadı. Ekim 2022’de başvurduğu ilk aracı kurum, gelirin yüzde 98’i iki üründen geldiği için işi almadı. Bir şirket 150.000 dolar nakit, bir yıl maaşlı iş ve kârdan pay önerdi, onu da Lynch geri çevirdi. Sonunda bir konferansta tanıştığı Quiet Light aracılığıyla, kurumsal hayattan bıkmış Scott adlı bir alıcı buldu.
 
 | Satışın dökümü | Dolar |
 | --- | --- |

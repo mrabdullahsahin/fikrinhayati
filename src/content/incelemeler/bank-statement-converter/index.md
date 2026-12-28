@@ -87,7 +87,7 @@ Aylık düzenli gelir Şubat 2022’de 1.000 doları, eylülde 4.000 doları ge�
 
 Kredi satmayı bırakıp aboneliğe geçince satın alanların oranı belirgin biçimde arttı ([Angus Cheng](https://bankstatementconverter.com/blog/posts/2022-02-25-zero-to-one-thousand-mrr/)). Fiyat geçmişi [kitabından](https://bankstatementconverter.com/book/). Mart 2024’te ayda 30 dolara 400, 99 dolara 4.000 sayfa çevrilebiliyordu ([Founder Reports](https://founderreports.com/interview/bank-statement-converter/)).
 
-## İşin zor yanı: her banka ayrı bir biçim kullanıyor
+## İşin zor yanı: Her banka ayrı bir biçim kullanıyor
 
 Cheng başta tek bir yöntemin bütün dökümlere yeteceğini düşündü. Sonra her banka için ayrı kod yazmanın çok daha doğru sonuç verdiğini gördü ([Founder Reports](https://founderreports.com/interview/bank-statement-converter/)). Program önce bankayı tanıyor, o bankaya özel kodu çalıştırıyor. Tanımadığı dökümde genel yönteme geçiyor ([Starter Story](https://www.starterstory.com/stories/bankstatementconverter)).
 
@@ -97,9 +97,9 @@ Taranmış belgeler ayrıca metin tanıma istiyor. Gelirin 10.000 dolara ulaşt�
 
 | Deneme | Sonuç |
 | --- | --- |
-| 1.000’den fazla soğuk e-posta | 1 abonelik, kapatılan bir Google hesabı |
-| Sosyal medyada paylaş düğmeleri | 32 tıklama, 1 kayıt, 0 gelir |
-| Arkadaşını getir programı | 1 haftalık iş, 45 kişi kullandı |
+| Tanımadığı kişilere 1.000’den fazla e-posta | 1 abonelik, kapatılan bir Google hesabı |
+| “Sosyal medyada paylaş” düğmeleri | 32 tıklama, 1 kayıt, 0 gelir |
+| “Arkadaşını getir” programı | 1 haftalık iş, 45 kişi kullandı |
 | İnternetsiz çalışan masaüstü sürümü | Kimse istemedi |
 
 İlk ve son satır [Starter Story](https://www.starterstory.com/stories/bankstatementconverter) yazısından, diğerleri Cheng’in [kitabından](https://bankstatementconverter.com/book/).
@@ -145,7 +145,7 @@ Cheng 2017’de geliri hızla yükselen bir oyun yapmış, üzerine düşmeyince
 ## Bu hikâyeden ne çıkar?
 
 - **Kendi derdin iyi bir başlangıç.** İlk program tek bir kişinin işini görüyordu. Temmuz 2025’e kadar siteyi 75.000 kişi kullandı.
-- **Kendini çıkarmayan reklamı kesmek işi bitirmeyebilir.** Reklam talebin olduğunu gösterdi, büyüme sonradan aramadan geldi.
+- **Masrafını çıkarmayan reklamı kesmek işi bitirmeyebilir.** Reklam talebin olduğunu gösterdi, büyüme sonradan aramadan geldi.
 - **Elle yapılan sıkıcı iş ürünü ayırabilir.** Her bankaya ayrı kod yazmak yavaştı ama sonucu iyileştiren de buydu.
 - **Tek seferlik ihtiyaca abonelik satmak zor.** Cevap verenlerin yarısı işini bitirip gitmişti.
 - **Aylık düzenli gelir sorunu geç gösterir.** Şubattan ağustosa yeni abone sayısı dörtte bire inerken bu gelir yalnızca yüzde 12 azaldı.

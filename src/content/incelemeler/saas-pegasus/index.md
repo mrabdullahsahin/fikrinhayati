@@ -34,7 +34,7 @@ grafikler:
     veri: [["2019", 1], ["2020", 11], ["2021", 37], ["2022", 47], ["2023", 79], ["2024", 100], ["2025", 65], ["2026", 20]]
 ---
 
-SaaS Pegasus, yeni bir web uygulamasına başlayanlara hazır kod satıyor. Üyelik, ödeme ve ekip yönetimi gibi her uygulamada gereken bölümler baştan yazılmış geliyor. Cory Zue’nun başka ürünleri de var ama asıl gelirini uzun süre bundan sağladı.
+SaaS Pegasus, yeni bir web uygulamasına başlayanlara hazır kod satıyor. Üyelik, ödeme ve ekip yönetimi gibi her uygulamada gereken bölümler önceden yazılmış geliyor. Cory Zue’nun başka ürünleri de var ama asıl gelirini uzun süre bundan sağladı.
 
 ## Aynı kodu her projede yeniden kopyalıyordu
 
