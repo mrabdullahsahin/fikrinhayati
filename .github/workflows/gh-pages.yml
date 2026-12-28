@@ -5,10 +5,19 @@ on:
     branches:
       - master
     paths-ignore:
-      - "images/**"
       - "LICENSE"
       - "README.md"
+      - "readme-files/**"
   workflow_dispatch:
+
+# gh-pages dalına yazabilmek için.
+permissions:
+  contents: write
+
+# Arka arkaya gelen iki yayın birbirinin üstüne yazmasın.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -16,12 +25,12 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -29,10 +38,13 @@ jobs:
 
       - name: Build Astro site
         run: npm run build
-        # veya: npx astro build
 
+      - name: Check SEO and links
+        run: node scripts/kontrol-seo.mjs
+
+      # .nojekyll dosyasını eylem kendisi ekler; _astro klasörü bu yüzden yayımlanır.
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
