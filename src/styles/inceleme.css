@@ -30,7 +30,7 @@
 .inceleme-metin .sutunlar .alan { display: flex; align-items: flex-end; height: 180px; border-bottom: 1px solid var(--alan-cizgi); }
 .inceleme-metin .sutunlar i { position: relative; width: 100%; min-height: 2px; font-style: normal; }
 .inceleme-metin .sutunlar i b { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); white-space: nowrap; }
-.inceleme-metin .sutunlar .ad { display: block; margin-top: 8px; color: var(--metin-ikincil); }
+.inceleme-metin .sutunlar .ad { display: flex; justify-content: center; white-space: nowrap; overflow-wrap: normal; margin-top: 8px; color: var(--metin-ikincil); }
 .inceleme-metin .seyrek li:not(.acik) i { opacity: 0.45; }
 .inceleme-metin .seyrek .ad { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .inceleme-metin .seyrek li:first-child .ad, .inceleme-metin .seyrek li:first-child b { left: 0; transform: none; }
@@ -40,4 +40,6 @@
   .inceleme-metin .grafik { padding: 20px 16px; }
   .inceleme-metin .cift li { grid-template-columns: 62px minmax(0, 1fr); gap: 8px; }
   .inceleme-metin .sutunlar .alan { height: 150px; }
+  .inceleme-metin .sutunlar .ad { font-size: 14px; }
 }
+@media (max-width: 370px) { .inceleme-metin .sutunlar .ad { font-size: 12px; } }
