@@ -5,6 +5,7 @@ import { EKIP } from "@/components/ortak";
 import Site from "@/layouts/Site.astro";
 import { roportajlar } from "@/lib/roportaj";
 import Slugger from "github-slugger";
+import "@/styles/suzgec.css";
 
 const hepsi = await roportajlar();
 const n = hepsi.length;
@@ -30,7 +31,7 @@ const SUTUN = [["Proje", 20, "ad"], ["Ekip", 8, "ekip"], ["Çıkış süresi", 1
 ---
 
 <Site {...sayfaSeo("veriler", hepsi)}>
-  <section class="kap veriler">
+  <section class="kap veriler suzgecli">
     <h1>{n} projenin verileri yan yana</h1>
     <p class="ozet">Hepsi röportajlardan, sahiplerinin anlattığı gibi. Bilgiler röportajın yayımlandığı aya ait.<span class="genis"> Çizgi, o konunun röportajda geçmediğini gösterir.</span></p>
 
@@ -39,7 +40,7 @@ const SUTUN = [["Proje", 20, "ad"], ["Ekip", 8, "ekip"], ["Çıkış süresi", 1
       <input id="ara" type="search" placeholder="Proje, kişi, araç, konu" autocomplete="off" enterkeyhint="search" />
       <button type="button" class="ac" aria-expanded="false" aria-controls="suzgecler">Filtreleri aç</button>
       <div id="suzgecler">
-        <div class="secimler">
+        <div class="secimler" style={`--kolon: ${SUZGECLER.length}`}>
           {SUZGECLER.map((s) => (
             <div>
               <label for={`f-${s.ad}`}>{s.etiket}</label>
@@ -96,28 +97,6 @@ const SUTUN = [["Proje", 20, "ad"], ["Ekip", 8, "ekip"], ["Çıkış süresi", 1
   .veriler { padding-block: 56px 104px; }
   h1 { font-size: clamp(35px, 1.6rem + 1.9vw, 52px); line-height: 1.08; }
   .ozet { margin: 16px 0 32px; max-width: 64ch; font-size: 20px; line-height: 1.45; }
-  .kutu { display: block; padding: 24px; background: var(--yuzey); border-radius: 8px; }
-  label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 600; }
-  input { width: 100%; min-height: 56px; padding: 0 16px; border: 2px solid var(--cizgi-guclu); border-radius: 6px; background: var(--alan); font-size: 20px; }
-  input::placeholder { color: var(--metin-ikincil); opacity: 1; }
-  select {
-    width: 100%; min-height: 50px; padding: 0 38px 0 14px; appearance: none; border: 1px solid var(--alan-cizgi); border-radius: 6px;
-    background-color: var(--alan); font-size: 17px; cursor: pointer; text-overflow: ellipsis;
-    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-    background-position: right 19px center, right 13px center; background-size: 6px 6px; background-repeat: no-repeat;
-  }
-  option { background: var(--alan); color: var(--metin); }
-  option:disabled { color: var(--metin-ikincil); }
-  .ac { display: none; }
-  .secimler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-  .hazir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .durum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; min-height: 48px; margin: 22px 0 10px; }
-  .durum > p { font-size: 20px; font-weight: 700; }
-  .sag { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  .sirala { display: flex; align-items: center; gap: 10px; }
-  .sirala label { margin: 0; font-weight: 450; }
-  .sirala select { width: auto; min-height: 46px; }
-
   table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
   table[hidden] { display: none; }
   thead th { padding: 8px 14px 8px 0; border-bottom: 2px solid var(--cizgi-guclu); text-align: left; font-size: 16px; font-weight: 700; }
@@ -126,28 +105,14 @@ const SUTUN = [["Proje", 20, "ad"], ["Ekip", 8, "ekip"], ["Çıkış süresi", 1
   thead button span { opacity: 0.6; }
   th[aria-sort="ascending"] span, th[aria-sort="descending"] span { opacity: 1; }
 
-  .bos { padding: 56px 24px; border-top: 2px solid var(--cizgi-guclu); }
-  .bos[hidden] { display: none; }
-  .buyuk { font-size: 28px; line-height: 1.2; font-weight: 700; }
-  .bos p + p { margin: 10px 0 20px; max-width: 52ch; }
-  .bos a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-
   @media (max-width: 1080px) {
     .genis { display: none; }
-    .secimler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     table { display: block; }
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); visibility: hidden; }
   }
   @media (max-width: 640px) {
     .veriler { padding-block: 40px 64px; }
     .ozet { margin-bottom: 24px; font-size: 19px; }
-    .kutu { padding: 16px; }
-    .ac { display: block; width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-weight: 600; }
-    .ac[aria-expanded="false"] + div { display: none; }
-    .bos { padding: 40px 0; }
-  }
-  @media (max-width: 400px) {
-    .secimler { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 

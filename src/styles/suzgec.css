@@ -1,0 +1,41 @@
+/* Arama kutusu, filtreler ve sıralama: Veriler ve İncelemeler sayfaları */
+.suzgecli .kutu { display: block; padding: 24px; background: var(--yuzey); border-radius: 8px; }
+.suzgecli label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 600; }
+.suzgecli input { width: 100%; min-height: 56px; padding: 0 16px; border: 2px solid var(--cizgi-guclu); border-radius: 6px; background: var(--alan); font-size: 20px; }
+.suzgecli input::placeholder { color: var(--metin-ikincil); opacity: 1; }
+.suzgecli select {
+  width: 100%; min-height: 50px; padding: 0 38px 0 14px; appearance: none; border: 1px solid var(--alan-cizgi); border-radius: 6px;
+  background-color: var(--alan); font-size: 17px; cursor: pointer; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 19px center, right 13px center; background-size: 6px 6px; background-repeat: no-repeat;
+}
+.suzgecli option { background: var(--alan); color: var(--metin); }
+.suzgecli option:disabled { color: var(--metin-ikincil); }
+.suzgecli .ac { display: none; }
+.suzgecli .secimler { display: grid; grid-template-columns: repeat(var(--kolon), minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.suzgecli .hazir { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.suzgecli .durum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; min-height: 48px; margin: 22px 0 10px; }
+.suzgecli .durum > p { font-size: 20px; font-weight: 700; }
+.suzgecli .sag { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.suzgecli .sirala { display: flex; align-items: center; gap: 10px; }
+.suzgecli .sirala label { margin: 0; font-weight: 450; }
+.suzgecli .sirala select { width: auto; min-height: 46px; }
+
+.suzgecli .bos { padding: 56px 24px; border-top: 2px solid var(--cizgi-guclu); }
+.suzgecli .bos[hidden] { display: none; }
+.suzgecli .buyuk { font-size: 28px; line-height: 1.2; font-weight: 700; }
+.suzgecli .bos p + p { margin: 10px 0 20px; max-width: 52ch; }
+.suzgecli .bos a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1080px) {
+  .suzgecli .secimler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .suzgecli .kutu { padding: 16px; }
+  .suzgecli .ac { display: block; width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid var(--alan-cizgi); border-radius: 6px; background: var(--alan); font-weight: 600; }
+  .suzgecli .ac[aria-expanded="false"] + div { display: none; }
+  .suzgecli .bos { padding: 40px 0; }
+}
+@media (max-width: 400px) {
+  .suzgecli .secimler { grid-template-columns: minmax(0, 1fr); }
+}
