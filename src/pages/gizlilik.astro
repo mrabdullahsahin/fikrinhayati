@@ -1,6 +1,6 @@
 ---
 import { sayfaSeo } from "@/lib/seo";
-import Yazi from "@/components/Yazi.astro";
+import Bolumler from "@/components/Bolumler.astro";
 import Site from "@/layouts/Site.astro";
 import config from "@/config/config.json";
 import { html } from "@/lib/roportaj";
@@ -19,7 +19,7 @@ const govde = config.analytics.src && config.analytics.id
 <Site {...sayfaSeo("gizlilik")}>
   <article class="kap sayfa">
     <h1>{sayfa.data.title}</h1>
-    <Yazi><Fragment set:html={await html(govde)} /></Yazi>
+    <Bolumler html={await html(govde)} />
   </article>
 </Site>
 

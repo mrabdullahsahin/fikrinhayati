@@ -1,6 +1,6 @@
 ---
 import { sayfaSeo } from "@/lib/seo";
-import Yazi from "@/components/Yazi.astro";
+import Bolumler from "@/components/Bolumler.astro";
 import config from "@/config/config.json";
 import Destek from "@/components/Destek.astro";
 import Site from "@/layouts/Site.astro";
@@ -17,21 +17,27 @@ const eposta = config.site.email;
 <Site {...sayfaSeo("hakkimizda")}>
   <article class="kap sayfa">
     <h1>{sayfa.data.title}</h1>
-    <Yazi><Fragment set:html={metin} /></Yazi>
-    <section class="projeler" aria-labelledby="projeler-baslik">
-      <h2 id="projeler-baslik">{kurucu.ad}’in diğer projeleri</h2>
-      <dl>
-        {kurucu.projeler.map((p) => <div><dt><a href={p.adres}>{p.ad}</a></dt><dd>{p.aciklama}</dd></div>)}
-      </dl>
-      <p>Bugüne kadar yaptığı bütün projeler <a href={kurucu.site}>kişisel sitesinde</a>.</p>
-    </section>
-    <ul class="adresler" aria-label="Bize ulaş">
-      <li><a href={`mailto:${eposta}`}>{eposta}</a></li>
-      <li><a href={config.social.github}>GitHub</a></li>
-      <li><a href={config.social.x}>X</a></li>
-      <li><a href={config.social.linkedin}>LinkedIn</a></li>
-    </ul>
-    <div class="yildiz"><Destek yer="hakkimizda" sponsor /></div>
+    <Bolumler html={metin}>
+      <section aria-labelledby="projeler-baslik">
+        <h2 id="projeler-baslik">{kurucu.ad}’in diğer projeleri</h2>
+        <div>
+          <dl>
+            {kurucu.projeler.map((p) => <div><dt><a href={p.adres}>{p.ad}</a></dt><dd>{p.aciklama}</dd></div>)}
+          </dl>
+          <p>Bugüne kadar yaptığı bütün projeler <a href={kurucu.site}>kişisel sitesinde</a>.</p>
+        </div>
+      </section>
+      <section aria-labelledby="ulas-baslik">
+        <h2 id="ulas-baslik">Bize ulaş</h2>
+        <ul class="adresler">
+          <li><a href={`mailto:${eposta}`}>{eposta}</a></li>
+          <li><a href={config.social.github}>GitHub</a></li>
+          <li><a href={config.social.x}>X</a></li>
+          <li><a href={config.social.linkedin}>LinkedIn</a></li>
+        </ul>
+      </section>
+    </Bolumler>
+    <Destek yer="hakkimizda" sponsor />
   </article>
   <section class="cagri">
     <div class="kap">
@@ -47,14 +53,10 @@ const eposta = config.site.email;
 <style>
   .sayfa { padding-block: 56px 72px; }
   h1 { margin-bottom: 36px; }
-  .projeler { max-width: 68ch; margin-top: 48px; font-size: 19px; line-height: 1.6; }
-  .projeler h2 { margin-bottom: 16px; font-size: 26px; line-height: 1.22; letter-spacing: -0.01em; }
-  .projeler dl { margin-bottom: 16px; border-top: 1px solid var(--cizgi); }
-  .projeler dl div { padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
-  .projeler a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-  .adresler { display: flex; flex-wrap: wrap; gap: 0 28px; max-width: 68ch; margin-top: 28px; padding: 0; list-style: none; font-weight: 600; }
-  .adresler a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-  .yildiz { max-width: 68ch; margin-top: 28px; }
+  dl > div + div { margin-top: 16px; }
+  .adresler { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 0 !important; list-style: none; }
+  .adresler li { margin: 0 !important; }
+  .adresler a { display: inline-flex; align-items: center; min-height: 44px; }
   .cagri { background: var(--yuzey); }
   .cagri .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-block: 56px; }
   .cagri p { margin-top: 8px; }
