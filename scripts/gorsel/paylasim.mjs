@@ -174,7 +174,7 @@ async function set(r) {
 
 async function hesap(R) {
   const al = (n, en) => Promise.all(R.slice(0, n).map((r) => gorsel(r.kapak, en, { borderRadius: 6 })));
-  const tanitim = "Türkiye’den projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor";
+  const tanitim = "Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor";
   const is = {
     // Yuvarlak kırpmada logonun köşeleri dairenin içinde kalır.
     "profil-1000x1000": satir({ width: 1000, height: 1000, alignItems: "center", justifyContent: "center" }, await logo(860)),

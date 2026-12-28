@@ -224,8 +224,8 @@ export function roportajSeo(r: Roportaj) {
 
 const SAYFALAR = {
   "ana-sayfa": {
-    yol: "/", ad: SITE, title: `${SITE} | Türkiye’den proje röportajları`, tur: "WebPage",
-    description: "Kaç kişiydiler, ne kadar sürdü, neye mal oldu, ilk müşteri nereden geldi? Türkiye’den proje sahipleri kendi rakamlarıyla anlatıyor.",
+    yol: "/", ad: SITE, title: `${SITE} | Proje ve girişim röportajları`, tur: "WebPage",
+    description: "Kaç kişiydiler, ne kadar sürdü, neye mal oldu, ilk müşteri nereden geldi? Proje sahipleri kendi rakamlarıyla anlatıyor.",
   },
   veriler: {
     yol: "/veriler/", ad: "Veriler", title: `Projelerin verileri yan yana | ${SITE}`, tur: "CollectionPage",

@@ -37,7 +37,7 @@ const SAYFA = {
     return [RENK.sari, satir({ width: EN, height: BOY, padding: KENAR, justifyContent: "space-between", alignItems: "center" },
       sutun({ width: 500, height: "100%", justifyContent: "space-between" },
         await logo(262, { marginLeft: -4 }),
-        sutun({}, await sigdir("Türkiye’den projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor", { en: 500, boy: 330, enBuyuk: 60, lineHeight: 1.08 }),
+        sutun({}, await sigdir("Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor", { en: 500, boy: 330, enBuyuk: 60, lineHeight: 1.08 }),
           yazi(`${R.length} proje, ${R.length} röportaj`, 28, { marginTop: 24, fontWeight: 500 }))),
       satir({ flexWrap: "wrap", width: en * 2 + ara, gap: ara }, ...kapaklar))];
   },
@@ -70,7 +70,7 @@ const SAYFA = {
     sutun({}, ...["Fikir nasıl ortaya çıktı?", "İlk müşteri nasıl geldi?", "En çok nerede zorlandınız?", "Nereden gelir elde ediyorsunuz?", "Baştan başlasanız neyi değiştirirdiniz?"]
       .map((t) => satir({ borderTop: `2px solid ${RENK.metin}`, padding: "19px 0" }, yazi(t, 36)))))],
   genel: async () => [RENK.sari, cerceve({ justifyContent: "center", gap: 52 }, await logo(EN - 2 * KENAR + 20, { marginLeft: -10 }),
-    yazi("Türkiye’den projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor", 52, { fontWeight: 500 }))],
+    yazi("Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor", 42, { fontWeight: 500 }))],
 };
 
 const betik = betikOzeti("og.mjs");

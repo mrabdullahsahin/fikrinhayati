@@ -16,7 +16,7 @@ const ONE_CIKAN_BILGI = [
   { ad: "Gider", deger: "Yalnızca sunucu" },
   { ad: "Büyüme", deger: "Öğretmenden öğretmene" },
   { ad: "Rakiplerin fiyatı", deger: "Yılda 10.000 TL" },
-  { ad: "Araçlar", deger: "Laravel, Vue 3" },
+  { ad: "Araçlar", deger: "Laravel, yeni sürümde Vue 3" },
 ];
 
 const hepsi = await roportajlar();
@@ -39,7 +39,7 @@ const SUZGEC = [["Hepsi", ""], ["Tek kişi", "tek"], ["Ekip", "ekip"], ["Mobil",
 
 <Site {...sayfaSeo("ana-sayfa", hepsi)}>
   <section class="kap giris">
-    <h1>Türkiye’den projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor</h1>
+    <h1>Projelerin nasıl yapıldığını sahipleri rakamlarıyla anlatıyor</h1>
     <p class="ozet">Kaç kişiydiler, ne kadar sürdü, neye mal oldu, ilk müşteri nereden geldi? {n} proje, {n} röportaj.</p>
     <article class="one">
       <Kapak kapak={one.kapak} alt={kapakAlt(one)} sizes="(max-width: 960px) 92vw, 710px" oncelikli />
