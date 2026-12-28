@@ -6,7 +6,7 @@ import config from "@/config/config.json";
 import type { Inceleme } from "@/lib/inceleme";
 import type { Roportaj } from "@/lib/roportaj";
 
-export const KURUCU = "Abdullah Şahin";
+export const KURUCU = config.kurucu.ad;
 const SITE = config.site.title;
 const EN_UZUN_BASLIK = 65;
 const EN_UZUN_ACIKLAMA = 155;
@@ -43,7 +43,7 @@ const SITE_ID = { "@id": kimlik("site") };
 const KURUM_ID = { "@id": kimlik("kurum") };
 const KURUCU_ID = { "@id": kimlik("abdullah-sahin") };
 
-const kurucu = { "@type": "Person", ...KURUCU_ID, name: KURUCU, url: tamAdres("/hakkimizda/") };
+const kurucu = { "@type": "Person", ...KURUCU_ID, name: KURUCU, url: tamAdres("/hakkimizda/"), sameAs: [config.kurucu.site, config.kurucu.github] };
 
 const kurum = {
   "@type": "Organization",

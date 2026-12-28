@@ -9,6 +9,7 @@ import { getEntry } from "astro:content";
 const sayfa = (await getEntry("pages", "hakkimizda"))!;
 // Metindeki başlıklar beşinci düzeyde yazılmış; ekranda h1'den sonra h2 gelir.
 const metin = await html((sayfa.body ?? "").replace(/^#{5}\s+/gm, "## "));
+const { kurucu } = config;
 const eposta = config.site.email;
 ---
 
@@ -16,6 +17,13 @@ const eposta = config.site.email;
   <article class="kap sayfa">
     <h1>{sayfa.data.title}</h1>
     <Yazi><Fragment set:html={metin} /></Yazi>
+    <section class="projeler" aria-labelledby="projeler-baslik">
+      <h2 id="projeler-baslik">{kurucu.ad}’in diğer projeleri</h2>
+      <dl>
+        {kurucu.projeler.map((p) => <div><dt><a href={p.adres}>{p.ad}</a></dt><dd>{p.aciklama}</dd></div>)}
+      </dl>
+      <p>Bugüne kadar yaptığı bütün projeler <a href={kurucu.site}>kişisel sitesinde</a>.</p>
+    </section>
     <ul class="adresler" aria-label="Bize ulaş">
       <li><a href={`mailto:${eposta}`}>{eposta}</a></li>
       <li><a href={config.social.github}>GitHub</a></li>
@@ -37,6 +45,11 @@ const eposta = config.site.email;
 <style>
   .sayfa { padding-block: 56px 72px; }
   h1 { margin-bottom: 36px; }
+  .projeler { max-width: 68ch; margin-top: 48px; font-size: 19px; line-height: 1.6; }
+  .projeler h2 { margin-bottom: 16px; font-size: 26px; line-height: 1.22; letter-spacing: -0.01em; }
+  .projeler dl { margin-bottom: 16px; border-top: 1px solid var(--cizgi); }
+  .projeler dl div { padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
+  .projeler a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
   .adresler { display: flex; flex-wrap: wrap; gap: 0 28px; max-width: 68ch; margin-top: 28px; padding: 0; list-style: none; font-weight: 600; }
   .adresler a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
   .cagri { background: var(--yuzey); }

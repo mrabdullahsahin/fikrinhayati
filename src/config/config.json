@@ -16,6 +16,15 @@
     "src": "https://analytics.abdullahsahin.org/script.js",
     "id": "ffad57ca-4dad-4971-8ff8-4a75d0dc799d"
   },
+  "kurucu": {
+    "ad": "Abdullah Şahin",
+    "site": "https://abdullahsahin.org/",
+    "github": "https://github.com/mrabdullahsahin",
+    "projeler": [
+      { "ad": "ToolsQube", "adres": "https://toolsqube.com/tr", "aciklama": "Metin, görsel, PDF ve kod işleri için ücretsiz çevrim içi araçlar." },
+      { "ad": "listede?", "adres": "https://taklitvetagsis.abdullahsahin.org/", "aciklama": "Tarım ve Orman Bakanlığının taklit ve tağşiş listesindeki gıda ürünlerinde arama yapmanı sağlıyor. Resmî bir site değil." }
+    ]
+  },
   "social": {
     "github": "https://github.com/mrabdullahsahin/fikrinhayati",
     "x": "https://x.com/fikrinhayati",

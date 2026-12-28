@@ -1,10 +1,14 @@
 ---
 import config from "@/config/config.json";
+const { ad, site, projeler } = config.kurucu;
 ---
 
 <footer class="site-alt">
   <div class="kap">
-    <p>Fikrin Hayatı, 2017’den beri açık kaynak.</p>
+    <div class="kim">
+      <p>Fikrin Hayatı’nı <a href={site}>{ad}</a> yapıyor. Diğer projeleri: {projeler.map((p, i) => <>{i > 0 && (i === projeler.length - 1 ? " ve " : ", ")}<a href={p.adres}>{p.ad}</a></>)}</p>
+      <p class="ikincil">2017’den beri açık kaynak.</p>
+    </div>
     <nav aria-label="Alt menü">
       <a class="bag" href="/#roportajlar">Röportajlar</a>
       <a class="bag" href="/incelemeler/">İncelemeler</a>
@@ -23,6 +27,8 @@ import config from "@/config/config.json";
 <style>
   footer { border-top: 1px solid var(--cizgi); }
   .kap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding-block: 28px 32px; font-size: 16px; }
+  .kim a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .kim a:hover { text-decoration-thickness: 2px; }
   nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 600; }
-  a { min-width: 44px; padding: 10px 0; }
+  nav a { min-width: 44px; padding: 10px 0; }
 </style>
