@@ -7,7 +7,9 @@ import Kenar from "@/components/okuma/Kenar.astro";
 import Metin from "@/components/okuma/Metin.astro";
 import Son from "@/components/okuma/Son.astro";
 import Destek from "@/components/Destek.astro";
+import SoruListe from "@/components/SoruListe.astro";
 import Sponsor from "@/components/Sponsor.astro";
+import { soruSayfalari } from "@/components/ortak";
 import { sponsorlar } from "@/lib/sponsor";
 import Site from "@/layouts/Site.astro";
 import { benzerler, okuma as okumaHazirla } from "@/lib/okuma";
@@ -16,10 +18,15 @@ import { roportajSeo } from "@/lib/seo";
 
 export async function getStaticPaths() {
   const hepsi = await roportajlar();
-  return hepsi.map((r) => ({ params: { id: r.id }, props: { r, benzer: benzerler(r, hepsi) } }));
+  const sayfalar = soruSayfalari(hepsi);
+  return hepsi.map((r) => ({
+    params: { id: r.id },
+    // Bu röportajda da cevabı olan ortak sorular.
+    props: { r, benzer: benzerler(r, hepsi), ortakSorular: sayfalar.filter((s) => s.cevaplar.some((c) => c.r.id === r.id)) },
+  }));
 }
 
-const { r, benzer } = Astro.props;
+const { r, benzer, ortakSorular } = Astro.props;
 const okuma = await okumaHazirla(r);
 const { ad, kisi } = r.proje;
 const adres = new URL(r.yol, Astro.site).href;
@@ -54,6 +61,14 @@ const uzunluklar = [
       </div>
     </div>
   </article>
+  {ortakSorular.length > 0 && (
+    <section class="ortak-sorular" aria-labelledby="ortak-baslik">
+      <div class="kap">
+        <h2 id="ortak-baslik">Başkaları ne cevap verdi?</h2>
+        <SoruListe liste={ortakSorular} />
+      </div>
+    </section>
+  )}
   <Benzer liste={benzer} />
   <Buyutec />
 </Site>
@@ -64,6 +79,12 @@ const uzunluklar = [
   @media (max-width: 960px) {
     .govde { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
   }
+
+  .ortak-sorular { border-top: 1px solid var(--cizgi); }
+  .ortak-sorular .kap { padding-block: 72px; }
+  .ortak-sorular h2 { margin-bottom: 28px; }
+  @media (max-width: 640px) { .ortak-sorular .kap { padding-block: 44px; } }
+  @media print { .ortak-sorular { display: none; } }
 
   /* Ana menü, okuma çubuğunun üstünde açılıp kapanır (src/scripts/menu.ts). */
   :global(.menu-oynar .site-ust) { position: sticky; top: 0; z-index: 6; background: var(--zemin); box-shadow: 0 0 0 100vmax var(--zemin); clip-path: inset(0 -100vmax); transition: transform 200ms ease-out; }

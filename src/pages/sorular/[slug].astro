@@ -25,6 +25,7 @@ const cevaplar = s.cevaplar.map(({ r, soru }) => {
   <section class="kap ust">
     <h1>{s.soru}</h1>
     <p>{s.aciklama}</p>
+    {s.ozet && <p>{s.ozet}</p>}
   </section>
   <div class="kap">
     {cevaplar.map(({ r, soru, parcalar, tamami }) => (

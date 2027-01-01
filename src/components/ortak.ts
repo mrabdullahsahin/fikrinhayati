@@ -21,7 +21,15 @@ export function bilgiler(p: Proje): Bilgi[] {
 
 export const kapakAlt = (r: Roportaj) => `${r.proje.ad} röportajının kapağı`;
 
-export type SoruSayfasi = { slug: string; soru: string; aciklama: string; yol: string; cevaplar: { r: Roportaj; soru: Soru }[] };
+export type SoruSayfasi = {
+  slug: string;
+  soru: string;
+  aciklama: string;
+  /** Cevapların ortak ve ayrılan yanları; yalnızca röportajlarda söylenenlerden yazılır. */
+  ozet?: string;
+  yol: string;
+  cevaplar: { r: Roportaj; soru: Soru }[];
+};
 
 /** Ortak soruları, röportajlardaki gerçek cevaplarıyla eşleştirir. */
 export function soruSayfalari(hepsi: Roportaj[]): SoruSayfasi[] {
@@ -35,6 +43,7 @@ export function soruSayfalari(hepsi: Roportaj[]): SoruSayfasi[] {
       slug: s.slug,
       soru: s.soru,
       aciklama: s.aciklama,
+      ozet: s.ozet,
       yol: `/sorular/${s.slug}/`,
       cevaplar: hepsi.flatMap((r) => {
         const sira = eslesme[r.id];
